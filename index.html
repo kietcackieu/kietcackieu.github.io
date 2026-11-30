@@ -420,7 +420,7 @@
         <div class="dc-msg-wrap">
           <div class="dc-author-row">
             <div class="dc-author">
-              <div class="brand-ava" style="width:26px;height:26px;font-size:0.8rem;">🛡️</div>
+              <div class="brand-ava" id="tryBotAva" style="width:26px;height:26px;font-size:0.8rem;">🛡️</div>
               <span id="tryBotName">Bot Pro Max</span>
               <span class="dc-app-badge">APP</span>
               <span style="font-size:0.74rem;color:#8e95a5;font-weight:500;">/antinuke</span>
@@ -854,7 +854,7 @@
       enabled: true,
       punishIdx: 0,
       locked: false,
-      mods: Object.fromEntries(Object.keys(MODULE_LABELS).map((k) => [k, k !== "anti_ping"]))
+      mods: Object.fromEntries(Object.keys(MODULE_LABELS).map((k) => [k, true]))
     };
 
     function renderSimPanel() {
@@ -992,10 +992,12 @@
           if (p.avatar_url) {
             $("homeBotAva").innerHTML = `<img src="${p.avatar_url}" alt="">`;
             $("sideBotAva").innerHTML = `<img src="${p.avatar_url}" alt="">`;
+            $("tryBotAva").innerHTML = `<img src="${p.avatar_url}" alt="">`;
           }
           if (p.invite_url) $("modalInviteLink").href = p.invite_url;
           $("hGuilds").textContent = p.guilds_display || p.guilds_real || "10+";
-          $("hMembers").textContent = (p.total_members || 0).toLocaleString("vi-VN") + "+";
+          const calcMembers = p.total_members || (data.guilds || []).reduce((acc, g) => acc + (Number(g.member_count) || 0), 0);
+          $("hMembers").textContent = calcMembers.toLocaleString("vi-VN") + "+";
           $("hPing").textContent = p.latency_ms != null ? `${p.latency_ms} ms` : "-- ms";
 
           const isOnline = !!p.online;
