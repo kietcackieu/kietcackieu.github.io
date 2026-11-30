@@ -297,8 +297,12 @@
 
       <div class="dash-wrap">
         <div class="conn-bar">
-          <input id="apiUrl" class="input" placeholder="URL Bot API (VD: https://ten-bot.onrender.com)" />
-          <input id="adminKey" type="password" class="input" placeholder="WEB_ADMIN_KEY (mặc định: kiet_dev_pro_2026)" />
+          <select id="connMode" onchange="onModeChange()">
+            <option value="firebase">☁️ Cloud Bridge (Khuyên dùng cho Enzonic / Pterodactyl)</option>
+            <option value="direct">🔗 Direct Bot API (Render / VPS có HTTPS)</option>
+          </select>
+          <input id="apiUrl" class="input" style="display:none;" placeholder="URL Bot API (VD: https://ten-bot.onrender.com)" />
+          <input id="adminKey" type="password" class="input" placeholder="WEB_ADMIN_KEY (mặc định: kiet_dev_pro_2026)" value="kiet_dev_pro_2026" />
           <button class="btn btn-primary" onclick="connectBot()">🔌 Kết nối &amp; Tải Server</button>
           <button class="btn btn-secondary" onclick="refreshPublic()">🔄 Ping</button>
         </div>
@@ -387,6 +391,7 @@
   </footer>
 
   <script>
+    const FIREBASE_BASE = "https://botdiscord-93aba-default-rtdb.firebaseio.com";
     const $ = (id) => document.getElementById(id);
     let cachedGuilds = [];
 
@@ -399,8 +404,20 @@
       box.prepend(div);
     }
 
+    function getMode() {
+      return $("connMode").value || "firebase";
+    }
+
+    function onModeChange() {
+      const m = getMode();
+      $("apiUrl").style.display = m === "direct" ? "block" : "none";
+      localStorage.setItem("bot_conn_mode", m);
+    }
+
     function getBaseUrl() {
-      return ($("apiUrl").value || "").trim().replace(/\/+$/, "");
+      let u = ($("apiUrl").value || "").trim().replace(/\/+$/, "");
+      if (u && !/^https?:\/\//i.test(u)) u = "http://" + u;
+      return u;
     }
 
     function getAdminKey() {
@@ -408,36 +425,57 @@
     }
 
     function saveCreds() {
-      localStorage.setItem("bot_api_url", getBaseUrl());
+      localStorage.setItem("bot_conn_mode", getMode());
+      localStorage.setItem("bot_api_url", ($("apiUrl").value || "").trim());
       localStorage.setItem("bot_admin_key", getAdminKey());
     }
 
+    function applyPublicData(data) {
+      if (!data || !data.ok) return;
+      $("navBotName").textContent = data.bot_name || "Bot Pro Max";
+      if (data.avatar_url) $("navAvatar").innerHTML = `<img src="${data.avatar_url}" alt="bot" />`;
+      if (data.invite_url) $("inviteBtn").href = data.invite_url;
+      $("navStatus").classList.remove("offline");
+      $("navStatusText").textContent = "All Systems Operational";
+      $("mOnline").textContent = data.online ? "ONLINE" : "CONNECTING";
+      $("mOnline").style.color = data.online ? "var(--green)" : "var(--amber)";
+      $("mPing").textContent = data.latency_ms != null ? `${data.latency_ms} ms` : "-- ms";
+      $("mGuilds").textContent = `${data.guilds_real} (${data.guilds_display} hiển thị)`;
+      $("mMode").textContent = data.bot_off ? "🔴 OFFBOT" : "🟢 HOẠT ĐỘNG";
+      $("mMode").style.color = data.bot_off ? "var(--red)" : "var(--green)";
+    }
+
     async function refreshPublic() {
-      const base = getBaseUrl();
-      if (!base) {
-        logMsg("Vui lòng nhập URL Bot API trước.", "log-err");
+      saveCreds();
+      if (getMode() === "firebase") {
+        try {
+          const res = await fetch(`${FIREBASE_BASE}/web_bridge/state.json`);
+          const state = await res.json();
+          if (!state || !state.public) {
+            logMsg("Chưa thấy dữ liệu Bot trên Cloud Bridge. Hãy chắc chắn bạn đã chạy bản bot mới (bot_discord_dashboard_web_api.zip)!", "log-err");
+            return;
+          }
+          applyPublicData(state.public);
+          const age = state.public.updated_at ? Math.round(Date.now() / 1000 - state.public.updated_at) : 0;
+          logMsg(`Đã kết nối Cloud Bridge tới ${state.public.bot_name} (${state.public.latency_ms}ms, cập nhật ${age}s trước).`, "log-ok");
+        } catch (e) {
+          $("navStatus").classList.add("offline");
+          $("navStatusText").textContent = "Mất kết nối";
+          logMsg(`Lỗi Cloud Bridge: ${e.message}`, "log-err");
+        }
         return;
       }
-      saveCreds();
+
+      const base = getBaseUrl();
+      if (!base) return logMsg("Vui lòng nhập URL Bot API trước.", "log-err");
+      if (location.protocol === "https:" && base.startsWith("http://")) {
+        logMsg("⚠️ Trình duyệt chặn HTTPS gọi HTTP (" + base + "). Hãy chuyển sang chế độ 'Cloud Bridge' ở ô bên trái!", "log-err");
+      }
       try {
         const res = await fetch(`${base}/api/public`);
         const data = await res.json();
-        if (data.ok) {
-          $("navBotName").textContent = data.bot_name || "Bot Pro Max";
-          if (data.avatar_url) {
-            $("navAvatar").innerHTML = `<img src="${data.avatar_url}" alt="bot" />`;
-          }
-          if (data.invite_url) $("inviteBtn").href = data.invite_url;
-          $("navStatus").classList.remove("offline");
-          $("navStatusText").textContent = "All Systems Operational";
-          $("mOnline").textContent = data.online ? "ONLINE" : "CONNECTING";
-          $("mOnline").style.color = data.online ? "var(--green)" : "var(--amber)";
-          $("mPing").textContent = data.latency_ms != null ? `${data.latency_ms} ms` : "-- ms";
-          $("mGuilds").textContent = `${data.guilds_real} (${data.guilds_display} hiển thị)`;
-          $("mMode").textContent = data.bot_off ? "🔴 OFFBOT" : "🟢 HOẠT ĐỘNG";
-          $("mMode").style.color = data.bot_off ? "var(--red)" : "var(--green)";
-          logMsg(`Đã kết nối tới ${data.bot_name} (${data.latency_ms}ms).`, "log-ok");
-        }
+        applyPublicData(data);
+        logMsg(`Đã kết nối trực tiếp tới ${data.bot_name} (${data.latency_ms}ms).`, "log-ok");
       } catch (e) {
         $("navStatus").classList.add("offline");
         $("navStatusText").textContent = "Mất kết nối API";
@@ -447,39 +485,51 @@
 
     async function connectBot() {
       await refreshPublic();
-      const base = getBaseUrl();
       const key = getAdminKey();
-      if (!base || !key) {
-        logMsg("Cần nhập cả URL Bot API và WEB_ADMIN_KEY.", "log-err");
+      if (!key) return logMsg("Vui lòng nhập WEB_ADMIN_KEY!", "log-err");
+
+      if (getMode() === "firebase") {
+        try {
+          const res = await fetch(`${FIREBASE_BASE}/web_bridge/state.json`);
+          const state = await res.json();
+          if (!state || !state.guilds) return;
+          cachedGuilds = state.guilds || [];
+          renderGuildList();
+          logMsg(`Đã tải ${cachedGuilds.length} máy chủ qua Cloud Bridge.`, "log-ok");
+        } catch (e) {
+          logMsg(`Lỗi tải danh sách Server: ${e.message}`, "log-err");
+        }
         return;
       }
+
+      const base = getBaseUrl();
+      if (!base) return;
       try {
-        const res = await fetch(`${base}/api/guilds`, {
-          headers: { "X-Admin-Key": key }
-        });
+        const res = await fetch(`${base}/api/guilds`, { headers: { "X-Admin-Key": key } });
         const data = await res.json();
-        if (!res.ok || !data.ok) {
-          logMsg(`Lỗi xác thực: ${data.error || res.status}`, "log-err");
-          return;
-        }
+        if (!res.ok || !data.ok) return logMsg(`Lỗi xác thực: ${data.error || res.status}`, "log-err");
         cachedGuilds = data.guilds || [];
-        const sel = $("guildSelect");
-        sel.innerHTML = "";
-        if (!cachedGuilds.length) {
-          sel.innerHTML = `<option value="">Bot chưa ở trong server nào</option>`;
-        } else {
-          cachedGuilds.forEach((g) => {
-            const opt = document.createElement("option");
-            opt.value = g.id;
-            opt.textContent = `${g.name} (${g.member_count} tv)`;
-            sel.appendChild(opt);
-          });
-          onGuildChange();
-        }
+        renderGuildList();
         logMsg(`Đã tải ${cachedGuilds.length} máy chủ từ Bot thành công.`, "log-ok");
       } catch (e) {
         logMsg(`Lỗi tải danh sách Server: ${e.message}`, "log-err");
       }
+    }
+
+    function renderGuildList() {
+      const sel = $("guildSelect");
+      sel.innerHTML = "";
+      if (!cachedGuilds.length) {
+        sel.innerHTML = `<option value="">Bot chưa ở trong server nào</option>`;
+        return;
+      }
+      cachedGuilds.forEach((g) => {
+        const opt = document.createElement("option");
+        opt.value = g.id;
+        opt.textContent = `${g.name} (${g.member_count} tv)`;
+        sel.appendChild(opt);
+      });
+      onGuildChange();
     }
 
     function onGuildChange() {
@@ -502,22 +552,48 @@
       });
     }
 
+    async function execViaFirebase(payload) {
+      const cmdId = `cmd_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      await fetch(`${FIREBASE_BASE}/web_bridge/queue/${cmdId}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      logMsg(`⏳ Đã gửi lệnh [${payload.action}] lên Cloud Bridge, đang chờ Bot xử lý...`, "log-info");
+      for (let i = 0; i < 16; i++) {
+        await new Promise((r) => setTimeout(r, 700));
+        const res = await fetch(`${FIREBASE_BASE}/web_bridge/results/${cmdId}.json`);
+        const data = await res.json();
+        if (data) {
+          fetch(`${FIREBASE_BASE}/web_bridge/results/${cmdId}.json`, { method: "DELETE" }).catch(() => {});
+          return data;
+        }
+      }
+      return { ok: false, error: "Bot chưa phản hồi sau 11 giây (kiểm tra bot có đang chạy bản mới nhất không)." };
+    }
+
     async function execCmd(action, needsGuild, extraPayload = {}) {
-      const base = getBaseUrl();
       const key = getAdminKey();
       const gid = $("guildSelect").value;
-      if (!base || !key) return logMsg("Hãy kết nối Bot API trước!", "log-err");
+      if (!key) return logMsg("Hãy nhập WEB_ADMIN_KEY trước!", "log-err");
       if (needsGuild && !gid) return logMsg("Vui lòng chọn Server trước!", "log-err");
 
       try {
-        const res = await fetch(`${base}/api/execute`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-Admin-Key": key },
-          body: JSON.stringify({ action, guild_id: gid || null, ...extraPayload })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          logMsg(`Thất bại [${action}]: ${data.error || res.status}`, "log-err");
+        let data;
+        if (getMode() === "firebase") {
+          data = await execViaFirebase({ action, guild_id: gid || null, key, ...extraPayload });
+        } else {
+          const base = getBaseUrl();
+          if (!base) return logMsg("Hãy nhập URL Bot API!", "log-err");
+          const res = await fetch(`${base}/api/execute`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Admin-Key": key },
+            body: JSON.stringify({ action, guild_id: gid || null, ...extraPayload })
+          });
+          data = await res.json();
+        }
+        if (!data || !data.ok) {
+          logMsg(`Thất bại [${action}]: ${(data && data.error) || "Lỗi không xác định"}`, "log-err");
           return;
         }
         logMsg(data.message || `Đã chạy ${action} thành công!`, "log-ok");
@@ -546,13 +622,15 @@
       $("msgBody").value = "";
     }
 
-    // Auto-restore saved connection
     window.addEventListener("DOMContentLoaded", () => {
+      const savedMode = localStorage.getItem("bot_conn_mode") || "firebase";
       const savedUrl = localStorage.getItem("bot_api_url");
-      const savedKey = localStorage.getItem("bot_admin_key");
+      const savedKey = localStorage.getItem("bot_admin_key") || "kiet_dev_pro_2026";
+      $("connMode").value = savedMode;
+      onModeChange();
       if (savedUrl) $("apiUrl").value = savedUrl;
-      if (savedKey) $("adminKey").value = savedKey;
-      if (savedUrl && savedKey) connectBot();
+      $("adminKey").value = savedKey;
+      connectBot();
     });
   </script>
 </body>
