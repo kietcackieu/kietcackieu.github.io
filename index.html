@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bot Pro Max | Hệ Thống Bảo Vệ Anti-Nuke &amp; Quản Lý Server</title>
+  <title>Bot Pro Max | Hệ Thống Bảo Vệ, Minigames &amp; Tiện Ích Discord</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -34,7 +34,7 @@
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
     .hidden { display: none !important; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
 
     /* ==================== NAVBAR ==================== */
     .home-bg {
@@ -45,8 +45,8 @@
     }
     .nav-wrap { position: sticky; top: 14px; z-index: 60; padding: 0 16px; margin-top: 14px; }
     .pill-nav {
-      max-width: 1160px; margin: 0 auto; height: 62px; padding: 0 14px 0 20px;
-      background: rgba(14, 15, 19, 0.84); backdrop-filter: blur(16px);
+      max-width: 1180px; margin: 0 auto; height: 62px; padding: 0 14px 0 20px;
+      background: rgba(14, 15, 19, 0.85); backdrop-filter: blur(16px);
       border: 1px solid var(--border); border-radius: 999px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
@@ -57,7 +57,7 @@
       display: grid; place-items: center; font-weight: 900; overflow: hidden;
     }
     .brand-ava img { width: 100%; height: 100%; object-fit: cover; }
-    .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: 0.9rem; font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
     .nav-right { display: flex; align-items: center; gap: 10px; }
 
@@ -91,62 +91,107 @@
     }
     .user-chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
 
-    /* ==================== HERO & DISCORD ANTI-NUKE PREVIEW ==================== */
-    .hero { padding: 62px 0 42px; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 38px; align-items: center; }
+    /* ==================== HERO & 100% REAL DISCORD ANTI-NUKE MOCK ==================== */
+    .hero { padding: 54px 0 38px; display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 34px; align-items: center; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 7px; font-size: 0.76rem; font-weight: 700;
       letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(2.15rem, 4.2vw, 3.35rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.03em;
+      font-size: clamp(2.1rem, 4vw, 3.25rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.03em;
       margin-bottom: 18px;
     }
     .hero h1 span { color: var(--gold); }
-    .hero p { color: var(--muted); font-size: 1.02rem; max-width: 520px; margin-bottom: 26px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
-    .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--border); }
-    .h-stat strong { display: block; font-size: 1.45rem; font-weight: 800; }
-    .h-stat span { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .hero p { color: var(--muted); font-size: 1rem; max-width: 500px; margin-bottom: 24px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .hero-stats { display: flex; gap: 34px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--border); }
+    .h-stat strong { display: block; font-size: 1.4rem; font-weight: 800; }
+    .h-stat span { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
-    /* Authentic Discord Anti-Nuke Panel Mock */
-    .dc-card {
-      background: #1b1d24; border: 1px solid #2b2f3c; border-radius: 14px;
-      padding: 16px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68); font-size: 0.84rem;
+    /* 100% Authentic Discord /antinuke Container + Dashboard PNG Replica */
+    .dc-msg-wrap {
+      background: #1a1b20; border: 1px solid #2b2d36; border-radius: 14px; padding: 14px;
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.72);
     }
-    .dc-msg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .dc-bot-meta { display: flex; align-items: center; gap: 9px; font-weight: 700; color: #fff; }
-    .dc-app-tag { background: #5865f2; color: #fff; font-size: 0.66rem; padding: 2px 5px; border-radius: 4px; font-weight: 700; }
-    .dc-embed {
-      background: #23262f; border: 1px solid #2f3340; border-left: 4px solid var(--green);
-      border-radius: 8px; padding: 14px;
+    .dc-author-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .dc-author { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.88rem; }
+    .dc-app-badge { background: #5865f2; color: #fff; font-size: 0.64rem; padding: 2px 5px; border-radius: 4px; font-weight: 700; }
+    .dc-v2-container {
+      background: #23252c; border-left: 4px solid #2ecc71; border-radius: 8px; padding: 10px;
+      transition: border-color 0.2s;
     }
-    .dc-embed-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 8px; color: #fff; }
-    .dc-embed-lines { color: #d1d5db; font-size: 0.81rem; line-height: 1.65; }
-    .dc-embed-lines code { background: #14161c; padding: 1px 5px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: #fde047; }
-    .dc-reply-bar {
-      margin-top: 10px; padding: 8px 10px; border-radius: 6px; background: #15171e; border: 1px solid #2a2e39;
-      color: #a7f3d0; font-size: 0.78rem;
+    .dc-v2-container.off { border-left-color: #e74c3c; }
+
+    /* Miniature PNG Image Replica matching image_552c06.png */
+    .png-sim {
+      background: #13151a; border: 1px solid #2a2e39; border-radius: 8px; padding: 10px; overflow: hidden;
     }
-    .dc-select-mock {
-      margin-top: 10px; padding: 8px 12px; border-radius: 6px; background: #171920; border: 1px solid #2f3340;
-      color: #9ca3af; font-size: 0.79rem; display: flex; justify-content: space-between;
+    .png-top-accent { height: 3px; background: #2ecc71; margin: -10px -10px 8px; }
+    .dc-v2-container.off .png-top-accent { background: #e74c3c; }
+    .png-header {
+      background: #1c1f27; border: 1px solid #303542; border-left: 4px solid #2ecc71; border-radius: 8px;
+      padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
     }
-    .dc-btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .dc-v2-container.off .png-header { border-left-color: #e74c3c; }
+    .png-title { font-weight: 800; font-size: 0.82rem; color: #f2f5fa; letter-spacing: 0.01em; }
+    .png-sub { font-size: 0.63rem; color: #9ca3af; }
+    .png-pills { display: flex; gap: 6px; flex-shrink: 0; }
+    .png-pill-score {
+      font-size: 0.62rem; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+      background: #262b36; border: 1.5px solid #f59e0b; color: #f59e0b;
+    }
+    .png-pill-on {
+      font-size: 0.62rem; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+      background: #2ecc71; color: #0b1610;
+    }
+    .dc-v2-container.off .png-pill-on { background: #e74c3c; color: #fff; }
+
+    .png-4cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .png-mini-card { background: #1c1f27; border: 1px solid #2e3340; border-radius: 7px; padding: 6px 7px; }
+    .png-mini-card span { display: block; font-size: 0.56rem; color: #9ca3af; text-transform: uppercase; }
+    .png-mini-card strong { display: block; font-size: 0.68rem; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .png-mods { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+    .png-mod {
+      background: #1c1f27; border: 1px solid #28362e; border-radius: 6px; padding: 4px 7px;
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.62rem; color: #e5e7eb;
+    }
+    .png-mod.off { border-color: #2f3340; color: #9ca3af; }
+    .png-mod-l { display: flex; align-items: center; gap: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .png-dot { width: 5px; height: 5px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+    .png-mod.off .png-dot { background: #4b5263; }
+    .png-sw {
+      width: 26px; height: 12px; border-radius: 999px; background: #22c55e; position: relative; flex-shrink: 0;
+      font-size: 0.48rem; font-weight: 800; color: #09170f; display: flex; align-items: center; padding-left: 4px;
+    }
+    .png-sw::after {
+      content: ""; position: absolute; right: 2px; top: 2px; width: 8px; height: 8px; border-radius: 50%; background: #fff;
+    }
+    .png-mod.off .png-sw { background: #4b5263; color: #e5e7eb; justify-content: flex-end; padding: 0 3px 0 0; }
+    .png-mod.off .png-sw::after { right: auto; left: 2px; }
+
+    .png-foot { font-size: 0.58rem; color: #9ca3af; margin-top: 7px; }
+
+    .dc-select {
+      width: 100%; margin-top: 8px; padding: 7px 10px; border-radius: 6px;
+      background: #181a20; border: 1px solid #2f3340; color: #d1d5db; font-size: 0.76rem; outline: none; cursor: pointer;
+    }
+    .dc-btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
     .dc-btn {
-      padding: 6px 11px; border-radius: 5px; border: none; font-size: 0.77rem; font-weight: 600; color: #fff; cursor: pointer;
-      transition: 0.14s;
+      padding: 6px 10px; border-radius: 5px; border: none; font-size: 0.75rem; font-weight: 600; color: #fff; cursor: pointer;
     }
-    .dc-btn:hover { filter: brightness(1.15); }
+    .dc-btn:hover { filter: brightness(1.14); }
     .dc-blurple { background: #5865f2; }
     .dc-danger { background: #da373c; }
     .dc-gray { background: #4e5058; }
     .dc-green { background: #248046; }
+    .dc-ephemeral {
+      margin-top: 8px; padding: 7px 10px; border-radius: 6px; background: #14161c; border: 1px solid #2c303c;
+      font-size: 0.75rem; color: #86efac;
+    }
 
     /* ==================== 6 INTERACTIVE GOLD TABS ==================== */
-    .strip-tabs {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;
-      padding: 24px 0 18px;
-    }
+    .strip-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 24px 0 16px; }
     .strip-item {
       padding: 14px 8px; border-radius: 12px; color: var(--muted); font-size: 0.82rem; font-weight: 600;
       text-align: center; cursor: pointer; border: 1px solid transparent; transition: 0.16s ease;
@@ -161,13 +206,13 @@
     }
     .strip-item div { font-size: 1.3rem; margin-bottom: 6px; }
     .strip-detail {
-      padding: 16px 20px; border-radius: 12px; background: #101218; border: 1px solid rgba(250, 204, 21, 0.25);
+      padding: 16px 20px; border-radius: 12px; background: #101218; border: 1px solid rgba(250, 204, 21, 0.28);
       margin-bottom: 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
     .strip-detail strong { color: var(--gold); font-size: 0.96rem; }
     .strip-detail p { color: #cbd5e1; font-size: 0.88rem; margin-top: 2px; }
 
-    /* Numbered 01 02 03 & Hairline Feature List */
+    /* ==================== ALL BOT FEATURES & COMMANDS SHOWCASE ==================== */
     .sec { padding: 54px 0; border-top: 1px solid var(--border); }
     .sec-tag {
       display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
@@ -176,19 +221,30 @@
       margin-bottom: 12px;
     }
     .sec h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .sec-sub { color: var(--muted); max-width: 620px; margin-bottom: 34px; }
+    .sec-sub { color: var(--muted); max-width: 650px; margin-bottom: 30px; }
 
-    .num-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding-bottom: 44px; border-bottom: 1px solid var(--border); }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .cat-pill {
+      padding: 8px 16px; border-radius: 999px; background: #12141b; border: 1px solid var(--border-hi);
+      color: var(--muted); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .cat-pill.active { background: rgba(250, 204, 21, 0.12); border-color: var(--gold); color: var(--gold); }
+
+    .cmd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .cmd-card {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+      transition: 0.15s;
+    }
+    .cmd-card:hover { border-color: var(--border-hi); }
+    .cmd-name { font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+    .cmd-card p { font-size: 0.85rem; color: var(--muted); }
+
+    .num-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
     .num-item span { display: block; font-size: 0.82rem; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
     .num-item h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
     .num-item p { font-size: 0.9rem; color: var(--muted); }
 
-    .hair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 42px; }
-    .hair-item { padding: 20px 0; border-bottom: 1px solid var(--border); }
-    .hair-item h4 { font-size: 0.98rem; margin-bottom: 4px; }
-    .hair-item p { font-size: 0.86rem; color: var(--muted); }
-
-    /* FAQ Accordion */
+    /* FAQ */
     .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
     .faq-item { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
     .faq-q {
@@ -198,13 +254,13 @@
     .faq-a { padding: 0 20px 18px; color: var(--muted); font-size: 0.89rem; display: none; }
     .faq-item.open .faq-a { display: block; }
 
-    /* ==================== MODALS ==================== */
+    /* MODALS */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(8px);
       display: grid; place-items: center; padding: 18px;
     }
     .modal-card {
-      width: 100%; max-width: 450px; background: #0f1117; border: 1px solid var(--border-hi);
+      width: 100%; max-width: 430px; background: #0f1117; border: 1px solid var(--border-hi);
       border-radius: 20px; padding: 26px; position: relative; box-shadow: 0 28px 80px rgba(0,0,0,0.82);
     }
     .modal-close {
@@ -225,7 +281,7 @@
     }
     .input:focus { border-color: var(--gold); }
 
-    /* ==================== DASHBOARD (TICKET KING LAYOUT) ==================== */
+    /* ==================== DASHBOARD ==================== */
     .dash-shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; background: #08090c; }
     .sidebar {
       background: #0c0d11; border-right: 1px solid var(--border); padding: 16px 14px;
@@ -303,13 +359,14 @@
       box-shadow: 0 16px 40px rgba(0,0,0,0.6); max-width: 380px;
     }
 
-    @media (max-width: 960px) {
-      .hero, .num-grid, .hair-grid, .charts-grid, .dash-shell, .mod-grid { grid-template-columns: 1fr; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 980px) {
+      .hero, .num-grid, .charts-grid, .dash-shell, .mod-grid, .cmd-grid { grid-template-columns: 1fr; }
+      .kpi-grid, .png-4cards { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
     }
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .strip-tabs { grid-template-columns: repeat(3, 1fr); }
+      .png-mods { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -323,7 +380,7 @@
           <span id="homeBotName">Bot Pro Max</span>
         </a>
         <nav class="nav-links">
-          <a href="#tinh-nang">Tính Năng</a>
+          <a href="#kho-lenh">Tính Năng &amp; Lệnh</a>
           <a href="#hoi-dap">Hỏi Đáp</a>
           <a href="#" onclick="openDashboard(event)">Dashboard</a>
         </nav>
@@ -342,11 +399,11 @@
     <main class="container">
       <section class="hero">
         <div>
-          <div class="eyebrow">⚡ Hệ Thống Bảo Vệ &amp; Quản Lý Discord Toàn Diện</div>
+          <div class="eyebrow">⚡ Bot Đa Năng: Bảo Vệ • Minigames • Auto Quest • Tiện Ích</div>
           <h1>Bot Discord duy nhất <span>mà Server của bạn</span> nên có</h1>
           <p>
-            Chặn đứng Bot Nuke dưới 1ms qua Gateway Audit Log, tự động sao lưu &amp; khôi phục cấu trúc kênh sạch 100%,
-            tích hợp Minigames, Auto Quest và Bảng điều khiển Web thời gian thực.
+            Bảo vệ server bằng Anti-Nuke Ultra &lt;1ms &amp; Smart Backup, giải trí cùng Tài Xỉu, Bầu Cua,
+            Chứng Khoán, tự động làm Discord Quests và quản trị toàn diện ngay trên Web Dashboard.
           </p>
           <div class="hero-ctas">
             <button class="btn btn-gold" onclick="openInviteModal()">➕ Mời Bot Vào Server</button>
@@ -359,107 +416,101 @@
           </div>
         </div>
 
-        <!-- Giao diện /antinuke chuẩn của Bot Discord -->
-        <div class="dc-card">
-          <div class="dc-msg-head">
-            <div class="dc-bot-meta">
-              <div class="brand-ava" style="width:28px;height:28px;font-size:0.85rem;">🛡️</div>
+        <!-- MÔ PHỎNG 100% GIAO DIỆN /ANTINUKE THẬT TRONG DISCORD -->
+        <div class="dc-msg-wrap">
+          <div class="dc-author-row">
+            <div class="dc-author">
+              <div class="brand-ava" style="width:26px;height:26px;font-size:0.8rem;">🛡️</div>
               <span id="tryBotName">Bot Pro Max</span>
-              <span class="dc-app-tag">✓ APP</span>
-              <span style="font-size:0.75rem;color:var(--muted);font-weight:500;">/antinuke</span>
+              <span class="dc-app-badge">APP</span>
+              <span style="font-size:0.74rem;color:#8e95a5;font-weight:500;">/antinuke</span>
             </div>
-            <span style="font-size:0.73rem;color:var(--gold);font-weight:700;">↱ TRY ME!</span>
+            <span style="font-size:0.72rem;color:var(--gold);font-weight:700;">↱ BẤM THỬ TRỰC TIẾP</span>
           </div>
-          <div class="dc-embed">
-            <div class="dc-embed-title">🛡️ Hệ Thống Bảo Vệ Anti-Nuke Ultra</div>
-            <div class="dc-embed-lines">
-              • <strong>Trạng thái:</strong> <span id="dcStateTxt">🟢 ĐANG BẬT (24/7)</span><br/>
-              • <strong>Role Bảo Vệ:</strong> <code>@Bot Pro Max</code> (Vị trí tối ưu)<br/>
-              • <strong>Xử phạt:</strong> <code id="dcPunishTxt">BAN (Bot &lt;1ms)</code><br/>
-              • <strong>Smart Backup:</strong> <code id="dcBackupTxt">51 kênh • 21 roles • SHA: a4376f2a</code><br/>
-              • <strong>Lớp bảo vệ:</strong> <code>20/20 Module ON</code> • An ninh: <code>100/100</code>
+
+          <div class="dc-v2-container" id="simContainer">
+            <div class="png-sim">
+              <div class="png-top-accent"></div>
+              <div class="png-header">
+                <div>
+                  <div class="png-title">ANTI-NUKE ULTRA DASHBOARD</div>
+                  <div class="png-sub">Server: Discord Community | ID: 1546394094488518668</div>
+                </div>
+                <div class="png-pills">
+                  <div class="png-pill-score" id="simScorePill">AN NINH 95/100</div>
+                  <div class="png-pill-on" id="simStatusPill">ĐANG BẬT 24/7</div>
+                </div>
+              </div>
+
+              <div class="png-4cards">
+                <div class="png-mini-card"><span>Mức xử phạt</span><strong id="simPunish" style="color:#63b3ed;">BAN (Bot &lt;1ms)</strong></div>
+                <div class="png-mini-card"><span>Smart Backup</span><strong id="simBackup" style="color:#48bb78;">56 kênh | 21 role</strong></div>
+                <div class="png-mini-card"><span>Whitelist</span><strong style="color:#f6ad55;">5 Users | 3 Roles</strong></div>
+                <div class="png-mini-card"><span>Khẩn cấp</span><strong id="simLock" style="color:#a0aec0;">Bình thường</strong></div>
+              </div>
+
+              <div class="png-mods" id="simModGrid"></div>
+              <div class="png-foot" id="simFoot">19/20 Module đang bật | Role Bot: Top 1 (Tối ưu) | Cảnh báo: DM riêng Chủ Server</div>
             </div>
-            <div class="dc-reply-bar" id="dcSimOutput">
-              💡 Bấm thử các nút của Bot bên dưới để xem phản hồi thực tế!
+
+            <select class="dc-select" id="simModSelect" onchange="simToggleSelect(this)">
+              <option value="">Bật / Tắt từng Module bảo vệ...</option>
+            </select>
+            <select class="dc-select" onchange="simLogSelect(this)">
+              <option value="">Chọn kênh cảnh báo an ninh (#mod-log)...</option>
+              <option value="#mod-log">#mod-log</option>
+              <option value="#security-alerts">#security-alerts</option>
+            </select>
+
+            <div class="dc-btn-row">
+              <button class="dc-btn dc-blurple" onclick="simDiscordBtn('toggle')">🛡️ Bật / Tắt</button>
+              <button class="dc-btn dc-danger" onclick="simDiscordBtn('cleanup')">🧹 Dọn Rác Nuke</button>
+              <button class="dc-btn dc-gray" onclick="simDiscordBtn('lock')">🔒 Khóa / Mở Khóa</button>
             </div>
-          </div>
-          <div class="dc-select-mock">
-            <span>Bật / Tắt từng Module bảo vệ (20 lớp)...</span><span>⌄</span>
-          </div>
-          <div class="dc-btn-row">
-            <button class="dc-btn dc-blurple" onclick="simDiscordBtn('toggle')">🛡️ Bật / Tắt</button>
-            <button class="dc-btn dc-danger" onclick="simDiscordBtn('cleanup')">🧹 Dọn Rác Nuke</button>
-            <button class="dc-btn dc-gray" onclick="simDiscordBtn('lock')">🔒 Khóa / Mở Khóa</button>
-          </div>
-          <div class="dc-btn-row">
-            <button class="dc-btn dc-gray" onclick="simDiscordBtn('punish')">⚖️ Đổi Mức Phạt</button>
-            <button class="dc-btn dc-gray" onclick="simDiscordBtn('backup')">💾 Update Backup</button>
-            <button class="dc-btn dc-green" onclick="simDiscordBtn('restore')">♻️ Smart Restore</button>
-            <button class="dc-btn dc-blurple" onclick="simDiscordBtn('audit')">🔍 Quét Lỗ Hổng</button>
+            <div class="dc-btn-row">
+              <button class="dc-btn dc-gray" onclick="simDiscordBtn('punish')">⚖️ Đổi Mức Phạt</button>
+              <button class="dc-btn dc-gray" onclick="simDiscordBtn('backup')">💾 Update Backup</button>
+              <button class="dc-btn dc-green" onclick="simDiscordBtn('restore')">♻️ Smart Restore</button>
+              <button class="dc-btn dc-blurple" onclick="simDiscordBtn('audit')">🔍 Quét Lỗ Hổng</button>
+            </div>
+            <div class="dc-ephemeral hidden" id="simReply"></div>
           </div>
         </div>
       </section>
 
-      <!-- 6 TAB NGANG TƯƠNG TÁC (SÁNG KHUNG VÀNG KHI BẤM) -->
+      <!-- 6 TAB NGANG TƯƠNG TÁC SÁNG KHUNG VÀNG -->
       <section>
         <div class="strip-tabs">
           <div class="strip-item active" onclick="selectStripTab(0, this)"><div>⚡</div>Chặn Nuke &lt;1ms</div>
           <div class="strip-item" onclick="selectStripTab(1, this)"><div>💾</div>Smart Backup</div>
-          <div class="strip-item" onclick="selectStripTab(2, this)"><div>🔒</div>Lockdown Tức Thì</div>
-          <div class="strip-item" onclick="selectStripTab(3, this)"><div>🔍</div>Quét Lỗ Hổng</div>
-          <div class="strip-item" onclick="selectStripTab(4, this)"><div>🎮</div>Minigames &amp; Ví</div>
+          <div class="strip-item" onclick="selectStripTab(2, this)"><div>🎮</div>Minigames &amp; Ví</div>
+          <div class="strip-item" onclick="selectStripTab(3, this)"><div>🎯</div>Auto Quest 24/7</div>
+          <div class="strip-item" onclick="selectStripTab(4, this)"><div>🛠️</div>Tiện Ích Server</div>
           <div class="strip-item" onclick="selectStripTab(5, this)"><div>🎛️</div>Web Dashboard</div>
         </div>
         <div class="strip-detail">
           <div>
             <strong id="stripTitle">⚡ Chặn Nuke &lt;1ms qua Gateway Audit Log</strong>
-            <p id="stripDesc">Bắt trực tiếp sự kiện phá hoại ngay từ WebSocket của Discord và bắn lệnh Raw HTTP Ban trước khi bot lạ kịp tạo kênh rác.</p>
+            <p id="stripDesc">Bắt trực tiếp sự kiện phá hoại từ WebSocket Discord và bắn lệnh Raw HTTP Ban trước khi bot lạ kịp tạo kênh rác.</p>
           </div>
           <button class="btn btn-dark btn-rect" onclick="openDashboard(event)">Mở trong Dashboard →</button>
         </div>
       </section>
 
-      <section class="sec" id="tinh-nang">
-        <span class="sec-tag">Tính Năng Vượt Trội</span>
-        <h2>Được thiết kế cho tốc độ và sự an toàn tuyệt đối</h2>
-        <p class="sec-sub">Kiểm soát toàn bộ server trên Discord lẫn giao diện Web mà không cần cấu hình phức tạp.</p>
+      <!-- KHO LỆNH & TÍNH NĂNG ĐẦY ĐỦ (80+ LỆNH) -->
+      <section class="sec" id="kho-lenh">
+        <span class="sec-tag">80+ Lệnh Slash (/) &amp; Prefix (,)</span>
+        <h2>Đầy đủ từ Bảo Mật, Minigames đến Tiện Ích Server</h2>
+        <p class="sec-sub">Bấm vào từng nhóm bên dưới để xem các tính năng nổi bật mà bot đang phục vụ trên Discord.</p>
 
-        <div class="num-grid">
-          <div class="num-item">
-            <span>01</span>
-            <h3>Fast-Ban Gateway &lt;1ms</h3>
-            <p>Bắt trực tiếp sự kiện từ Discord Gateway Audit Log và bắn lệnh Ban thô trước khi bot phá hoại kịp tạo kênh rác.</p>
-          </div>
-          <div class="num-item">
-            <span>02</span>
-            <h3>Smart Backup &amp; Rollback</h3>
-            <p>Lưu toàn bộ danh mục, kênh, role và phân quyền Overwrites kèm Checksum SHA-256. Tự dọn rác và dựng lại nguyên vẹn.</p>
-          </div>
-          <div class="num-item">
-            <span>03</span>
-            <h3>Đăng Nhập Discord Tức Thì</h3>
-            <p>Đăng nhập bằng tài khoản Discord để quản lý đúng những server mà bạn làm Chủ hoặc Quản trị viên.</p>
-          </div>
+        <div class="cat-pills">
+          <button class="cat-pill active" onclick="showCmdCat('antinuke', this)">🛡️ Anti-Nuke &amp; Backup</button>
+          <button class="cat-pill" onclick="showCmdCat('minigames', this)">🎮 Minigames &amp; Kinh Tế</button>
+          <button class="cat-pill" onclick="showCmdCat('quest', this)">🎯 Auto Quest &amp; Huy Hiệu</button>
+          <button class="cat-pill" onclick="showCmdCat('utility', this)">🛠️ Quản Trị &amp; Tiện Ích</button>
         </div>
 
-        <div class="hair-grid" style="margin-top:26px;">
-          <div class="hair-item">
-            <h4>Cầu chì chống Ban All</h4>
-            <p>Tự động giới hạn ngưỡng Fast-Ban cho người thật, đảm bảo không bao giờ ban nhầm hàng loạt thành viên.</p>
-          </div>
-          <div class="hair-item">
-            <h4>Quét lỗ hổng bảo mật (0-100 điểm)</h4>
-            <p>Chấm điểm an ninh server, phát hiện role `@everyone` hở quyền hoặc bot lạ ngoài Whitelist.</p>
-          </div>
-          <div class="hair-item">
-            <h4>Auto Quest &amp; Minigames</h4>
-            <p>Tích hợp hệ thống Tài Xỉu, Bầu Cua, Chứng Khoán, Bảng Xếp Hạng và tự động hoàn thành Discord Quests.</p>
-          </div>
-          <div class="hair-item">
-            <h4>Hỗ trợ Slash (/) &amp; Prefix (,)</h4>
-            <p>Mọi lệnh đều chạy song song cả dấu `/` lẫn `,` và `!` mượt mà kèm giao diện Components V2.</p>
-          </div>
-        </div>
+        <div class="cmd-grid" id="cmdShowcaseGrid"></div>
       </section>
 
       <section class="sec" id="hoi-dap">
@@ -472,7 +523,7 @@
             <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
               <span>Làm sao để vào Dashboard quản lý server của tôi?</span><span>⌄</span>
             </button>
-            <div class="faq-a">Bấm nút <strong>Dashboard</strong> ở góc trên và chọn <strong>Đăng nhập bằng Discord</strong>. Web sẽ tự nhận diện các server bạn làm Chủ hoặc Quản trị viên.</div>
+            <div class="faq-a">Bấm nút <strong>Dashboard</strong> ở góc trên và chọn <strong>Tiếp tục với Discord</strong>. Web sẽ tự nhận diện các server bạn làm Chủ hoặc Quản trị viên.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
@@ -482,9 +533,9 @@
           </div>
           <div class="faq-item">
             <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-              <span>Thông báo cảnh báo Anti-Nuke gửi ở đâu?</span><span>⌄</span>
+              <span>Bot hỗ trợ những Minigame &amp; Tiện ích nào?</span><span>⌄</span>
             </button>
-            <div class="faq-a">Cảnh báo và báo cáo khôi phục được gửi riêng qua tin nhắn DM cho Chủ Server để giữ bảo mật và không bị mất khi kênh bị xóa.</div>
+            <div class="faq-a">Bot có đầy đủ Tài Xỉu, Bầu Cua, Sàn Chứng Khoán, Ví tiền liên server, Auto Quest 24/7, Giveaway, Snipe tin nhắn xóa, AFK, Nhật ký Audit và Thống kê hoạt động.</div>
           </div>
         </div>
       </section>
@@ -522,7 +573,6 @@
         <button class="side-item" data-tab="messages" onclick="switchTab('messages', this)"><span>📨 Gửi Tin &amp; Thông Báo</span></button>
       </div>
 
-      <!-- Mục Quản Trị Tối Cao tự động ẩn hoàn toàn với người thường, chỉ hiện cho ID trong SUPER_ADMIN_IDS -->
       <div id="ownerSideSection" class="hidden">
         <div class="side-label" style="margin-top:10px;color:var(--gold);">Quản Trị Hệ Thống</div>
         <div class="side-nav">
@@ -554,7 +604,6 @@
       </div>
 
       <div class="dash-content">
-        <!-- TAB: OVERVIEW -->
         <div id="tab-overview">
           <h2 style="font-size:1.55rem;font-weight:800;">Dashboard</h2>
           <p style="color:var(--muted);font-size:0.9rem;margin-bottom:18px;">Tổng quan trạng thái bảo vệ và thông số máy chủ Discord của bạn.</p>
@@ -607,7 +656,6 @@
           </div>
         </div>
 
-        <!-- TAB: ANTI-NUKE -->
         <div id="tab-antinuke" class="hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
             <div>
@@ -626,7 +674,6 @@
           </div>
         </div>
 
-        <!-- TAB: BACKUP -->
         <div id="tab-backup" class="hidden">
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">💾 Smart Backup &amp; Quét Lỗ Hổng</h2>
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Sao lưu toàn bộ cấu trúc kênh, role, overwrites và kiểm tra an ninh server.</p>
@@ -649,7 +696,6 @@
           </div>
         </div>
 
-        <!-- TAB: MESSAGES -->
         <div id="tab-messages" class="hidden">
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">📨 Gửi Tin Nhắn Lên Discord</h2>
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Soạn Embed thông báo và đẩy thẳng vào kênh trong server bạn đang chọn.</p>
@@ -661,7 +707,6 @@
           </div>
         </div>
 
-        <!-- TAB: OWNER ADMIN (CHỈ HIỆN KHI ĐÚNG DISCORD ID CHỦ BOT) -->
         <div id="tab-owner" class="hidden">
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">👑 Quản Trị Hệ Thống</h2>
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Điều khiển toàn bộ hệ thống Bot &amp; danh sách các máy chủ đang hoạt động.</p>
@@ -691,13 +736,13 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: MỜI BOT ==================== -->
+  <!-- MODAL: MỜI BOT -->
   <div id="inviteModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('inviteModal')">
     <div class="modal-card" style="text-align:center;">
       <button class="modal-close" onclick="closeModal('inviteModal')">✕</button>
       <div class="modal-icon">🤖</div>
       <h3 style="font-size:1.25rem;font-weight:800;">Mời Bot Vào Server</h3>
-      <p style="color:var(--muted);font-size:0.86rem;margin-top:6px;">Thêm bot vào máy chủ Discord để kích hoạt Anti-Nuke &amp; Smart Backup.</p>
+      <p style="color:var(--muted);font-size:0.86rem;margin-top:6px;">Thêm bot vào máy chủ Discord để kích hoạt Anti-Nuke, Minigames &amp; Tiện Ích.</p>
       <div class="modal-row" style="text-align:left;">
         <div>
           <strong style="font-size:0.92rem;">Bot Pro Max (Full Quyền)</strong>
@@ -713,7 +758,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ĐĂNG NHẬP DISCORD CỘNG ĐỒNG ==================== -->
+  <!-- MODAL: ĐĂNG NHẬP DISCORD CỘNG ĐỒNG (SẠCH SẼ) -->
   <div id="loginModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('loginModal')">
     <div class="modal-card" style="text-align:center;">
       <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
@@ -725,13 +770,6 @@
       <button class="btn btn-gold" style="width:100%;padding:12px;margin-top:18px;" onclick="loginWithDiscord()">
         🔗 Tiếp Tục Với Discord
       </button>
-      <div class="modal-row" style="text-align:left;background:#12141b;margin-top:16px;">
-        <div style="font-size:0.76rem;color:var(--muted);min-width:0;flex:1;">
-          <strong>Redirect URI cần có trong Discord Dev Portal:</strong><br/>
-          <code id="redirectUriPreview" style="color:var(--gold);word-break:break-all;">https://kietcackieu.github.io/</code>
-        </div>
-        <button class="btn btn-dark btn-rect" style="padding:6px 10px;font-size:0.75rem;" onclick="copyRedirectUri()">Copy</button>
-      </div>
     </div>
   </div>
 
@@ -766,16 +804,153 @@
     const STRIP_DETAILS = [
       { title: "⚡ Chặn Nuke <1ms qua Gateway Audit Log", desc: "Bắt trực tiếp sự kiện phá hoại từ WebSocket Discord và bắn lệnh Raw HTTP Ban trước khi bot lạ kịp tạo kênh rác." },
       { title: "💾 Smart Backup & Rollback nguyên vẹn", desc: "Lưu toàn bộ danh mục, kênh, role và phân quyền Overwrites kèm Checksum SHA-256. Tự động dọn kênh rác và dựng lại server." },
-      { title: "🔒 Lockdown Khẩn Cấp & Quarantine", desc: "Tạm cách ly quyền nguy hiểm của các role staff chỉ với 1 nút bấm và khôi phục nguyên vẹn 100% quyền cũ khi mở khóa." },
-      { title: "🔍 Quét Lỗ Hổng An Ninh (0-100 điểm)", desc: "Phát hiện ngay role @everyone hở quyền, bot lạ ngoài Whitelist hoặc Role Bot chưa đặt ở vị trí Top 1." },
-      { title: "🎮 Minigames, Kinh Tế & Auto Quest", desc: "Tích hợp Tài Xỉu, Bầu Cua, Chứng Khoán liên server và hệ thống tự động hoàn thành nhiệm vụ Discord Quests." },
+      { title: "🎮 Hệ thống Minigames & Ví tiền Liên Server", desc: "Chơi Tài Xỉu, Bầu Cua, Sàn Chứng Khoán trực tiếp trên Discord với bảng xếp hạng đại gia và giao dịch theo thời gian thực." },
+      { title: "🎯 Auto Quest & Huy Hiệu tự động 24/7", desc: "Hỗ trợ nhận và hoàn thành Discord Quests tự động, thông báo tiến độ qua DM và nhắc nhận thưởng nhanh chóng." },
+      { title: "🛠️ Quản Trị & Tiện Ích Server toàn diện", desc: "Đầy đủ Giveaway, Snipe tin nhắn xóa, AFK, Nhật ký Audit log, Cảnh cáo, Khóa kênh và Thống kê hoạt động." },
       { title: "🎛️ Web Dashboard Đồng Bộ Thời Gian Thực", desc: "Đăng nhập Discord để bật/tắt 20 lớp bảo vệ, cập nhật Backup, xem nhật ký và gửi tin nhắn ngay từ trình duyệt." }
     ];
+
+    const CMD_SHOWCASE = {
+      antinuke: [
+        { cmd: "/antinuke", desc: "Mở bảng điều khiển ảnh Dashboard 20 lớp bảo vệ, nút Lockdown, Dọn Rác & Smart Restore." },
+        { cmd: "/backup", desc: "Chụp bản sao lưu cấu trúc Server (0 API Call), kiểm tra Checksum SHA-256 hoặc xuất JSON." },
+        { cmd: "/antinuke_audit", desc: "Quét lỗ hổng bảo mật toàn Server, chấm điểm 0–100 và chỉ ra điểm yếu cần sửa." },
+        { cmd: "/whitelist", desc: "Thêm hoặc gỡ người dùng / bot tin cậy khỏi danh sách kiểm soát Anti-Nuke." },
+        { cmd: "/whitelistrole", desc: "Miễn trừ kiểm soát cho Role nhân sự cấp cao (chỉ áp dụng cho người thật)." },
+        { cmd: "Auto-Panic Quarantine", desc: "Tự động đóng băng Backup & cách ly quyền khi phát hiện tấn công phối hợp nhiều tài khoản." }
+      ],
+      minigames: [
+        { cmd: "/taixiu & ,tx", desc: "Sòng Tài Xỉu trực quan đặt cược theo thời gian thực, hỗ trợ all-in, 50%, 10k, 10tr..." },
+        { cmd: "/baucua & ,bc", desc: "Mini game Bầu Cua Tôm Cá đặt cửa linh hoạt ngay trên kênh chat với giao diện nút bấm." },
+        { cmd: "/chungkhoan", desc: "Sàn giao dịch chứng khoán ảo có biểu đồ nến/đường vẽ ảnh PNG & đòn bẩy Long/Short." },
+        { cmd: "/vi & ,bal", desc: "Kiểm tra số dư ví tiền liên server đồng bộ trên toàn bộ máy chủ có mặt bot." },
+        { cmd: "/chuyentien", desc: "Chuyển tiền nhanh chóng cho bạn bè và người chơi khác trong cộng đồng." },
+        { cmd: "/top & /diemdanh", desc: "Nhận thưởng điểm danh mỗi ngày và đua Top đại gia toàn hệ thống." }
+      ],
+      quest: [
+        { cmd: "/autoquest", desc: "Mở bảng điều khiển tự động hoàn thành Discord Quests (Xem Video, Treo Game, Activity)." },
+        { cmd: "Auto Quest 24/7", desc: "Tự động quét định kỳ và hoàn thành nhiệm vụ mới cho người dùng đã đăng ký phiên nền." },
+        { cmd: "Chọn Tốc Độ", desc: "Tùy chỉnh 3 chế độ An Toàn / Bình Thường / Nhanh và theo dõi thanh tiến độ qua DM." },
+        { cmd: "/badgespoofer", desc: "Quản lý tiến độ huy hiệu Game Variety / Game Time với danh sách 10,000+ game Discord." },
+        { cmd: "Kiểm tra hồ sơ", desc: "Tra cứu nhanh trạng thái Quest khả dụng, thời lượng còn lại và danh sách huy hiệu." },
+        { cmd: "/baotriquest", desc: "Chế độ bảo trì riêng cho hệ thống Quest khi Discord cập nhật API mới." }
+      ],
+      utility: [
+        { cmd: "/giveaway", desc: "Tổ chức tặng quà tự động có đếm ngược, chọn nhiều người thắng và nút Reroll." },
+        { cmd: "/snipe", desc: "Xem lại tin nhắn vừa bị xóa gần nhất trong kênh kèm ảnh/nội dung gốc." },
+        { cmd: "/afk", desc: "Bật trạng thái bận, tự động báo lại cho người tag bạn biết lý do vắng mặt." },
+        { cmd: "/setnhatky", desc: "Ghi log chi tiết mọi sự kiện xóa/sửa tin nhắn, vào/ra voice, ban/kick thành viên." },
+        { cmd: "/canhcao & /mute", desc: "Quản trị kỷ luật thành viên chuyên nghiệp: cảnh cáo, mute, kick, ban, khóa kênh." },
+        { cmd: "/thongkeserver", desc: "Thống kê tương tác tin nhắn, thời gian online và hoạt động nổi bật của máy chủ." }
+      ]
+    };
 
     const $ = (id) => document.getElementById(id);
     let stateData = { public: null, guilds: [], logs: [] };
     let session = { oauthToken: null, user: null };
-    let simState = { enabled: true, punishIdx: 0, locked: false };
+
+    // Simulator State for 100% Discord /antinuke Replica
+    let sim = {
+      enabled: true,
+      punishIdx: 0,
+      locked: false,
+      mods: Object.fromEntries(Object.keys(MODULE_LABELS).map((k) => [k, k !== "anti_ping"]))
+    };
+
+    function renderSimPanel() {
+      const wrap = $("simContainer");
+      wrap.classList.toggle("off", !sim.enabled);
+      $("simStatusPill").textContent = sim.enabled ? "ĐANG BẬT 24/7" : "ĐANG TẮT";
+
+      const keys = Object.keys(MODULE_LABELS);
+      const onCnt = keys.filter((k) => sim.enabled && sim.mods[k]).length;
+      $("simScorePill").textContent = `AN NINH ${sim.enabled ? 75 + Math.round((onCnt / 20) * 25) : 45}/100`;
+
+      const punishes = ["BAN (Bot <1ms)", "KICK (An toàn)", "STRIPSTAFF"];
+      $("simPunish").textContent = punishes[sim.punishIdx];
+      $("simLock").textContent = sim.locked ? "ĐANG LOCKDOWN" : "Bình thường";
+      $("simLock").style.color = sim.locked ? "#ef4444" : "#a0aec0";
+      $("simFoot").textContent = `${onCnt}/20 Module đang bật | Role Bot: Top 1 (Tối ưu) | Cảnh báo: DM riêng Chủ Server`;
+
+      $("simModGrid").innerHTML = keys.map((k) => {
+        const isOn = sim.enabled && sim.mods[k];
+        return `<div class="png-mod ${isOn ? "" : "off"}" onclick="simToggleMod('${k}')">
+          <div class="png-mod-l"><span class="png-dot"></span><span>${MODULE_LABELS[k]}</span></div>
+          <div class="png-sw">${isOn ? "ON" : "OFF"}</div>
+        </div>`;
+      }).join("");
+
+      const sel = $("simModSelect");
+      if (sel.options.length <= 1) {
+        keys.forEach((k) => {
+          const o = document.createElement("option");
+          o.value = k;
+          o.textContent = `Bật / Tắt: ${MODULE_LABELS[k]}`;
+          sel.appendChild(o);
+        });
+      }
+    }
+
+    function simReplyMsg(txt) {
+      const el = $("simReply");
+      el.textContent = txt;
+      el.classList.remove("hidden");
+    }
+
+    function simToggleMod(k) {
+      sim.enabled = true;
+      sim.mods[k] = !sim.mods[k];
+      renderSimPanel();
+      simReplyMsg(`⚙️ Đã ${sim.mods[k] ? "BẬT" : "TẮT"} module ${MODULE_LABELS[k]}!`);
+    }
+
+    function simToggleSelect(sel) {
+      if (!sel.value) return;
+      simToggleMod(sel.value);
+      sel.value = "";
+    }
+
+    function simLogSelect(sel) {
+      if (!sel.value) return;
+      simReplyMsg(`📢 Đã chọn kênh nhận cảnh báo Anti-Nuke: ${sel.value}`);
+      sel.value = "";
+    }
+
+    function simDiscordBtn(type) {
+      if (type === "toggle") {
+        sim.enabled = !sim.enabled;
+        simReplyMsg(`🛡️ Đã chuyển Anti-Nuke sang: ${sim.enabled ? "🟢 BẬT (24/7)" : "🔴 TẮT"}`);
+      } else if (type === "punish") {
+        sim.punishIdx = (sim.punishIdx + 1) % 3;
+        simReplyMsg(`⚖️ Đã đổi mức xử phạt mặc định sang: ${["BAN", "KICK", "STRIPSTAFF"][sim.punishIdx]}`);
+      } else if (type === "lock") {
+        sim.locked = !sim.locked;
+        simReplyMsg(sim.locked ? "🔒 ĐÃ KHÓA KHẨN CẤP toàn bộ kênh & cách ly quyền staff!" : "🔓 ĐÃ MỞ KHÓA & khôi phục quyền gốc cho staff!");
+      } else if (type === "cleanup") {
+        simReplyMsg("🧹 Đã dọn sạch kênh rác trùng tên, webhook lạ & khóa quyền bot phá hoại!");
+      } else if (type === "backup") {
+        simReplyMsg("💾 Đã Update Backup trong 0.005s (56 kênh • 21 roles • SHA: a4376f2a)!");
+      } else if (type === "restore") {
+        simReplyMsg("♻️ Smart Restore: Toàn bộ Kênh, Role & Overwrites khớp 100% bản Backup!");
+      } else if (type === "audit") {
+        const keys = Object.keys(MODULE_LABELS);
+        const onCnt = keys.filter((k) => sim.enabled && sim.mods[k]).length;
+        simReplyMsg(`🔍 Điểm An Ninh Server: ${sim.enabled ? 75 + Math.round((onCnt / 20) * 25) : 45}/100`);
+      }
+      renderSimPanel();
+    }
+
+    function showCmdCat(cat, btn) {
+      document.querySelectorAll(".cat-pill").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const list = CMD_SHOWCASE[cat] || [];
+      $("cmdShowcaseGrid").innerHTML = list.map((item) => `
+        <div class="cmd-card">
+          <div class="cmd-name">${item.cmd}</div>
+          <p>${item.desc}</p>
+        </div>
+      `).join("");
+    }
 
     function toast(msg, isErr = false) {
       const el = $("toast");
@@ -796,42 +971,11 @@
       $("stripDesc").textContent = STRIP_DETAILS[idx].desc;
     }
 
-    function simDiscordBtn(type) {
-      const punishes = ["BAN (Bot <1ms)", "KICK (An toàn)", "STRIPSTAFF"];
-      if (type === "toggle") {
-        simState.enabled = !simState.enabled;
-        $("dcStateTxt").textContent = simState.enabled ? "🟢 ĐANG BẬT (24/7)" : "🔴 ĐANG TẮT";
-        $("dcSimOutput").textContent = simState.enabled ? "🛡️ Đã BẬT toàn bộ 20 lớp bảo vệ Anti-Nuke!" : "🔴 Đã tạm TẮT Anti-Nuke.";
-      } else if (type === "punish") {
-        simState.punishIdx = (simState.punishIdx + 1) % punishes.length;
-        $("dcPunishTxt").textContent = punishes[simState.punishIdx];
-        $("dcSimOutput").textContent = `⚖️ Đã đổi mức xử phạt mặc định sang: ${punishes[simState.punishIdx]}`;
-      } else if (type === "lock") {
-        simState.locked = !simState.locked;
-        $("dcSimOutput").textContent = simState.locked ? "🔒 ĐÃ KHÓA KHẨN CẤP toàn bộ kênh & cách ly role staff!" : "🔓 ĐÃ MỞ KHÓA & khôi phục quyền gốc cho staff!";
-      } else if (type === "cleanup") {
-        $("dcSimOutput").textContent = "🧹 Đã dọn sạch 0 kênh rác, 0 webhook lạ và vô hiệu hóa bot phá hoại!";
-      } else if (type === "backup") {
-        $("dcBackupTxt").textContent = "51 kênh • 21 roles • SHA: a4376f2a";
-        $("dcSimOutput").textContent = "💾 Đã Update Backup thành công trong 0.005 giây (0 Rate-Limit)!";
-      } else if (type === "restore") {
-        $("dcSimOutput").textContent = "♻️ Toàn bộ Kênh, Role & Overwrites đều đang khớp 100% với bản Backup!";
-      } else if (type === "audit") {
-        $("dcSimOutput").textContent = "🔍 Điểm An Ninh Server: 100/100 (Hạng S — Siêu An Toàn)!";
-      }
-    }
-
     function getCanonicalRedirectUri() {
       if (window.location.hostname.endsWith("github.io")) {
         return window.location.origin + "/";
       }
       return "https://kietcackieu.github.io/";
-    }
-
-    function copyRedirectUri() {
-      const uri = getCanonicalRedirectUri();
-      navigator.clipboard?.writeText(uri);
-      toast(`Đã copy: ${uri}`);
     }
 
     async function syncState() {
@@ -926,7 +1070,6 @@
     function openDashboard(e) {
       if (e) e.preventDefault();
       if (!session.user) {
-        $("redirectUriPreview").textContent = getCanonicalRedirectUri();
         $("loginModal").classList.remove("hidden");
         return;
       }
@@ -1128,6 +1271,8 @@
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
+      renderSimPanel();
+      showCmdCat("antinuke");
       await syncState();
       if (window.location.hash.includes("access_token=")) {
         const params = new URLSearchParams(window.location.hash.slice(1));
