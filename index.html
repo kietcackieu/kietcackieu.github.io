@@ -3,606 +3,1088 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bot Pro Max | Dev Dashboard &amp; Anti-Nuke Control</title>
+  <title>Bot Pro Max | Hệ Thống Bảo Vệ Anti-Nuke &amp; Quản Lý Server</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #090b10;
-      --bg-elev: #111520;
-      --bg-card: #151a28;
-      --border: #232a3d;
-      --border-hi: #34405c;
-      --text: #f3f5fa;
-      --muted: #94a0b8;
-      --primary: #5865f2;
-      --primary-hi: #7289ff;
+      --bg: #070709;
+      --bg-panel: #0e0f13;
+      --bg-card: #13151b;
+      --bg-hover: #191c24;
+      --border: #20232d;
+      --border-hi: #2f3444;
+      --text: #f4f4f6;
+      --muted: #8e95a5;
+      --gold: #facc15;
+      --gold-dim: #eab308;
+      --gold-glow: rgba(250, 204, 21, 0.22);
       --green: #22c55e;
       --red: #ef4444;
-      --amber: #f59e0b;
-      --cyan: #38bdf8;
+      --blue: #3b82f6;
+      --purple: #a855f7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(88, 101, 242, 0.22), transparent),
-        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    button, input, select, textarea { font-family: inherit; }
 
-    /* Navbar */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(9, 11, 16, 0.78);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+    .hidden { display: none !important; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ==================== FLOATING PILL NAVBAR (HOME) ==================== */
+    .home-bg {
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -6%, rgba(234, 179, 8, 0.16), transparent),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 26px 26px;
     }
-    .nav {
-      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    .nav-wrap {
+      position: sticky; top: 14px; z-index: 60; padding: 0 16px; margin-top: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
-    .brand-logo {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), #8b5cf6);
-      display: grid; place-items: center; font-weight: 800; color: #fff;
-      box-shadow: 0 0 24px rgba(88, 101, 242, 0.45);
-      overflow: hidden;
+    .pill-nav {
+      max-width: 1160px; margin: 0 auto; height: 62px; padding: 0 14px 0 20px;
+      background: rgba(14, 15, 19, 0.82); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 999px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
     }
-    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
-    .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-ava {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: #09090b;
+      display: grid; place-items: center; font-weight: 900; overflow: hidden;
+    }
+    .brand-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: 0.9rem; font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
-    .nav-right { display: flex; align-items: center; gap: 12px; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-      background: rgba(34, 197, 94, 0.12); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.28);
-    }
-    .status-pill.offline {
-      background: rgba(239, 68, 68, 0.12); color: #fca5a5; border-color: rgba(239, 68, 68, 0.28);
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
-    .status-pill.offline .dot { background: var(--red); box-shadow: 0 0 10px var(--red); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
 
-    /* Buttons */
+    .status-dot-pill {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.8rem; font-weight: 500; color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.off { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
       border: 1px solid transparent; cursor: pointer; transition: 0.16s ease;
-      font-family: inherit;
     }
-    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 24px rgba(88, 101, 242, 0.35); }
-    .btn-primary:hover { background: var(--primary-hi); transform: translateY(-1px); }
-    .btn-secondary { background: var(--bg-card); color: var(--text); border-color: var(--border-hi); }
-    .btn-secondary:hover { background: #1d2438; border-color: #4a597d; }
-    .btn-success { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
-    .btn-success:hover { background: rgba(34, 197, 94, 0.26); }
-    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
-    .btn-danger:hover { background: rgba(239, 68, 68, 0.26); }
-    .btn-warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
-    .btn-warn:hover { background: rgba(245, 158, 11, 0.25); }
-    .btn-sm { padding: 8px 13px; font-size: 0.83rem; border-radius: 8px; }
+    .btn-gold {
+      background: linear-gradient(135deg, #fde047, #eab308); color: #09090b;
+      box-shadow: 0 8px 26px var(--gold-glow);
+    }
+    .btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-dark { background: #14161d; color: var(--text); border-color: var(--border-hi); }
+    .btn-dark:hover { background: #1c1f29; border-color: #464e66; }
+    .btn-rect { border-radius: 10px; padding: 9px 15px; font-weight: 600; font-size: 0.85rem; }
+    .btn-green { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.32); }
+    .btn-green:hover { background: rgba(34, 197, 94, 0.24); }
+    .btn-red { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.32); }
+    .btn-red:hover { background: rgba(239, 68, 68, 0.24); }
 
-    /* Hero */
-    .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 38px; align-items: center; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-      background: rgba(88, 101, 242, 0.14); color: #b5beff; border: 1px solid rgba(88, 101, 242, 0.35);
-      margin-bottom: 18px;
+    .user-chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 5px;
+      border-radius: 999px; background: #161820; border: 1px solid var(--border-hi);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .user-chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+
+    /* ==================== HERO (TICKET KING LAYOUT) ==================== */
+    .hero { padding: 68px 0 46px; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 42px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(2.1rem, 4.2vw, 3.25rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em;
+      font-size: clamp(2.2rem, 4.4vw, 3.45rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.03em;
       margin-bottom: 18px;
     }
-    .hero h1 span {
-      background: linear-gradient(90deg, #818cf8, #38bdf8, #4ade80);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin-bottom: 28px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { color: var(--muted); font-size: 1.02rem; max-width: 520px; margin-bottom: 26px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
 
-    /* Preview Discord Card */
-    .discord-mock {
-      background: #1e212b; border: 1px solid var(--border-hi); border-radius: 16px;
-      padding: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--border); }
+    .h-stat strong { display: block; font-size: 1.45rem; font-weight: 800; }
+    .h-stat span { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Interactive Try Me Discord Card */
+    .try-box {
+      background: #101218; border: 1px solid var(--border-hi); border-radius: 16px;
+      padding: 20px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
     }
-    .mock-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .mock-ava {
-      width: 38px; height: 38px; border-radius: 50%; background: var(--primary);
-      display: grid; place-items: center; font-weight: 700;
+    .try-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .try-bot { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .try-app { background: #5865f2; color: #fff; font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+    .try-embed {
+      background: #171921; border: 1px solid var(--border); border-left: 3px solid var(--gold);
+      border-radius: 8px; padding: 14px 16px; font-size: 0.87rem; min-height: 150px;
     }
-    .mock-tag {
-      font-size: 0.7rem; font-weight: 700; background: var(--primary); color: #fff;
-      padding: 2px 6px; border-radius: 4px; margin-left: 6px;
+    .try-embed h4 { font-size: 0.92rem; margin-bottom: 8px; color: #fff; }
+    .try-embed p { color: #b7becd; font-size: 0.84rem; white-space: pre-line; }
+    .try-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .try-btn {
+      padding: 7px 13px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      border: none; background: #262936; color: #e5e7eb; transition: 0.15s;
     }
-    .mock-embed {
-      background: #262a36; border-left: 4px solid var(--green); border-radius: 8px;
-      padding: 14px 16px; font-size: 0.88rem;
+    .try-btn.active { background: #5865f2; color: #fff; }
+    .try-btn:hover { filter: brightness(1.15); }
+
+    /* 6-tab horizontal bar */
+    .strip-tabs {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+      padding: 26px 0 42px; border-bottom: 1px solid var(--border); text-align: center;
     }
-    .mock-embed h4 { font-size: 0.95rem; margin-bottom: 6px; }
-    .mock-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .mock-btn {
-      padding: 6px 12px; border-radius: 6px; background: #2b3040; border: 1px solid #394158;
-      font-size: 0.8rem; font-weight: 600; color: #dbe2f2;
+    .strip-item { padding: 10px 6px; border-radius: 10px; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+    .strip-item.active { color: var(--gold); background: rgba(250, 204, 21, 0.06); }
+    .strip-item div { font-size: 1.25rem; margin-bottom: 6px; }
+
+    /* Numbered 01 02 03 & Hairline Feature List */
+    .sec { padding: 64px 0; }
+    .sec-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: rgba(250, 204, 21, 0.1); color: var(--gold); border: 1px solid rgba(250, 204, 21, 0.25);
+      margin-bottom: 12px;
+    }
+    .sec h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sec-sub { color: var(--muted); max-width: 620px; margin-bottom: 36px; }
+
+    .num-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding-bottom: 48px; border-bottom: 1px solid var(--border); }
+    .num-item span { display: block; font-size: 0.82rem; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
+    .num-item h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .num-item p { font-size: 0.9rem; color: var(--muted); }
+
+    .hair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 42px; }
+    .hair-item { padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .hair-item h4 { font-size: 0.98rem; margin-bottom: 4px; }
+    .hair-item p { font-size: 0.86rem; color: var(--muted); }
+
+    /* FAQ Accordion */
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; background: none; border: none; color: var(--text); padding: 18px 20px;
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.96rem; font-weight: 700; cursor: pointer;
+    }
+    .faq-a { padding: 0 20px 18px; color: var(--muted); font-size: 0.89rem; display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ==================== MODAL POPUP ==================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(8px);
+      display: grid; place-items: center; padding: 18px;
+    }
+    .modal-card {
+      width: 100%; max-width: 440px; background: #0f1117; border: 1px solid var(--border-hi);
+      border-radius: 20px; padding: 26px; position: relative; box-shadow: 0 28px 80px rgba(0,0,0,0.8);
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
+      background: #1a1d26; border: 1px solid var(--border); color: var(--muted); cursor: pointer; font-size: 1rem;
+    }
+    .modal-icon {
+      width: 48px; height: 48px; border-radius: 14px; background: #181b24; border: 1px solid var(--border-hi);
+      display: grid; place-items: center; font-size: 1.4rem; margin: 0 auto 14px;
+    }
+    .modal-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px; border-radius: 12px; background: #151821; border: 1px solid var(--border); margin-top: 12px;
+    }
+    .input {
+      width: 100%; background: #090b10; color: var(--text); border: 1px solid var(--border-hi);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; outline: none;
+    }
+    .input:focus { border-color: var(--gold); }
+
+    /* ==================== TICKET KING STYLE DASHBOARD ==================== */
+    .dash-shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; background: #08090c; }
+    .sidebar {
+      background: #0c0d11; border-right: 1px solid var(--border); padding: 16px 14px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .side-brand {
+      display: flex; align-items: center; justify-content: space-between; padding: 4px 6px;
+      font-weight: 800; font-size: 1rem;
+    }
+    .server-select-box {
+      background: #13151c; border: 1px solid var(--border-hi); border-radius: 12px; padding: 10px;
+    }
+    .server-select-box select {
+      width: 100%; background: transparent; color: var(--text); border: none; outline: none;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .server-select-box select option { background: #13151c; color: var(--text); }
+    .side-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 6px 10px 2px; }
+    .side-nav { display: flex; flex-direction: column; gap: 4px; }
+    .side-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; color: var(--muted); font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; background: none; width: 100%; text-align: left;
+    }
+    .side-item:hover { background: #141720; color: var(--text); }
+    .side-item.active { background: #171a24; color: var(--text); border-color: var(--border-hi); }
+    .crown { color: var(--gold); font-size: 0.9rem; }
+
+    .dash-main { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      height: 60px; padding: 0 24px; border-bottom: 1px solid var(--border); background: #0a0b0f;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .breadcrumb { font-size: 0.86rem; color: var(--muted); }
+    .breadcrumb strong { color: var(--text); }
+    .dash-content { padding: 24px; max-width: 1260px; width: 100%; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+    .kpi-card {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .kpi-card span { font-size: 0.82rem; color: var(--muted); }
+    .kpi-card strong { display: block; font-size: 1.65rem; font-weight: 800; margin-top: 6px; }
+    .kpi-ico {
+      width: 34px; height: 34px; border-radius: 9px; background: rgba(250, 204, 21, 0.1); color: var(--gold);
+      display: grid; place-items: center; font-size: 0.95rem; border: 1px solid rgba(250, 204, 21, 0.22);
     }
 
-    /* Features */
-    .section { padding: 48px 0; }
-    .section-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
-    .section-head h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .section-head p { color: var(--muted); }
-    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
-      transition: 0.18s ease;
+    .res-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 28px;
+      padding: 14px 18px; margin-bottom: 20px; border-radius: 12px;
+      background: var(--bg-panel); border: 1px solid var(--border); font-size: 0.88rem; color: var(--muted);
     }
-    .card:hover { border-color: var(--border-hi); }
-    .feat-icon {
-      width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center;
-      font-size: 1.25rem; background: rgba(88, 101, 242, 0.14); border: 1px solid rgba(88, 101, 242, 0.3);
-      margin-bottom: 14px;
-    }
-    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
-    .card p { font-size: 0.9rem; color: var(--muted); }
+    .res-strip strong { color: var(--text); }
 
-    /* Dev Dashboard */
-    .dash-wrap {
-      background: var(--bg-elev); border: 1px solid var(--border-hi); border-radius: 20px;
-      padding: 26px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    .charts-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 16px; margin-bottom: 20px; }
+    .panel-card {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
     }
-    .conn-bar {
-      display: grid; grid-template-columns: 1.4fr 1fr auto auto; gap: 10px;
-      padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
-    }
-    .input, select, textarea {
-      width: 100%; background: #0c0f17; color: var(--text); border: 1px solid var(--border-hi);
-      border-radius: 10px; padding: 10px 13px; font-family: inherit; font-size: 0.9rem; outline: none;
-    }
-    .input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
-    .metric {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
-    }
-    .metric-lbl { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    .metric-val { font-size: 1.3rem; font-weight: 800; margin-top: 4px; }
+    .panel-card h3 { font-size: 0.96rem; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
 
-    .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .panel-box {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    .mod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .mod-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-radius: 10px; background: #13151d; border: 1px solid var(--border);
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.15s;
     }
-    .panel-box h3 { font-size: 1rem; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
-    .btn-grid { display: flex; flex-wrap: wrap; gap: 9px; }
-    .field-row { display: flex; gap: 10px; margin-bottom: 10px; }
-
-    .console {
-      margin-top: 18px; background: #07090e; border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;
-      max-height: 220px; overflow-y: auto; color: #cbd5e1;
+    .mod-row:hover { border-color: var(--border-hi); }
+    .switch {
+      width: 40px; height: 22px; border-radius: 999px; background: #2d3242; position: relative; transition: 0.15s; flex-shrink: 0;
     }
-    .log-line { padding: 3px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.05); }
-    .log-ok { color: #86efac; }
-    .log-err { color: #fca5a5; }
-    .log-info { color: #93c5fd; }
+    .switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+      background: #cbd5e1; transition: 0.15s;
+    }
+    .mod-row.on .switch { background: var(--green); }
+    .mod-row.on .switch::after { left: 21px; background: #fff; }
 
-    footer {
-      border-top: 1px solid var(--border); padding: 28px 0; margin-top: 56px;
-      color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    .badge-ok { padding: 3px 9px; border-radius: 999px; background: rgba(34,197,94,0.14); color: #86efac; font-size: 0.75rem; font-weight: 700; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 200;
+      background: #141720; border: 1px solid var(--border-hi); color: var(--text);
+      padding: 12px 18px; border-radius: 12px; font-size: 0.86rem; font-weight: 600;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6); max-width: 380px;
     }
 
-    @media (max-width: 920px) {
-      .hero, .feat-grid, .dash-grid { grid-template-columns: 1fr; }
-      .conn-bar { grid-template-columns: 1fr; }
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 960px) {
+      .hero, .num-grid, .hair-grid, .charts-grid, .dash-shell, .mod-grid { grid-template-columns: 1fr; }
+      .strip-tabs { grid-template-columns: repeat(3, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <div class="brand-logo" id="navAvatar">B</div>
-        <span id="navBotName">Bot Pro Max</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#features">Tính năng</a>
-        <a href="#dashboard">Dev Dashboard</a>
-      </nav>
-      <div class="nav-right">
-        <div class="status-pill offline" id="navStatus">
-          <span class="dot"></span>
-          <span id="navStatusText">Chưa kết nối API</span>
+  <!-- ==================== VIEW 1: LANDING PAGE (HOME) ==================== -->
+  <div id="homeView" class="home-bg">
+    <div class="nav-wrap">
+      <header class="pill-nav">
+        <a href="#" class="brand">
+          <div class="brand-ava" id="homeBotAva">🛡️</div>
+          <span id="homeBotName">Bot Pro Max</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#tinh-nang">Tính Năng</a>
+          <a href="#hoi-dap">Hỏi Đáp</a>
+          <a href="#" onclick="openDashboard(event)">Dashboard</a>
+        </nav>
+        <div class="nav-right">
+          <div class="status-dot-pill">
+            <span class="dot off" id="homeStatusDot"></span>
+            <span id="homeStatusTxt">Đang kiểm tra...</span>
+          </div>
+          <div id="homeAuthSlot">
+            <button class="btn btn-gold" onclick="openDashboard(event)">Dashboard</button>
+          </div>
         </div>
-        <a href="#dashboard" class="btn btn-primary btn-sm">Mở Dashboard</a>
+      </header>
+    </div>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">⚡ Hệ Thống Bảo Vệ &amp; Quản Lý Discord Toàn Diện</div>
+          <h1>Bot Discord duy nhất <span>mà Server của bạn</span> cần có</h1>
+          <p>
+            Chặn đứng Bot Nuke dưới 1ms qua Gateway Audit Log, tự động sao lưu &amp; khôi phục cấu trúc kênh sạch 100%,
+            tích hợp Minigames, Auto Quest và Bảng điều khiển Web thời gian thực.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn btn-gold" onclick="openInviteModal()">➕ Mời Bot Vào Server</button>
+            <button class="btn btn-dark" onclick="openDashboard(event)">Open Dashboard ↗</button>
+          </div>
+          <div class="hero-stats">
+            <div class="h-stat"><strong id="hGuilds">10+</strong><span>Máy chủ bảo vệ</span></div>
+            <div class="h-stat"><strong id="hMembers">1,000+</strong><span>Thành viên</span></div>
+            <div class="h-stat"><strong id="hPing">-- ms</strong><span>Độ trễ hệ thống</span></div>
+          </div>
+        </div>
+
+        <div class="try-box">
+          <div class="try-top">
+            <div class="try-bot">
+              <div class="brand-ava" style="width:28px;height:28px;font-size:0.85rem;">🛡️</div>
+              <span id="tryBotName">Bot Pro Max</span>
+              <span class="try-app">✓ APP</span>
+            </div>
+            <span style="font-size:0.75rem;color:var(--muted);">↱ TRY ME!</span>
+          </div>
+          <div class="try-embed">
+            <h4 id="tryTitle">🛡️ Anti-Nuke Ultra — Đang Bảo Vệ 24/7</h4>
+            <p id="tryBody">Bấm thử các nút bên dưới để xem cách Bot bảo vệ và vận hành server của bạn chỉ với 1 chạm.</p>
+          </div>
+          <div class="try-btns">
+            <button class="try-btn active" onclick="switchTry(0, this)">🛡️ Anti-Nuke</button>
+            <button class="try-btn" onclick="switchTry(1, this)">💾 Smart Backup</button>
+            <button class="try-btn" onclick="switchTry(2, this)">🎯 Auto Quest</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="strip-tabs">
+        <div class="strip-item active"><div>⚡</div>Chặn Nuke &lt;1ms</div>
+        <div class="strip-item"><div>💾</div>Smart Backup</div>
+        <div class="strip-item"><div>🔒</div>Lockdown Tức Thì</div>
+        <div class="strip-item"><div>🔍</div>Quét Lỗ Hổng</div>
+        <div class="strip-item"><div>🎮</div>Minigames &amp; Ví</div>
+        <div class="strip-item"><div>🎛️</div>Web Dashboard</div>
+      </section>
+
+      <section class="sec" id="tinh-nang">
+        <span class="sec-tag">Tính Năng Vượt Trội</span>
+        <h2>Được thiết kế cho tốc độ và sự an toàn tuyệt đối</h2>
+        <p class="sec-sub">Kiểm soát toàn bộ server trên Discord lẫn giao diện Web mà không cần cấu hình phức tạp.</p>
+
+        <div class="num-grid">
+          <div class="num-item">
+            <span>01</span>
+            <h3>Fast-Ban Gateway &lt;1ms</h3>
+            <p>Bắt trực tiếp sự kiện từ Discord Gateway Audit Log và bắn lệnh Ban thô trước khi bot phá hoại kịp tạo kênh rác.</p>
+          </div>
+          <div class="num-item">
+            <span>02</span>
+            <h3>Smart Backup &amp; Rollback</h3>
+            <p>Lưu toàn bộ danh mục, kênh, role và phân quyền Overwrites kèm Checksum SHA-256. Tự dọn rác và dựng lại nguyên vẹn.</p>
+          </div>
+          <div class="num-item">
+            <span>03</span>
+            <h3>Phân Quyền Web Chuẩn Xác</h3>
+            <p>Đăng nhập Discord để quản lý đúng server bạn làm chủ; tài khoản Bot Owner có riêng bảng điều khiển tối cao.</p>
+          </div>
+        </div>
+
+        <div class="hair-grid" style="margin-top:26px;">
+          <div class="hair-item">
+            <h4>Cầu chì chống Ban All</h4>
+            <p>Tự động giới hạn ngưỡng Fast-Ban cho người thật, đảm bảo không bao giờ ban nhầm hàng loạt thành viên.</p>
+          </div>
+          <div class="hair-item">
+            <h4>Quét lỗ hổng bảo mật (0-100 điểm)</h4>
+            <p>Chấm điểm an ninh server, phát hiện role `@everyone` hở quyền hoặc bot lạ ngoài Whitelist.</p>
+          </div>
+          <div class="hair-item">
+            <h4>Auto Quest &amp; Minigames</h4>
+            <p>Tích hợp hệ thống Tài Xỉu, Bầu Cua, Chứng Khoán, Bảng Xếp Hạng và tự động hoàn thành Discord Quests.</p>
+          </div>
+          <div class="hair-item">
+            <h4>Hỗ trợ Slash (/) &amp; Prefix (,)</h4>
+            <p>Mọi lệnh đều chạy song song cả dấu `/` lẫn `,` và `!` mượt mà kèm giao diện Components V2.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="hoi-dap">
+        <div style="text-align:center;">
+          <span class="sec-tag">Câu Hỏi Thường Gặp</span>
+          <h2>Giải đáp nhanh về hệ thống</h2>
+        </div>
+        <div class="faq-list" style="margin-top:28px;">
+          <div class="faq-item open">
+            <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>Làm sao để vào Dashboard quản lý server của tôi?</span><span>⌄</span>
+            </button>
+            <div class="faq-a">Bấm nút <strong>Dashboard</strong> ở góc trên và chọn <strong>Đăng nhập bằng Discord</strong>. Web sẽ tự nhận diện các server bạn làm Chủ hoặc Quản trị viên.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>Cần kéo Role của Bot lên vị trí nào để Anti-Nuke mạnh nhất?</span><span>⌄</span>
+            </button>
+            <div class="faq-a">Bạn hãy vào <em>Cài đặt Server → Vai trò</em> và kéo Role của Bot lên <strong>vị trí Top 1</strong> (cao hơn mọi role staff và bot khác).</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>Ai mới thấy được bảng Owner Admin Bot?</span><span>⌄</span>
+            </button>
+            <div class="faq-a">Chỉ tài khoản Discord có ID nằm trong danh sách <code>SUPER_ADMIN_IDS</code> (hoặc có mật khẩu <code>WEB_ADMIN_KEY</code>) mới mở khóa được mục quản trị tối cao.</div>
+          </div>
+        </div>
+      </section>
+
+      <footer style="border-top:1px solid var(--border);padding:26px 0;display:flex;justify-content:space-between;color:var(--muted);font-size:0.84rem;flex-wrap:wrap;gap:12px;">
+        <div>© 2026 <strong id="footBotName">Bot Pro Max</strong> • Hosted on kietcackieu.github.io</div>
+        <div>All Systems Operational</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 2: DASHBOARD (TICKET KING LAYOUT) ==================== -->
+  <div id="dashView" class="dash-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <a href="#" onclick="showHome(event)" style="display:flex;align-items:center;gap:9px;">
+          <div class="brand-ava" id="sideBotAva" style="width:28px;height:28px;font-size:0.85rem;">🛡️</div>
+          <span id="sideBotName">Bot Pro Max</span>
+        </a>
+        <button class="btn btn-dark btn-rect" style="padding:5px 9px;font-size:0.75rem;" onclick="showHome(event)">← Home</button>
+      </div>
+
+      <div class="server-select-box">
+        <div style="font-size:0.7rem;color:var(--muted);margin-bottom:4px;">MÁY CHỦ ĐANG CHỌN</div>
+        <select id="guildSelect" onchange="onGuildSelect()">
+          <option value="">Đang tải máy chủ...</option>
+        </select>
+      </div>
+
+      <div class="side-label">Menu Chính</div>
+      <div class="side-nav">
+        <button class="side-item active" data-tab="overview" onclick="switchTab('overview', this)"><span>🏠 Tổng Quan</span></button>
+        <button class="side-item" data-tab="antinuke" onclick="switchTab('antinuke', this)"><span>🛡️ Anti-Nuke Ultra</span></button>
+        <button class="side-item" data-tab="backup" onclick="switchTab('backup', this)"><span>💾 Backup &amp; Restore</span></button>
+        <button class="side-item" data-tab="messages" onclick="switchTab('messages', this)"><span>📨 Gửi Tin &amp; Thông Báo</span></button>
+      </div>
+
+      <div id="ownerSideSection" class="hidden">
+        <div class="side-label" style="margin-top:10px;color:var(--gold);">Quản Trị Tối Cao</div>
+        <div class="side-nav">
+          <button class="side-item" data-tab="owner" onclick="switchTab('owner', this)">
+            <span>⚙️ Điều Khiển Bot</span><span class="crown">👑</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-dark btn-rect" onclick="syncState()">🔄 Làm mới dữ liệu</button>
+        <button class="btn btn-red btn-rect" onclick="logout()">🚪 Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <div class="topbar">
+        <div class="breadcrumb">
+          <span id="bcServer">Server</span> / Home / <strong id="bcTab">Tổng Quan</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="status-dot-pill">
+            <span class="dot off" id="dashStatusDot"></span>
+            <span id="dashStatusTxt">Checking...</span>
+          </div>
+          <div class="user-chip" id="dashUserChip">
+            <img id="dashUserAva" src="" alt="" class="hidden" />
+            <span id="dashUserName">Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-content">
+        <!-- TAB: OVERVIEW -->
+        <div id="tab-overview">
+          <h2 style="font-size:1.55rem;font-weight:800;">Dashboard</h2>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:18px;">Tổng quan trạng thái bảo vệ và thông số máy chủ Discord của bạn.</p>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div><span>Anti-Nuke</span><strong id="kAnState">--</strong></div>
+              <div class="kpi-ico">🛡️</div>
+            </div>
+            <div class="kpi-card">
+              <div><span>Điểm An Ninh</span><strong id="kScore">--/100</strong></div>
+              <div class="kpi-ico">🔍</div>
+            </div>
+            <div class="kpi-card">
+              <div><span>Mức Xử Phạt</span><strong id="kPunish">--</strong></div>
+              <div class="kpi-ico">⚖️</div>
+            </div>
+            <div class="kpi-card">
+              <div><span>Kênh Đã Backup</span><strong id="kBackup">--</strong></div>
+              <div class="kpi-ico">💾</div>
+            </div>
+          </div>
+
+          <div class="res-strip">
+            <div># <strong id="rChans">0</strong> channels</div>
+            <div>👥 <strong id="rRoles">0</strong> roles</div>
+            <div>🤖 <strong id="rBots">0</strong> bots</div>
+            <div>😀 <strong id="rEmojis">0</strong> emojis</div>
+            <div>🏷️ <strong id="rStickers">0</strong> stickers</div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="panel-card">
+              <h3><span>Phân Bổ Lớp Bảo Vệ</span><span style="font-size:0.75rem;color:var(--muted);">Realtime</span></h3>
+              <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+                <svg width="140" height="140" viewBox="0 0 140 140" id="donutSvg">
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="#222634" stroke-width="16"></circle>
+                  <circle id="donutArc" cx="70" cy="70" r="52" fill="none" stroke="#facc15" stroke-width="16" stroke-dasharray="0 327" transform="rotate(-90 70 70)"></circle>
+                  <text x="70" y="66" text-anchor="middle" fill="#8e95a5" font-size="11">Modules ON</text>
+                  <text id="donutText" x="70" y="86" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800">0/20</text>
+                </svg>
+                <div style="font-size:0.86rem;display:flex;flex-direction:column;gap:8px;">
+                  <div><span style="color:var(--gold);">●</span> Đang bật: <strong id="legOn">0</strong></div>
+                  <div><span style="color:var(--muted);">●</span> Đang tắt: <strong id="legOff">0</strong></div>
+                  <div><span style="color:var(--green);">●</span> Lockdown: <strong id="legLock">Tắt</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h3><span>Cấu Trúc Máy Chủ &amp; Backup</span><span style="font-size:0.75rem;color:var(--muted);">So sánh trực tiếp</span></h3>
+              <div id="barChartBox" style="display:flex;align-items:flex-end;gap:20px;height:140px;padding-top:14px;"></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3><span>Nhật Ký Thao Tác Gần Đây</span></h3>
+            <table>
+              <thead><tr><th>Người thực hiện</th><th>Hành động</th><th>Chi tiết</th><th>Trạng thái</th></tr></thead>
+              <tbody id="logsTbody"><tr><td colspan="4" style="color:var(--muted);">Chưa có thao tác nào từ Web.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB: ANTI-NUKE -->
+        <div id="tab-antinuke" class="hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+            <div>
+              <h2 style="font-size:1.5rem;font-weight:800;">🛡️ Điều Khiển Anti-Nuke Ultra</h2>
+              <p style="color:var(--muted);font-size:0.88rem;">Bấm trực tiếp vào từng công tắc bên dưới để bật/tắt ngay trên Discord.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-gold btn-rect" onclick="execCmd('antinuke_toggle', true)">🛡️ Bật / Tắt Tổng</button>
+              <button class="btn btn-dark btn-rect" onclick="execCmd('antinuke_punishment', true)">⚖️ Đổi Mức Phạt</button>
+              <button class="btn btn-red btn-rect" onclick="execCmd('antinuke_lockdown', true)">🔒 Khóa / Mở Khóa</button>
+            </div>
+          </div>
+          <div class="panel-card">
+            <h3><span>20 Lớp Bảo Vệ Thời Gian Thực</span><span id="anModCount" style="color:var(--gold);font-size:0.84rem;">0/20 ON</span></h3>
+            <div class="mod-grid" id="modGrid"></div>
+          </div>
+        </div>
+
+        <!-- TAB: BACKUP -->
+        <div id="tab-backup" class="hidden">
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">💾 Smart Backup &amp; Quét Lỗ Hổng</h2>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Sao lưu toàn bộ cấu trúc kênh, role, overwrites và kiểm tra an ninh server.</p>
+          <div class="panel-card" style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+              <div>
+                <div style="font-size:0.8rem;color:var(--muted);">CHECKSUM SHA-256 HIỆN TẠI</div>
+                <div id="bpChecksum" style="font-family:'JetBrains Mono',monospace;font-size:1.05rem;color:var(--gold);margin-top:4px;">N/A</div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-gold btn-rect" onclick="execCmd('antinuke_backup', true)">💾 Update Backup Ngay</button>
+                <button class="btn btn-green btn-rect" onclick="execCmd('antinuke_restore', true)">♻️ Smart Restore</button>
+                <button class="btn btn-dark btn-rect" onclick="execCmd('antinuke_audit', true)">🔍 Quét Lỗ Hổng</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel-card hidden" id="auditResultCard">
+            <h3><span>Kết Quả Quét Lỗ Hổng</span><span id="auditScoreBadge"></span></h3>
+            <div id="auditDetails" style="font-size:0.88rem;line-height:1.8;"></div>
+          </div>
+        </div>
+
+        <!-- TAB: MESSAGES -->
+        <div id="tab-messages" class="hidden">
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">📨 Gửi Tin Nhắn Lên Discord</h2>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Soạn Embed thông báo và đẩy thẳng vào kênh trong server bạn đang chọn.</p>
+          <div class="panel-card" style="max-width:680px;display:flex;flex-direction:column;gap:12px;">
+            <select id="channelSelect" class="input"></select>
+            <input id="msgTitle" class="input" placeholder="Tiêu đề Embed (VD: 📢 Thông báo Server)" />
+            <textarea id="msgBody" class="input" rows="4" placeholder="Nhập nội dung muốn bot gửi vào kênh..."></textarea>
+            <button class="btn btn-gold btn-rect" style="align-self:flex-start;" onclick="sendChannelMsg()">🚀 Gửi Lên Kênh Ngay</button>
+          </div>
+        </div>
+
+        <!-- TAB: OWNER ADMIN (CHỈ CHỦ BOT THẤY) -->
+        <div id="tab-owner" class="hidden">
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">👑 Bảng Điều Khiển Chủ Bot Tối Cao</h2>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Khu vực đặc quyền chỉ hiển thị cho Owner Bot (`SUPER_ADMIN_IDS`).</p>
+
+          <div class="panel-card" style="margin-bottom:16px;">
+            <h3><span>Điều Khiển Hệ Thống Toàn Cục</span></h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-green btn-rect" onclick="execCmd('onbot', false)">🟢 Mở Lại Bot (/onbot)</button>
+              <button class="btn btn-red btn-rect" onclick="execCmd('offbot', false)">🔴 Tạm Tắt Bot (/offbot)</button>
+              <button class="btn btn-gold btn-rect" onclick="execCmd('sync', false)">🔄 Đồng Bộ Slash (/sync)</button>
+              <button class="btn btn-dark btn-rect" onclick="execCmd('toggle_quest_maintenance', false)">🛠️ Bật/Tắt Bảo Trì Quest</button>
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-bottom:16px;">
+            <h3><span>📢 Phát Loa Thông Báo Toàn Bộ Server</span></h3>
+            <textarea id="bcBody" class="input" rows="3" placeholder="Nhập nội dung phát loa tới mọi máy chủ bot đang tham gia..."></textarea>
+            <button class="btn btn-red btn-rect" style="margin-top:10px;" onclick="sendBroadcast()">📢 Phát Loa Tất Cả Server</button>
+          </div>
+
+          <div class="panel-card">
+            <h3><span>Danh Sách Toàn Bộ Server Bot Đang Tham Gia</span></h3>
+            <table>
+              <thead><tr><th>Tên Server</th><th>ID</th><th>Thành viên</th><th>Anti-Nuke</th><th>Backup</th></tr></thead>
+              <tbody id="ownerGuildsTbody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
+  </div>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <div class="hero-badge">⚡ Discord Bot Dev Portal • kietcackieu.github.io</div>
-        <h1>Điều khiển Bot Discord của bạn <span>trực tiếp từ Web</span></h1>
-        <p>
-          Theo dõi trạng thái máy chủ theo thời gian thực, bật tắt Anti-Nuke, Smart Backup,
-          Khóa khẩn cấp, phát loa thông báo hoặc gửi lệnh thẳng lên Discord chỉ bằng một cú nhấp chuột.
-        </p>
-        <div class="hero-actions">
-          <a href="#dashboard" class="btn btn-primary">🚀 Vào Bảng Điều Khiển</a>
-          <a href="#" id="inviteBtn" target="_blank" class="btn btn-secondary">➕ Mời Bot vào Server</a>
+  <!-- ==================== MODAL: MỜI BOT ==================== -->
+  <div id="inviteModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('inviteModal')">
+    <div class="modal-card" style="text-align:center;">
+      <button class="modal-close" onclick="closeModal('inviteModal')">✕</button>
+      <div class="modal-icon">🤖</div>
+      <h3 style="font-size:1.25rem;font-weight:800;">Mời Bot Vào Server</h3>
+      <p style="color:var(--muted);font-size:0.86rem;margin-top:6px;">Chọn liên kết mời bot với đầy đủ quyền bảo vệ Anti-Nuke &amp; quản lý.</p>
+      <div class="modal-row" style="text-align:left;">
+        <div>
+          <strong style="font-size:0.92rem;">Bot Pro Max (Full Quyền)</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">Anti-Nuke Ultra, Backup, Minigames, Quest</div>
+        </div>
+        <a id="modalInviteLink" href="#" target="_blank" class="btn btn-gold" style="padding:8px 14px;font-size:0.82rem;">Mời Bot ↗</a>
+      </div>
+      <div class="modal-row" style="text-align:left;background:#12141b;">
+        <div style="font-size:0.8rem;color:var(--muted);">
+          💡 <strong>Lưu ý:</strong> Sau khi mời bot, hãy kéo Role của Bot lên <strong>Top 1</strong> trong Cài đặt Server để đạt hiệu suất chặn Nuke 100%.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ĐĂNG NHẬP DISCORD / OWNER KEY ==================== -->
+  <div id="loginModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('loginModal')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      <div class="modal-icon">🔐</div>
+      <h3 style="text-align:center;font-size:1.25rem;font-weight:800;">Đăng Nhập Dashboard</h3>
+      <p style="text-align:center;color:var(--muted);font-size:0.85rem;margin-top:6px;">
+        Đăng nhập bằng Discord để tự nhận diện Server bạn làm chủ, hoặc dùng Owner Key.
+      </p>
+
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-gold" style="width:100%;padding:12px;" onclick="loginWithDiscord()">
+          🎮 Đăng Nhập Bằng Discord (OAuth2)
+        </button>
+        <div style="text-align:center;font-size:0.76rem;color:var(--muted);">
+          (Nhớ thêm <code>https://kietcackieu.github.io</code> vào <em>Discord Dev Portal → OAuth2 → Redirects</em>)
         </div>
       </div>
 
-      <div class="discord-mock">
-        <div class="mock-head">
-          <div class="mock-ava">🛡️</div>
-          <div>
-            <strong>Bot Pro Max</strong><span class="mock-tag">APP</span>
-            <div style="font-size: 0.76rem; color: var(--muted);">Gateway &amp; Web API Đồng Bộ Thời Gian Thực</div>
-          </div>
-        </div>
-        <div class="mock-embed">
-          <h4>🟢 Anti-Nuke Ultra &amp; Web Bridge Sẵn Sàng</h4>
-          <p style="color: #cbd5e1; font-size: 0.85rem;">
-            Bấm nút trên web ➔ API gửi lệnh về <code>main.py</code> ➔ Bot thực thi ngay lập tức trên Discord dưới 100ms.
-          </p>
-        </div>
-        <div class="mock-btns">
-          <span class="mock-btn">🛡️ Anti-Nuke</span>
-          <span class="mock-btn">💾 Smart Backup</span>
-          <span class="mock-btn">🔍 Quét Lỗ Hổng</span>
-          <span class="mock-btn">📢 Phát Loa</span>
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+        <div style="font-size:0.8rem;font-weight:600;color:var(--muted);margin-bottom:8px;">🔑 Hoặc vào nhanh bằng Owner Key (Chủ Bot):</div>
+        <div style="display:flex;gap:8px;">
+          <input id="ownerKeyInput" type="password" class="input" placeholder="Nhập WEB_ADMIN_KEY..." />
+          <button class="btn btn-dark btn-rect" onclick="loginWithOwnerKey()">Vào</button>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <section class="section" id="features">
-      <div class="section-head">
-        <h2>Hệ thống tính năng toàn diện</h2>
-        <p>Kết nối trực tiếp giữa GitHub Pages và Bot Discord của bạn qua REST API bảo mật.</p>
-      </div>
-      <div class="feat-grid">
-        <div class="card">
-          <div class="feat-icon">🛡️</div>
-          <h3>Anti-Nuke Ultra &lt;1ms</h3>
-          <p>Chặn bot lạ qua Gateway Audit Log, cầu chì chống Ban All và khôi phục kênh sạch từ Backup.</p>
-        </div>
-        <div class="card">
-          <div class="feat-icon">🎛️</div>
-          <h3>Ra lệnh trực tiếp từ Web</h3>
-          <p>Bật/tắt Bot, đồng bộ Slash, Lockdown khẩn cấp hay Smart Restore ngay trên trình duyệt.</p>
-        </div>
-        <div class="card">
-          <div class="feat-icon">📢</div>
-          <h3>Gửi tin &amp; Phát loa tức thì</h3>
-          <p>Soạn Embed thông báo trên web rồi đẩy thẳng vào bất kỳ kênh hoặc toàn bộ server nào.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="dashboard">
-      <div class="section-head">
-        <h2>🛠️ Dev Control Dashboard</h2>
-        <p>Nhập URL hosting của Bot (Render / VPS) và Admin Key để kết nối điều khiển trực tiếp.</p>
-      </div>
-
-      <div class="dash-wrap">
-        <div class="conn-bar">
-          <select id="connMode" onchange="onModeChange()">
-            <option value="firebase">☁️ Cloud Bridge (Khuyên dùng cho Enzonic / Pterodactyl)</option>
-            <option value="direct">🔗 Direct Bot API (Render / VPS có HTTPS)</option>
-          </select>
-          <input id="apiUrl" class="input" style="display:none;" placeholder="URL Bot API (VD: https://ten-bot.onrender.com)" />
-          <input id="adminKey" type="password" class="input" placeholder="WEB_ADMIN_KEY (mặc định: kiet_dev_pro_2026)" value="kiet_dev_pro_2026" />
-          <button class="btn btn-primary" onclick="connectBot()">🔌 Kết nối &amp; Tải Server</button>
-          <button class="btn btn-secondary" onclick="refreshPublic()">🔄 Ping</button>
-        </div>
-
-        <div class="metrics-grid">
-          <div class="metric">
-            <div class="metric-lbl">Trạng thái Bot</div>
-            <div class="metric-val" id="mOnline" style="color: var(--muted);">Chưa kết nối</div>
-          </div>
-          <div class="metric">
-            <div class="metric-lbl">Độ trễ Discord</div>
-            <div class="metric-val" id="mPing" style="color: var(--cyan);">-- ms</div>
-          </div>
-          <div class="metric">
-            <div class="metric-lbl">Máy chủ</div>
-            <div class="metric-val" id="mGuilds" style="color: var(--green);">0</div>
-          </div>
-          <div class="metric">
-            <div class="metric-lbl">Chế độ Hệ thống</div>
-            <div class="metric-val" id="mMode">--</div>
-          </div>
-        </div>
-
-        <div class="dash-grid">
-          <!-- Left: Server & Anti-Nuke Controls -->
-          <div class="panel-box">
-            <h3>
-              <span>🛡️ Điều Khiển Anti-Nuke Theo Server</span>
-              <span id="anBadge" style="font-size: 0.78rem; color: var(--muted);">Chưa chọn</span>
-            </h3>
-            <div class="field-row">
-              <select id="guildSelect" onchange="onGuildChange()">
-                <option value="">-- Hãy bấm Kết nối để tải danh sách Server --</option>
-              </select>
-            </div>
-            <div id="guildMeta" style="font-size: 0.83rem; color: var(--muted); margin-bottom: 12px;">
-              Chọn một server để xem thông số Backup, Mức phạt &amp; điều khiển.
-            </div>
-            <div class="btn-grid">
-              <button class="btn btn-primary btn-sm" onclick="execCmd('antinuke_toggle', true)">🛡️ Bật / Tắt Anti-Nuke</button>
-              <button class="btn btn-secondary btn-sm" onclick="execCmd('antinuke_punishment', true)">⚖️ Đổi Mức Phạt</button>
-              <button class="btn btn-secondary btn-sm" onclick="execCmd('antinuke_backup', true)">💾 Update Backup</button>
-              <button class="btn btn-success btn-sm" onclick="execCmd('antinuke_restore', true)">♻️ Smart Restore</button>
-              <button class="btn btn-danger btn-sm" onclick="execCmd('antinuke_lockdown', true)">🔒 Khóa / Mở Khóa</button>
-              <button class="btn btn-warn btn-sm" onclick="execCmd('antinuke_audit', true)">🔍 Quét Lỗ Hổng</button>
-            </div>
-          </div>
-
-          <!-- Right: Global Owner Commands & Message Sender -->
-          <div class="panel-box">
-            <h3>⚙️ Lệnh Chủ Bot &amp; Gửi Tin Lên Discord</h3>
-            <div class="btn-grid" style="margin-bottom: 14px;">
-              <button class="btn btn-success btn-sm" onclick="execCmd('onbot', false)">🟢 /onbot</button>
-              <button class="btn btn-danger btn-sm" onclick="execCmd('offbot', false)">🔴 /offbot</button>
-              <button class="btn btn-secondary btn-sm" onclick="execCmd('sync', false)">🔄 /sync Slash</button>
-              <button class="btn btn-warn btn-sm" onclick="execCmd('toggle_quest_maintenance', false)">🛠️ Bảo trì Quest</button>
-            </div>
-            <div class="field-row">
-              <select id="channelSelect">
-                <option value="">-- Chọn kênh để gửi tin --</option>
-              </select>
-            </div>
-            <div class="field-row">
-              <input id="msgTitle" class="input" placeholder="Tiêu đề Embed (tùy chọn)" />
-            </div>
-            <div class="field-row">
-              <textarea id="msgBody" rows="2" placeholder="Nhập nội dung muốn bot nhắn lên Discord..."></textarea>
-            </div>
-            <div class="btn-grid">
-              <button class="btn btn-primary btn-sm" onclick="sendChannelMsg()">📨 Gửi vào Kênh đã chọn</button>
-              <button class="btn btn-danger btn-sm" onclick="sendBroadcast()">📢 Phát loa toàn Server</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="console" id="consoleLog">
-          <div class="log-line log-info">[System] Sẵn sàng. Nhập URL Bot API (trên Render/VPS) và Admin Key rồi bấm "Kết nối &amp; Tải Server".</div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container">
-    <div>© 2026 Bot Pro Max • Hosted on <strong>kietcackieu.github.io</strong></div>
-    <div>Web Dev Dashboard &amp; Live Discord Bridge</div>
-  </footer>
+  <div id="toast" class="toast hidden"></div>
 
   <script>
     const FIREBASE_BASE = "https://botdiscord-93aba-default-rtdb.firebaseio.com";
+    const FALLBACK_CLIENT_ID = "1546795479600341022";
+    const MODULE_LABELS = {
+      anti_guild_update: "Anti Guild Update",
+      anti_dangerous_perm: "Anti Dangerous Perm",
+      anti_bot: "Anti Add Bot",
+      anti_prune: "Anti Member Prune",
+      anti_automod: "Anti Automod Update",
+      anti_invite_role: "Anti Invite Role",
+      auto_restore: "Auto Smart Rollback",
+      anti_webhook_spam: "Anti Webhook Spam",
+      anti_panic_lockdown: "Auto-Panic Quarantine",
+      anti_channel: "Anti Channel Nuke",
+      anti_role: "Anti Role Nuke",
+      anti_kick: "Anti Kick",
+      anti_ban: "Anti Ban",
+      anti_emoji_sticker: "Anti Emoji/Sticker",
+      anti_webhook: "Anti Webhook",
+      anti_thread: "Anti Thread Spam",
+      anti_delete_invites: "Anti Delete Invites",
+      anti_user_app: "Anti User App",
+      anti_ping: "Anti Ping / Flood",
+      anti_raid: "Anti Raid & Clone"
+    };
+
     const $ = (id) => document.getElementById(id);
-    let cachedGuilds = [];
+    let stateData = { public: null, guilds: [], logs: [] };
+    let session = {
+      mode: null, // 'oauth' | 'key'
+      oauthToken: null,
+      ownerKey: null,
+      user: null, // { id, username, avatarUrl, isBotOwner, adminGuildIds }
+    };
 
-    function logMsg(text, cls = "log-info") {
-      const box = $("consoleLog");
-      const now = new Date().toLocaleTimeString("vi-VN");
-      const div = document.createElement("div");
-      div.className = `log-line ${cls}`;
-      div.textContent = `[${now}] ${text}`;
-      box.prepend(div);
+    function toast(msg, isErr = false) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.style.borderColor = isErr ? "var(--red)" : "var(--gold)";
+      el.classList.remove("hidden");
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.classList.add("hidden"), 4000);
     }
 
-    function getMode() {
-      return $("connMode").value || "firebase";
+    function openInviteModal() { $("inviteModal").classList.remove("hidden"); }
+    function closeModal(id) { $(id).classList.add("hidden"); }
+
+    const TRY_DEMOS = [
+      { title: "🛡️ Anti-Nuke Ultra — Đã chặn đứng Bot phá hoại (<1ms)", body: "• Thủ phạm: @NukeBot#0000\n• Hành động: Xóa kênh trái phép\n• Xử lý: Đã Raw Fast-Ban trong 18ms & đóng băng Backup sạch." },
+      { title: "💾 Smart Backup & Rollback — Khôi phục 100%", body: "• Checksum SHA-256: a4376f2ac51c898e\n• Đã dọn 12 kênh rác & dựng lại 51 kênh + 21 roles nguyên phân quyền." },
+      { title: "🎯 Auto Quest 24/7 — Hoàn thành nhiệm vụ tự động", body: "• Nhiệm vụ: Play / Watch Video Quest\n• Tiến độ: 100% — Sẵn sàng nhận thưởng Orb & vật phẩm Discord." }
+    ];
+    function switchTry(idx, btn) {
+      document.querySelectorAll(".try-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      $("tryTitle").textContent = TRY_DEMOS[idx].title;
+      $("tryBody").textContent = TRY_DEMOS[idx].body;
     }
 
-    function onModeChange() {
-      const m = getMode();
-      $("apiUrl").style.display = m === "direct" ? "block" : "none";
-      localStorage.setItem("bot_conn_mode", m);
+    async function syncState() {
+      try {
+        const res = await fetch(`${FIREBASE_BASE}/web_bridge/state.json`);
+        const data = await res.json();
+        if (data && data.public) {
+          stateData = data;
+          const p = data.public;
+          $("homeBotName").textContent = p.bot_name || "Bot Pro Max";
+          $("tryBotName").textContent = p.bot_name || "Bot Pro Max";
+          $("sideBotName").textContent = p.bot_name || "Bot Pro Max";
+          $("footBotName").textContent = p.bot_name || "Bot Pro Max";
+          if (p.avatar_url) {
+            $("homeBotAva").innerHTML = `<img src="${p.avatar_url}" alt="">`;
+            $("sideBotAva").innerHTML = `<img src="${p.avatar_url}" alt="">`;
+          }
+          if (p.invite_url) $("modalInviteLink").href = p.invite_url;
+          $("hGuilds").textContent = p.guilds_display || p.guilds_real || "10+";
+          $("hMembers").textContent = (p.total_members || 0).toLocaleString("vi-VN") + "+";
+          $("hPing").textContent = p.latency_ms != null ? `${p.latency_ms} ms` : "-- ms";
+
+          const isOnline = !!p.online;
+          $("homeStatusDot").classList.toggle("off", !isOnline);
+          $("dashStatusDot").classList.toggle("off", !isOnline);
+          const statusStr = isOnline ? "All Systems Operational" : "Connecting...";
+          $("homeStatusTxt").textContent = statusStr;
+          $("dashStatusTxt").textContent = statusStr;
+        }
+        if (session.mode) renderDashboard();
+      } catch (e) {
+        $("homeStatusTxt").textContent = "Offline";
+        $("dashStatusTxt").textContent = "Offline";
+      }
     }
 
-    function getBaseUrl() {
-      let u = ($("apiUrl").value || "").trim().replace(/\/+$/, "");
-      if (u && !/^https?:\/\//i.test(u)) u = "http://" + u;
-      return u;
+    function loginWithDiscord() {
+      const clientId = (stateData.public && stateData.public.bot_id) || FALLBACK_CLIENT_ID;
+      const redirectUri = encodeURIComponent(window.location.origin + window.location.pathname);
+      const url = `https://discord.com/oauth2/authorize?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=token&scope=identify%20guilds`;
+      window.location.href = url;
     }
 
-    function getAdminKey() {
-      return ($("adminKey").value || "").trim();
+    async function hydrateOAuthSession(token) {
+      try {
+        const [uRes, gRes] = await Promise.all([
+          fetch("https://discord.com/api/v10/users/@me", { headers: { Authorization: `Bearer ${token}` } }),
+          fetch("https://discord.com/api/v10/users/@me/guilds", { headers: { Authorization: `Bearer ${token}` } }),
+        ]);
+        if (!uRes.ok) { logout(true); return false; }
+        const u = await uRes.json();
+        const gs = gRes.ok ? await gRes.json() : [];
+        const adminGids = new Set();
+        gs.forEach((g) => {
+          const p = BigInt(g.permissions || 0);
+          if (g.owner || (p & 8n) || (p & 32n)) adminGids.add(String(g.id));
+        });
+        const superIds = (stateData.public && stateData.public.super_admin_ids) || [];
+        const isBotOwner = superIds.includes(String(u.id));
+        const ava = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png` : "";
+        session = {
+          mode: "oauth",
+          oauthToken: token,
+          ownerKey: null,
+          user: { id: String(u.id), username: u.username, avatarUrl: ava, isBotOwner, adminGuildIds: adminGids },
+        };
+        localStorage.setItem("dc_oauth_token", token);
+        updateAuthBadges();
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
 
-    function saveCreds() {
-      localStorage.setItem("bot_conn_mode", getMode());
-      localStorage.setItem("bot_api_url", ($("apiUrl").value || "").trim());
-      localStorage.setItem("bot_admin_key", getAdminKey());
+    function loginWithOwnerKey() {
+      const key = ($("ownerKeyInput").value || "").trim();
+      if (!key) return toast("Vui lòng nhập WEB_ADMIN_KEY!", true);
+      session = {
+        mode: "key",
+        oauthToken: null,
+        ownerKey: key,
+        user: { id: "owner", username: "Bot Owner", avatarUrl: "", isBotOwner: true, adminGuildIds: new Set() },
+      };
+      localStorage.setItem("bot_owner_key", key);
+      closeModal("loginModal");
+      updateAuthBadges();
+      enterDashboard();
     }
 
-    function applyPublicData(data) {
-      if (!data || !data.ok) return;
-      $("navBotName").textContent = data.bot_name || "Bot Pro Max";
-      if (data.avatar_url) $("navAvatar").innerHTML = `<img src="${data.avatar_url}" alt="bot" />`;
-      if (data.invite_url) $("inviteBtn").href = data.invite_url;
-      $("navStatus").classList.remove("offline");
-      $("navStatusText").textContent = "All Systems Operational";
-      $("mOnline").textContent = data.online ? "ONLINE" : "CONNECTING";
-      $("mOnline").style.color = data.online ? "var(--green)" : "var(--amber)";
-      $("mPing").textContent = data.latency_ms != null ? `${data.latency_ms} ms` : "-- ms";
-      $("mGuilds").textContent = `${data.guilds_real} (${data.guilds_display} hiển thị)`;
-      $("mMode").textContent = data.bot_off ? "🔴 OFFBOT" : "🟢 HOẠT ĐỘNG";
-      $("mMode").style.color = data.bot_off ? "var(--red)" : "var(--green)";
+    function updateAuthBadges() {
+      if (!session.user) {
+        $("homeAuthSlot").innerHTML = `<button class="btn btn-gold" onclick="openDashboard(event)">Dashboard</button>`;
+        return;
+      }
+      const badge = session.user.isBotOwner ? " 👑" : "";
+      const avaHtml = session.user.avatarUrl ? `<img src="${session.user.avatarUrl}" alt="">` : "👑";
+      $("homeAuthSlot").innerHTML = `
+        <div class="user-chip" onclick="enterDashboard()">
+          ${session.user.avatarUrl ? `<img src="${session.user.avatarUrl}" alt="">` : "<span>👑</span>"}
+          <span>${session.user.username}${badge}</span>
+        </div>`;
+      $("dashUserName").textContent = `${session.user.username}${session.user.isBotOwner ? " (Owner 👑)" : ""}`;
+      if (session.user.avatarUrl) {
+        $("dashUserAva").src = session.user.avatarUrl;
+        $("dashUserAva").classList.remove("hidden");
+      } else {
+        $("dashUserAva").classList.add("hidden");
+      }
     }
 
-    async function refreshPublic() {
-      saveCreds();
-      if (getMode() === "firebase") {
-        try {
-          const res = await fetch(`${FIREBASE_BASE}/web_bridge/state.json`);
-          const state = await res.json();
-          if (!state || !state.public) {
-            logMsg("Chưa thấy dữ liệu Bot trên Cloud Bridge. Hãy chắc chắn bạn đã chạy bản bot mới (bot_discord_dashboard_web_api.zip)!", "log-err");
+    function openDashboard(e) {
+      if (e) e.preventDefault();
+      if (!session.mode) {
+        $("loginModal").classList.remove("hidden");
+        return;
+      }
+      enterDashboard();
+    }
+
+    function enterDashboard() {
+      $("homeView").classList.add("hidden");
+      $("dashView").classList.remove("hidden");
+      $("ownerSideSection").classList.toggle("hidden", !(session.user && session.user.isBotOwner));
+      renderDashboard();
+    }
+
+    function showHome(e) {
+      if (e) e.preventDefault();
+      $("dashView").classList.add("hidden");
+      $("homeView").classList.remove("hidden");
+    }
+
+    function logout(silent = false) {
+      session = { mode: null, oauthToken: null, ownerKey: null, user: null };
+      localStorage.removeItem("dc_oauth_token");
+      localStorage.removeItem("bot_owner_key");
+      updateAuthBadges();
+      showHome();
+      if (!silent) toast("Đã đăng xuất khỏi Dashboard.");
+    }
+
+    function getAccessibleGuilds() {
+      const all = stateData.guilds || [];
+      if (!session.user) return [];
+      if (session.user.isBotOwner) return all;
+      return all.filter((g) => session.user.adminGuildIds.has(String(g.id)) || String(g.owner_id) === session.user.id);
+    }
+
+    function renderDashboard() {
+      const guilds = getAccessibleGuilds();
+      const sel = $("guildSelect");
+      const prevId = sel.value;
+      sel.innerHTML = "";
+      if (!guilds.length) {
+        sel.innerHTML = `<option value="">Không có Server nào bạn quản lý</option>`;
+      } else {
+        guilds.forEach((g) => {
+          const opt = document.createElement("option");
+          opt.value = g.id;
+          opt.textContent = `${g.name} (${g.member_count} tv)`;
+          sel.appendChild(opt);
+        });
+        if (prevId && guilds.some((g) => g.id === prevId)) sel.value = prevId;
+      }
+      onGuildSelect();
+
+      if (session.user && session.user.isBotOwner) {
+        $("ownerGuildsTbody").innerHTML = (stateData.guilds || []).map((g) => `
+          <tr>
+            <td><strong>${g.name}</strong></td>
+            <td style="font-family:'JetBrains Mono',monospace;">${g.id}</td>
+            <td>${g.member_count}</td>
+            <td>${g.antinuke_enabled ? '<span class="badge-ok">ĐANG BẬT</span>' : '<span style="color:var(--red);">TẮT</span>'}</td>
+            <td>${g.backup_channels} kênh / ${g.backup_roles} roles</td>
+          </tr>
+        `).join("") || `<tr><td colspan="5">Chưa có server.</td></tr>`;
+      }
+    }
+
+    function onGuildSelect() {
+      const gid = $("guildSelect").value;
+      const g = (stateData.guilds || []).find((x) => x.id === gid);
+      if (!g) return;
+      $("bcServer").textContent = g.name;
+      $("kAnState").textContent = g.antinuke_enabled ? "🟢 ĐANG BẬT" : "🔴 ĐANG TẮT";
+      $("kAnState").style.color = g.antinuke_enabled ? "var(--green)" : "var(--red)";
+      $("kScore").textContent = `${g.security_score ?? "--"}/100`;
+      $("kPunish").textContent = String(g.punishment || "ban").toUpperCase();
+      $("kBackup").textContent = `${g.backup_channels} kênh`;
+
+      $("rChans").textContent = g.channels_count || 0;
+      $("rRoles").textContent = g.roles_count || 0;
+      $("rBots").textContent = g.bots_count || 0;
+      $("rEmojis").textContent = g.emojis_count || 0;
+      $("rStickers").textContent = g.stickers_count || 0;
+      $("bpChecksum").textContent = g.backup_checksum || "N/A";
+
+      // Donut Chart
+      const mods = g.modules || {};
+      const keys = Object.keys(MODULE_LABELS);
+      const onCnt = keys.filter((k) => g.antinuke_enabled && mods[k] !== false).length;
+      const circ = 2 * Math.PI * 52;
+      const arc = (onCnt / keys.length) * circ;
+      $("donutArc").setAttribute("stroke-dasharray", `${arc.toFixed(1)} ${circ.toFixed(1)}`);
+      $("donutText").textContent = `${onCnt}/${keys.length}`;
+      $("legOn").textContent = onCnt;
+      $("legOff").textContent = keys.length - onCnt;
+      $("legLock").textContent = g.lockdown ? "🔴 ĐANG KHÓA" : "🟢 Bình thường";
+
+      // Bar Chart
+      const maxVal = Math.max(1, g.channels_count || 1, g.roles_count || 1, g.backup_channels || 1, g.backup_roles || 1);
+      const bars = [
+        { lbl: "Kênh", val: g.channels_count || 0, col: "#3b82f6" },
+        { lbl: "Backup Kênh", val: g.backup_channels || 0, col: "#22c55e" },
+        { lbl: "Roles", val: g.roles_count || 0, col: "#a855f7" },
+        { lbl: "Backup Role", val: g.backup_roles || 0, col: "#facc15" },
+      ];
+      $("barChartBox").innerHTML = bars.map((b) => {
+        const h = Math.max(14, Math.round((b.val / maxVal) * 95));
+        return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <span style="font-size:0.78rem;font-weight:700;">${b.val}</span>
+          <div style="width:100%;max-width:46px;height:${h}px;background:${b.col};border-radius:7px 7px 0 0;"></div>
+          <span style="font-size:0.74rem;color:var(--muted);text-align:center;">${b.lbl}</span>
+        </div>`;
+      }).join("");
+
+      // Anti-Nuke Module Grid
+      $("anModCount").textContent = `${onCnt}/${keys.length} ON`;
+      $("modGrid").innerHTML = keys.map((k) => {
+        const isOn = g.antinuke_enabled && mods[k] !== false;
+        return `<div class="mod-row ${isOn ? "on" : ""}" onclick="execCmd('antinuke_toggle_module', true, {module:'${k}'})">
+          <span>${MODULE_LABELS[k]}</span>
+          <div class="switch"></div>
+        </div>`;
+      }).join("");
+
+      // Channels dropdown
+      const chSel = $("channelSelect");
+      chSel.innerHTML = (g.channels || []).map((c) => `<option value="${c.id}">#${c.name}</option>`).join("") || `<option value="">Không có kênh khả dụng</option>`;
+
+      // Recent logs
+      const logs = (stateData.logs || []).filter((l) => l.guild_id === g.id || l.guild_id === "global").slice(0, 8);
+      $("logsTbody").innerHTML = logs.map((l) => `
+        <tr>
+          <td><strong>${l.actor}</strong></td>
+          <td>${l.action}</td>
+          <td style="color:var(--muted);">${l.detail}</td>
+          <td><span class="badge-ok">Thành công</span></td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" style="color:var(--muted);">Chưa có thao tác nào gần đây.</td></tr>`;
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".side-item").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["overview", "antinuke", "backup", "messages", "owner"].forEach((t) => {
+        const el = $(`tab-${t}`);
+        if (el) el.classList.toggle("hidden", t !== tab);
+      });
+      $("bcTab").textContent = btn.textContent.replace("👑", "").trim();
+    }
+
+    async function execCmd(action, needsGuild, extra = {}) {
+      const gid = $("guildSelect").value;
+      if (needsGuild && !gid) return toast("Vui lòng chọn Server trước!", true);
+      const cmdId = `cmd_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      const payload = {
+        action,
+        guild_id: gid || null,
+        key: session.mode === "key" ? session.ownerKey : "",
+        oauth_token: session.mode === "oauth" ? session.oauthToken : "",
+        ...extra,
+      };
+      toast(`⏳ Đang gửi lệnh ${action}...`);
+      try {
+        await fetch(`${FIREBASE_BASE}/web_bridge/queue/${cmdId}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        for (let i = 0; i < 16; i++) {
+          await new Promise((r) => setTimeout(r, 650));
+          const res = await fetch(`${FIREBASE_BASE}/web_bridge/results/${cmdId}.json`);
+          const data = await res.json();
+          if (data) {
+            fetch(`${FIREBASE_BASE}/web_bridge/results/${cmdId}.json`, { method: "DELETE" }).catch(() => {});
+            if (!data.ok) return toast(data.error || "Lệnh thất bại!", true);
+            toast(data.message || "Thực hiện thành công!");
+            if (action === "antinuke_audit" && data.issues) {
+              $("auditResultCard").classList.remove("hidden");
+              $("auditScoreBadge").textContent = `${data.score}/100`;
+              $("auditDetails").innerHTML =
+                (data.issues.length ? data.issues.map((x) => `<div>${x}</div>`).join("") : "<div style='color:var(--green);'>✅ Không phát hiện lỗ hổng!</div>") +
+                (data.goods || []).map((x) => `<div>${x}</div>`).join("");
+            }
+            await syncState();
             return;
           }
-          applyPublicData(state.public);
-          const age = state.public.updated_at ? Math.round(Date.now() / 1000 - state.public.updated_at) : 0;
-          logMsg(`Đã kết nối Cloud Bridge tới ${state.public.bot_name} (${state.public.latency_ms}ms, cập nhật ${age}s trước).`, "log-ok");
-        } catch (e) {
-          $("navStatus").classList.add("offline");
-          $("navStatusText").textContent = "Mất kết nối";
-          logMsg(`Lỗi Cloud Bridge: ${e.message}`, "log-err");
         }
-        return;
-      }
-
-      const base = getBaseUrl();
-      if (!base) return logMsg("Vui lòng nhập URL Bot API trước.", "log-err");
-      if (location.protocol === "https:" && base.startsWith("http://")) {
-        logMsg("⚠️ Trình duyệt chặn HTTPS gọi HTTP (" + base + "). Hãy chuyển sang chế độ 'Cloud Bridge' ở ô bên trái!", "log-err");
-      }
-      try {
-        const res = await fetch(`${base}/api/public`);
-        const data = await res.json();
-        applyPublicData(data);
-        logMsg(`Đã kết nối trực tiếp tới ${data.bot_name} (${data.latency_ms}ms).`, "log-ok");
+        toast("Bot chưa phản hồi — hãy kiểm tra bot đã bật chưa!", true);
       } catch (e) {
-        $("navStatus").classList.add("offline");
-        $("navStatusText").textContent = "Mất kết nối API";
-        logMsg(`Không kết nối được tới ${base}: ${e.message}`, "log-err");
-      }
-    }
-
-    async function connectBot() {
-      await refreshPublic();
-      const key = getAdminKey();
-      if (!key) return logMsg("Vui lòng nhập WEB_ADMIN_KEY!", "log-err");
-
-      if (getMode() === "firebase") {
-        try {
-          const res = await fetch(`${FIREBASE_BASE}/web_bridge/state.json`);
-          const state = await res.json();
-          if (!state || !state.guilds) return;
-          cachedGuilds = state.guilds || [];
-          renderGuildList();
-          logMsg(`Đã tải ${cachedGuilds.length} máy chủ qua Cloud Bridge.`, "log-ok");
-        } catch (e) {
-          logMsg(`Lỗi tải danh sách Server: ${e.message}`, "log-err");
-        }
-        return;
-      }
-
-      const base = getBaseUrl();
-      if (!base) return;
-      try {
-        const res = await fetch(`${base}/api/guilds`, { headers: { "X-Admin-Key": key } });
-        const data = await res.json();
-        if (!res.ok || !data.ok) return logMsg(`Lỗi xác thực: ${data.error || res.status}`, "log-err");
-        cachedGuilds = data.guilds || [];
-        renderGuildList();
-        logMsg(`Đã tải ${cachedGuilds.length} máy chủ từ Bot thành công.`, "log-ok");
-      } catch (e) {
-        logMsg(`Lỗi tải danh sách Server: ${e.message}`, "log-err");
-      }
-    }
-
-    function renderGuildList() {
-      const sel = $("guildSelect");
-      sel.innerHTML = "";
-      if (!cachedGuilds.length) {
-        sel.innerHTML = `<option value="">Bot chưa ở trong server nào</option>`;
-        return;
-      }
-      cachedGuilds.forEach((g) => {
-        const opt = document.createElement("option");
-        opt.value = g.id;
-        opt.textContent = `${g.name} (${g.member_count} tv)`;
-        sel.appendChild(opt);
-      });
-      onGuildChange();
-    }
-
-    function onGuildChange() {
-      const gid = $("guildSelect").value;
-      const g = cachedGuilds.find((x) => x.id === gid);
-      const chSel = $("channelSelect");
-      chSel.innerHTML = "";
-      if (!g) return;
-      $("anBadge").textContent = g.antinuke_enabled ? "🟢 ĐANG BẬT" : "🔴 ĐANG TẮT";
-      $("anBadge").style.color = g.antinuke_enabled ? "var(--green)" : "var(--red)";
-      $("guildMeta").innerHTML =
-        `Phạt: <strong>${String(g.punishment).toUpperCase()}</strong> • ` +
-        `Backup: <strong>${g.backup_channels} kênh / ${g.backup_roles} roles</strong> • ` +
-        `Lockdown: <strong>${g.lockdown ? "ĐANG KHÓA" : "Bình thường"}</strong>`;
-      (g.channels || []).forEach((ch) => {
-        const opt = document.createElement("option");
-        opt.value = ch.id;
-        opt.textContent = `#${ch.name}`;
-        chSel.appendChild(opt);
-      });
-    }
-
-    async function execViaFirebase(payload) {
-      const cmdId = `cmd_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-      await fetch(`${FIREBASE_BASE}/web_bridge/queue/${cmdId}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      logMsg(`⏳ Đã gửi lệnh [${payload.action}] lên Cloud Bridge, đang chờ Bot xử lý...`, "log-info");
-      for (let i = 0; i < 16; i++) {
-        await new Promise((r) => setTimeout(r, 700));
-        const res = await fetch(`${FIREBASE_BASE}/web_bridge/results/${cmdId}.json`);
-        const data = await res.json();
-        if (data) {
-          fetch(`${FIREBASE_BASE}/web_bridge/results/${cmdId}.json`, { method: "DELETE" }).catch(() => {});
-          return data;
-        }
-      }
-      return { ok: false, error: "Bot chưa phản hồi sau 11 giây (kiểm tra bot có đang chạy bản mới nhất không)." };
-    }
-
-    async function execCmd(action, needsGuild, extraPayload = {}) {
-      const key = getAdminKey();
-      const gid = $("guildSelect").value;
-      if (!key) return logMsg("Hãy nhập WEB_ADMIN_KEY trước!", "log-err");
-      if (needsGuild && !gid) return logMsg("Vui lòng chọn Server trước!", "log-err");
-
-      try {
-        let data;
-        if (getMode() === "firebase") {
-          data = await execViaFirebase({ action, guild_id: gid || null, key, ...extraPayload });
-        } else {
-          const base = getBaseUrl();
-          if (!base) return logMsg("Hãy nhập URL Bot API!", "log-err");
-          const res = await fetch(`${base}/api/execute`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "X-Admin-Key": key },
-            body: JSON.stringify({ action, guild_id: gid || null, ...extraPayload })
-          });
-          data = await res.json();
-        }
-        if (!data || !data.ok) {
-          logMsg(`Thất bại [${action}]: ${(data && data.error) || "Lỗi không xác định"}`, "log-err");
-          return;
-        }
-        logMsg(data.message || `Đã chạy ${action} thành công!`, "log-ok");
-        if (action === "antinuke_audit" && data.issues) {
-          logMsg(`Chi tiết lỗ hổng (${data.score}/100): ${data.issues.length ? data.issues.join(" | ") : "Không có lỗ hổng!"}`, "log-info");
-        }
-        await connectBot();
-      } catch (e) {
-        logMsg(`Lỗi gửi lệnh ${action}: ${e.message}`, "log-err");
+        toast(`Lỗi kết nối: ${e.message}`, true);
       }
     }
 
@@ -610,27 +1092,42 @@
       const cid = $("channelSelect").value;
       const message = ($("msgBody").value || "").trim();
       const title = ($("msgTitle").value || "").trim();
-      if (!cid || !message) return logMsg("Chọn kênh và nhập nội dung trước khi gửi!", "log-err");
-      await execCmd("send_message", false, { channel_id: cid, title, message, as_embed: true });
+      if (!cid || !message) return toast("Chọn kênh và nhập nội dung trước!", true);
+      await execCmd("send_message", true, { channel_id: cid, title, message, as_embed: true });
       $("msgBody").value = "";
     }
 
     async function sendBroadcast() {
-      const message = ($("msgBody").value || "").trim();
-      if (!message) return logMsg("Nhập nội dung phát loa trước khi gửi!", "log-err");
+      const message = ($("bcBody").value || "").trim();
+      if (!message) return toast("Nhập nội dung phát loa trước!", true);
       await execCmd("broadcast", false, { message });
-      $("msgBody").value = "";
+      $("bcBody").value = "";
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const savedMode = localStorage.getItem("bot_conn_mode") || "firebase";
-      const savedUrl = localStorage.getItem("bot_api_url");
-      const savedKey = localStorage.getItem("bot_admin_key") || "kiet_dev_pro_2026";
-      $("connMode").value = savedMode;
-      onModeChange();
-      if (savedUrl) $("apiUrl").value = savedUrl;
-      $("adminKey").value = savedKey;
-      connectBot();
+    window.addEventListener("DOMContentLoaded", async () => {
+      await syncState();
+      // Check Discord OAuth2 hash redirect (#access_token=...)
+      if (window.location.hash.includes("access_token=")) {
+        const params = new URLSearchParams(window.location.hash.slice(1));
+        const tok = params.get("access_token");
+        history.replaceState(null, "", window.location.pathname);
+        if (tok && await hydrateOAuthSession(tok)) {
+          enterDashboard();
+          toast("✅ Đăng nhập Discord thành công!");
+          return;
+        }
+      }
+      const savedOauth = localStorage.getItem("dc_oauth_token");
+      const savedKey = localStorage.getItem("bot_owner_key");
+      if (savedOauth && await hydrateOAuthSession(savedOauth)) {
+        updateAuthBadges();
+      } else if (savedKey) {
+        session = {
+          mode: "key", oauthToken: null, ownerKey: savedKey,
+          user: { id: "owner", username: "Bot Owner", avatarUrl: "", isBotOwner: true, adminGuildIds: new Set() },
+        };
+        updateAuthBadges();
+      }
     });
   </script>
 </body>
