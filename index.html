@@ -779,6 +779,11 @@
       </div>
 
       <div class="dash-content">
+        <div id="readOnlyBanner" class="panel-card hidden" style="border-color:rgba(250,204,21,0.45);background:rgba(250,204,21,0.06);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div style="font-size:0.86rem;color:#fde68a;">
+            👁️ <strong>Chế độ Chỉ Xem (Read-Only):</strong> Bạn có thể xem toàn bộ trạng thái Server, nhưng chỉ <strong>Chủ Server</strong> hoặc người trong <strong>Whitelist</strong> mới được chỉnh sửa.
+          </div>
+        </div>
         <!-- TAB 1: OVERVIEW -->
         <div id="tab-overview">
           <h2 style="font-size:1.55rem;font-weight:800;">Dashboard</h2>
@@ -891,7 +896,16 @@
         <!-- TAB 4: SERVER SETTINGS -->
         <div id="tab-settings" class="hidden">
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">⚙️ Cài Đặt Server Tự Động</h2>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Thiết lập kênh Nhật ký, Chào mừng, Kênh bẫy Bot Spam và quản lý danh sách lệnh bị cấm.</p>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Thiết lập kênh Nhật ký, Chào mừng, Kênh bẫy Bot Spam, quyền Admin trên Web và lệnh bị cấm.</p>
+          <div class="panel-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+            <div>
+              <strong style="font-size:0.95rem;">🔐 Quyền Admin Server dùng Web Dashboard</strong>
+              <div style="font-size:0.82rem;color:var(--muted);margin-top:3px;">
+                Mặc định <strong>KHÓA</strong> để chống Admin xấu phá hoại. Kể cả khi bật, Admin vẫn <strong>không bao giờ</strong> chạm được vào Anti-Nuke, Backup hay Whitelist.
+              </div>
+            </div>
+            <button id="btnToggleWebAdmin" class="btn btn-dark btn-rect" onclick="execCmd('toggle_web_allow_admin', true)">🔒 Đang Khóa (Chỉ Chủ Server)</button>
+          </div>
           <div class="two-col">
             <div class="panel-card" style="margin-bottom:0;">
               <h3><span>📢 Kênh Hệ Thống</span></h3>
@@ -1295,8 +1309,9 @@
         const statusHtml = g.active
           ? `<div class="srv-st-active">Bot Active • ${g.member_count || 0} tv</div>`
           : `<div class="srv-st-none">Chưa cài Bot</div>`;
+        const editable = canEditGuildSecurity(g) || Boolean(g.web_allow_admin);
         const btnHtml = g.active
-          ? `<button class="srv-btn-manage" onclick="selectServerAndOpen('${g.id}')">⚙️ Quản Lý Server</button>`
+          ? `<button class="srv-btn-manage" onclick="selectServerAndOpen('${g.id}')">${editable ? "⚙️ Quản Lý Server" : "👁️ Xem Server (Chỉ xem)"}</button>`
           : `<a class="srv-btn-add" target="_blank" href="https://discord.com/oauth2/authorize?client_id=${clientId}&permissions=8&scope=bot%20applications.commands&guild_id=${g.id}">+ Thêm Vào Server</a>`;
         return `<div class="srv-card">
           <div class="srv-card-top">
@@ -1606,11 +1621,19 @@
       if (!silent) toast("Đã đăng xuất khỏi Dashboard.");
     }
 
+    function canEditGuildSecurity(g) {
+      if (!session.user || !g) return false;
+      if (session.user.isBotOwner) return true;
+      if (String(g.owner_id || "") === session.user.id) return true;
+      const wlIds = g.whitelist_ids || [];
+      return wlIds.includes(session.user.id);
+    }
+
     function getAccessibleGuilds() {
       const all = stateData.guilds || [];
       if (!session.user) return [];
       if (session.user.isBotOwner) return all;
-      return all.filter((g) => session.user.adminGuildIds.has(String(g.id)) || String(g.owner_id) === session.user.id);
+      return all.filter((g) => session.user.adminGuildIds.has(String(g.id)) || String(g.owner_id || "") === session.user.id);
     }
 
     function fillChannelSelect(selectId, channels, selectedId = "", includeOff = false) {
@@ -1660,6 +1683,13 @@
       const g = (stateData.guilds || []).find((x) => x.id === gid);
       if (!g) return;
       $("bcServer").textContent = g.name;
+      const canSec = canEditGuildSecurity(g);
+      $("readOnlyBanner").classList.toggle("hidden", canSec);
+      const admBtn = $("btnToggleWebAdmin");
+      if (admBtn) {
+        admBtn.textContent = g.web_allow_admin ? "🔓 Đang Cho Phép Admin (Kỷ luật & Gửi tin)" : "🔒 Đang Khóa (Chỉ Chủ Server)";
+        admBtn.className = g.web_allow_admin ? "btn btn-green btn-rect" : "btn btn-dark btn-rect";
+      }
       $("sideSrvName").textContent = g.name;
       $("sideSrvMembers").textContent = `${g.member_count || 0} thành viên`;
       const initials = (g.name || "SV").replace(/[^A-Za-z0-9À-ỹ ]/g, "").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "SV";
