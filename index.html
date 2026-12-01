@@ -259,6 +259,60 @@
 
     .toast { position: fixed; bottom: 20px; right: 20px; z-index: 200; background: #141720; border: 1px solid var(--border-hi); color: var(--text); padding: 12px 18px; border-radius: 12px; font-size: 0.86rem; font-weight: 600; box-shadow: 0 16px 40px rgba(0,0,0,0.6); max-width: 390px; }
 
+
+    /* ==================== SERVER MANAGEMENT GRID (TICKET KING STYLE) ==================== */
+    .srv-mgr-page { min-height: 100vh; background: #08090c; padding: 36px 24px 64px; }
+    .srv-mgr-inner { max-width: 1140px; margin: 0 auto; }
+    .srv-mgr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .srv-mgr-head h1 { font-size: 2rem; font-weight: 900; letter-spacing: -0.02em; }
+    .srv-mgr-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .srv-search { max-width: 420px; width: 100%; }
+    .srv-counts { display: flex; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; }
+    .srv-counts strong { font-size: 1.15rem; color: var(--text); }
+    .srv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .srv-card {
+      background: #0f1116; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 14px; transition: 0.16s ease;
+    }
+    .srv-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+    .srv-card-top { display: flex; align-items: center; gap: 12px; }
+    .srv-ico {
+      width: 46px; height: 46px; border-radius: 12px; background: #1a1d26; border: 1px solid var(--border-hi);
+      display: grid; place-items: center; font-weight: 800; font-size: 0.9rem; color: #cbd5e1; overflow: hidden; flex-shrink: 0;
+    }
+    .srv-ico img { width: 100%; height: 100%; object-fit: cover; }
+    .srv-name { font-weight: 700; font-size: 0.96rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+    .srv-st-active { font-size: 0.78rem; font-weight: 600; color: var(--green); }
+    .srv-st-none { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+    .srv-btn-manage {
+      width: 100%; padding: 9px 12px; border-radius: 9px; background: #161820; border: 1px solid var(--border-hi);
+      color: var(--text); font-weight: 600; font-size: 0.84rem; cursor: pointer; transition: 0.15s;
+    }
+    .srv-btn-manage:hover { background: #1d212c; border-color: var(--gold); color: var(--gold); }
+    .srv-btn-add {
+      width: 100%; padding: 9px 12px; border-radius: 9px; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #86efac; font-weight: 600; font-size: 0.84rem; cursor: pointer; transition: 0.15s; text-align: center;
+    }
+    .srv-btn-add:hover { background: rgba(34, 197, 94, 0.2); }
+    .srv-card-dashed {
+      border: 1px dashed var(--border-hi); background: transparent; justify-content: center; align-items: center;
+      text-align: center; min-height: 128px; cursor: pointer;
+    }
+    .srv-card-dashed:hover { border-color: var(--gold); background: rgba(250, 204, 21, 0.03); }
+
+    .side-srv-card {
+      background: #13151c; border: 1px solid var(--border-hi); border-radius: 12px; padding: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; transition: 0.15s;
+    }
+    .side-srv-card:hover { border-color: var(--gold); background: #181b24; }
+    .side-srv-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .side-srv-ico { width: 34px; height: 34px; border-radius: 9px; background: #1d202b; display: grid; place-items: center; font-weight: 800; font-size: 0.78rem; overflow: hidden; flex-shrink: 0; }
+    .side-srv-ico img { width: 100%; height: 100%; object-fit: cover; }
+    .side-srv-title { font-size: 0.86rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .side-srv-sub { font-size: 0.72rem; color: var(--muted); }
+
+    @media (max-width: 980px) { .srv-grid { grid-template-columns: 1fr; } }
+
     @media (max-width: 980px) {
       .hero, .charts-grid, .two-col, .dash-shell, .mod-grid, .cmd-detail-grid { grid-template-columns: 1fr; }
       .kpi-grid, .png-4cards { grid-template-columns: repeat(2, 1fr); }
@@ -456,6 +510,36 @@
     </main>
   </div>
 
+  <!-- ==================== VIEW 1.5: SERVER MANAGEMENT GRID ==================== -->
+  <div id="serverSelectView" class="srv-mgr-page hidden">
+    <div class="srv-mgr-inner">
+      <div class="srv-mgr-head">
+        <div>
+          <h1>Quản Lý Máy Chủ</h1>
+          <p style="color:var(--muted);font-size:0.94rem;margin-top:4px;">Chọn một máy chủ Discord để mở bảng điều khiển hoặc thêm Bot vào server mới.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <button class="btn btn-dark btn-rect" onclick="showHome(event)">← Trang Chủ</button>
+          <button class="btn btn-rect" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);color:var(--gold);" onclick="openInviteModal()">➕ Mời Bot</button>
+          <button class="btn btn-red btn-rect" onclick="logout()">🚪 Đăng xuất</button>
+        </div>
+      </div>
+
+      <div class="srv-mgr-bar">
+        <div class="srv-search">
+          <input id="srvSearchInput" class="input" placeholder="🔍 Tìm kiếm máy chủ..." oninput="renderServerGrid()" />
+        </div>
+        <div class="srv-counts">
+          <span><strong id="srvTotalCount">0</strong> Servers</span>
+          <span style="color:var(--green);">● <span id="srvActiveCount">0</span> Bot Active</span>
+          <span style="color:var(--muted);">○ <span id="srvMissingCount">0</span> Chưa cài Bot</span>
+        </div>
+      </div>
+
+      <div class="srv-grid" id="srvGridBox"></div>
+    </div>
+  </div>
+
   <!-- ==================== VIEW 2: FULL CONTROL DASHBOARD ==================== -->
   <div id="dashView" class="dash-shell hidden">
     <aside class="sidebar">
@@ -467,9 +551,16 @@
         <button class="btn btn-dark btn-rect" style="padding:5px 9px;font-size:0.75rem;" onclick="showHome(event)">← Home</button>
       </div>
 
-      <div class="server-select-box">
-        <div style="font-size:0.7rem;color:var(--muted);margin-bottom:4px;">MÁY CHỦ ĐANG CHỌN</div>
-        <select id="guildSelect" onchange="onGuildSelect()"><option value="">Đang tải...</option></select>
+      <input type="hidden" id="guildSelect" value="" />
+      <div class="side-srv-card" onclick="openServerGrid()" title="Bấm để đổi máy chủ khác">
+        <div class="side-srv-left">
+          <div class="side-srv-ico" id="sideSrvIco">🛡️</div>
+          <div style="min-width:0;">
+            <div class="side-srv-title" id="sideSrvName">Chọn Server</div>
+            <div class="side-srv-sub" id="sideSrvMembers">0 thành viên</div>
+          </div>
+        </div>
+        <span style="color:var(--muted);font-size:0.85rem;">⇄</span>
       </div>
 
       <div class="side-label">Điều Khiển Server</div>
@@ -973,11 +1064,87 @@
     function showHome(e) {
       if (e) e.preventDefault();
       $("dashView").classList.add("hidden");
+      $("serverSelectView").classList.add("hidden");
       $("homeView").classList.remove("hidden");
       $("commandsPage").classList.add("hidden");
       $("homeMainContent").classList.remove("hidden");
       $("navHomeLink").classList.add("active-link");
       $("navCmdLink").classList.remove("active-link");
+    }
+
+    function openServerGrid() {
+      $("homeView").classList.add("hidden");
+      $("dashView").classList.add("hidden");
+      $("serverSelectView").classList.remove("hidden");
+      renderServerGrid();
+    }
+
+    function selectServerAndOpen(gid) {
+      $("guildSelect").value = gid;
+      $("serverSelectView").classList.add("hidden");
+      $("dashView").classList.remove("hidden");
+      $("ownerSideSection").classList.toggle("hidden", !(session.user && session.user.isBotOwner));
+      renderDashboard();
+    }
+
+    function renderServerGrid() {
+      const botGuilds = stateData.guilds || [];
+      const botMap = new Map(botGuilds.map((g) => [String(g.id), g]));
+      const merged = [];
+      const seen = new Set();
+
+      if (session.user && session.user.isBotOwner) {
+        botGuilds.forEach((g) => {
+          seen.add(String(g.id));
+          merged.push({ ...g, active: true });
+        });
+      }
+      (session.user?.adminGuilds || []).forEach((ug) => {
+        if (seen.has(ug.id)) return;
+        seen.add(ug.id);
+        const bg = botMap.get(ug.id);
+        if (bg) merged.push({ ...bg, active: true });
+        else merged.push({ id: ug.id, name: ug.name, icon_url: ug.icon_url, member_count: 0, active: false });
+      });
+
+      const q = ($("srvSearchInput")?.value || "").trim().toLowerCase();
+      const filtered = merged.filter((g) => !q || g.name.toLowerCase().includes(q) || g.id.includes(q));
+      const activeCnt = merged.filter((g) => g.active).length;
+      $("srvTotalCount").textContent = merged.length;
+      $("srvActiveCount").textContent = activeCnt;
+      $("srvMissingCount").textContent = merged.length - activeCnt;
+
+      const clientId = (stateData.public && stateData.public.bot_id) || FALLBACK_CLIENT_ID;
+      const cardsHtml = filtered.map((g) => {
+        const initials = (g.name || "SV").replace(/[^A-Za-z0-9À-ỹ ]/g, "").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "SV";
+        const ico = g.icon_url ? `<img src="${g.icon_url}" alt="">` : initials;
+        const statusHtml = g.active
+          ? `<div class="srv-st-active">Bot Active • ${g.member_count || 0} tv</div>`
+          : `<div class="srv-st-none">Chưa cài Bot</div>`;
+        const btnHtml = g.active
+          ? `<button class="srv-btn-manage" onclick="selectServerAndOpen('${g.id}')">⚙️ Quản Lý Server</button>`
+          : `<a class="srv-btn-add" target="_blank" href="https://discord.com/oauth2/authorize?client_id=${clientId}&permissions=8&scope=bot%20applications.commands&guild_id=${g.id}">+ Thêm Vào Server</a>`;
+        return `<div class="srv-card">
+          <div class="srv-card-top">
+            <div class="srv-ico">${ico}</div>
+            <div style="min-width:0;">
+              <div class="srv-name">${g.name}</div>
+              ${statusHtml}
+            </div>
+          </div>
+          ${btnHtml}
+        </div>`;
+      }).join("");
+
+      const addNewCard = `<div class="srv-card srv-card-dashed" onclick="openInviteModal()">
+        <div style="width:36px;height:36px;border-radius:50%;border:1px solid var(--border-hi);display:grid;place-items:center;color:var(--muted);font-size:1.2rem;">+</div>
+        <div>
+          <div style="font-weight:700;font-size:0.9rem;">Thêm Server Mới</div>
+          <div style="font-size:0.76rem;color:var(--muted);">Mời Bot vào một máy chủ khác</div>
+        </div>
+      </div>`;
+
+      $("srvGridBox").innerHTML = cardsHtml + addNewCard;
     }
 
     function showCommandsPage(e) {
@@ -1151,14 +1318,23 @@
         const u = await uRes.json();
         const gs = gRes.ok ? await gRes.json() : [];
         const adminGids = new Set();
+        const adminGuilds = [];
         gs.forEach((g) => {
           const p = BigInt(g.permissions || 0);
-          if (g.owner || (p & 8n) || (p & 32n)) adminGids.add(String(g.id));
+          if (g.owner || (p & 8n) || (p & 32n)) {
+            adminGids.add(String(g.id));
+            adminGuilds.push({
+              id: String(g.id),
+              name: g.name,
+              icon_url: g.icon ? `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png` : "",
+              owner: !!g.owner
+            });
+          }
         });
         const superIds = (stateData.public && stateData.public.super_admin_ids) || [];
         const isBotOwner = superIds.includes(String(u.id));
         const ava = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png` : "";
-        session = { oauthToken: token, user: { id: String(u.id), username: u.username, avatarUrl: ava, isBotOwner, adminGuildIds: adminGids } };
+        session = { oauthToken: token, user: { id: String(u.id), username: u.username, avatarUrl: ava, isBotOwner, adminGuildIds: adminGids, adminGuilds } };
         localStorage.setItem("dc_oauth_token", token);
         updateAuthBadges();
         return true;
@@ -1188,7 +1364,12 @@
     }
 
     function enterDashboard() {
+      if (!$("guildSelect").value) {
+        openServerGrid();
+        return;
+      }
       $("homeView").classList.add("hidden");
+      $("serverSelectView").classList.add("hidden");
       $("dashView").classList.remove("hidden");
       $("ownerSideSection").classList.toggle("hidden", !(session.user && session.user.isBotOwner));
       renderDashboard();
@@ -1221,18 +1402,11 @@
     function renderDashboard() {
       const guilds = getAccessibleGuilds();
       const sel = $("guildSelect");
-      const prevId = sel.value;
-      sel.innerHTML = "";
-      if (!guilds.length) sel.innerHTML = `<option value="">Không có Server nào bạn quản lý</option>`;
-      else {
-        guilds.forEach((g) => {
-          const opt = document.createElement("option");
-          opt.value = g.id; opt.textContent = `${g.name} (${g.member_count} tv)`;
-          sel.appendChild(opt);
-        });
-        if (prevId && guilds.some((g) => g.id === prevId)) sel.value = prevId;
+      if (!sel.value || !guilds.some((g) => g.id === sel.value)) {
+        sel.value = guilds[0] ? guilds[0].id : "";
       }
       onGuildSelect();
+      if (!$("serverSelectView").classList.contains("hidden")) renderServerGrid();
 
       // Top Wallets
       const tw = stateData.top_wallets || [];
@@ -1263,6 +1437,10 @@
       const g = (stateData.guilds || []).find((x) => x.id === gid);
       if (!g) return;
       $("bcServer").textContent = g.name;
+      $("sideSrvName").textContent = g.name;
+      $("sideSrvMembers").textContent = `${g.member_count || 0} thành viên`;
+      const initials = (g.name || "SV").replace(/[^A-Za-z0-9À-ỹ ]/g, "").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "SV";
+      $("sideSrvIco").innerHTML = g.icon_url ? `<img src="${g.icon_url}" alt="">` : initials;
       $("kAnState").textContent = g.antinuke_enabled ? "🟢 ĐANG BẬT" : "🔴 ĐANG TẮT";
       $("kAnState").style.color = g.antinuke_enabled ? "var(--green)" : "var(--red)";
       $("kScore").textContent = `${g.security_score ?? "--"}/100`;
