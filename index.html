@@ -1449,7 +1449,7 @@
       });
 
       const q = ($("srvSearchInput")?.value || "").trim().toLowerCase();
-      const filtered = merged.filter((g) => !q || g.name.toLowerCase().includes(q) || g.id.includes(q));
+      const filtered = merged.filter((g) => !q || cleanFancyTxt(g.name).toLowerCase().includes(q) || g.name.toLowerCase().includes(q) || g.id.includes(q));
       const activeCnt = merged.filter((g) => g.active).length;
       $("srvTotalCount").textContent = merged.length;
       $("srvActiveCount").textContent = activeCnt;
@@ -1457,7 +1457,7 @@
 
       const clientId = (stateData.public && stateData.public.bot_id) || FALLBACK_CLIENT_ID;
       const cardsHtml = filtered.map((g) => {
-        const initials = (g.name || "SV").replace(/[^A-Za-z0-9À-ỹ ]/g, "").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "SV";
+        const dispName = cleanFancyTxt(g.name || "Server"); const initials = dispName.replace(/[^A-Za-z0-9À-ỹ ]/g, "").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "SV";
         const ico = g.icon_url ? `<img src="${g.icon_url}" alt="">` : initials;
         const statusHtml = g.active
           ? `<div class="srv-st-active">Bot Active • ${g.member_count || 0} tv</div>`
@@ -1470,7 +1470,7 @@
           <div class="srv-card-top">
             <div class="srv-ico">${ico}</div>
             <div style="min-width:0;">
-              <div class="srv-name">${g.name}</div>
+              <div class="srv-name">${dispName}</div>
               ${statusHtml}
             </div>
           </div>
@@ -1645,6 +1645,15 @@
     function getCanonicalRedirectUri() {
       return window.location.hostname.endsWith("github.io") ? (window.location.origin + "/") : "https://kietcackieu.github.io/";
     }
+    function cleanFancyTxt(str) {
+      if (!str) return "";
+      try {
+        // Chuyển các ký tự Unicode kiểu cách (Mathematical Bold/Italic/Script...) về chữ chuẩn để không bị lỗi ô vuông trên điện thoại
+        return String(str).normalize("NFKD").normalize("NFC");
+      } catch (e) {
+        return String(str);
+      }
+    }
 
     async function syncState() {
       try {
@@ -1653,10 +1662,11 @@
         if (data && data.public) {
           stateData = data;
           const p = data.public;
-          $("homeBotName").textContent = p.bot_name || "Bot Pro Max";
-          $("tryBotName").textContent = p.bot_name || "Bot Pro Max";
-          $("sideBotName").textContent = p.bot_name || "Bot Pro Max";
-          $("footBotName").textContent = p.bot_name || "Bot Pro Max";
+          const safeBotName = cleanFancyTxt(p.bot_name || "Bot Pro Max");
+          $("homeBotName").textContent = safeBotName;
+          $("tryBotName").textContent = safeBotName;
+          $("sideBotName").textContent = safeBotName;
+          $("footBotName").textContent = safeBotName;
           if (p.avatar_url) {
             $("homeBotAva").innerHTML = `<img src="${p.avatar_url}" alt="">`;
             $("sideBotAva").innerHTML = `<img src="${p.avatar_url}" alt="">`;
@@ -1810,7 +1820,7 @@
       if (session.user && session.user.isBotOwner) {
         $("ownerGuildsTbody").innerHTML = (stateData.guilds || []).map((g) => `
           <tr>
-            <td><strong>${g.name}</strong></td>
+            <td><strong>${cleanFancyTxt(g.name)}</strong></td>
             <td style="font-family:'JetBrains Mono',monospace;">${g.id}</td>
             <td>${g.member_count}</td>
             <td>${g.antinuke_enabled ? '<span class="badge-ok">ĐANG BẬT</span>' : '<span style="color:var(--red);">TẮT</span>'}</td>
@@ -1824,7 +1834,7 @@
       const gid = $("guildSelect").value;
       const g = (stateData.guilds || []).find((x) => x.id === gid);
       if (!g) return;
-      $("bcServer").textContent = g.name;
+      $("bcServer").textContent = cleanFancyTxt(g.name);
       const canSec = canEditGuildSecurity(g);
       $("readOnlyBanner").classList.toggle("hidden", canSec);
       const admBtn = $("btnToggleWebAdmin");
@@ -1832,7 +1842,7 @@
         admBtn.textContent = g.web_allow_admin ? "🔓 Đang Cho Phép Admin (Kỷ luật & Gửi tin)" : "🔒 Đang Khóa (Chỉ Chủ Server)";
         admBtn.className = g.web_allow_admin ? "btn btn-green btn-rect" : "btn btn-dark btn-rect";
       }
-      $("sideSrvName").textContent = g.name;
+      $("sideSrvName").textContent = cleanFancyTxt(g.name);
       $("sideSrvMembers").textContent = `${g.member_count || 0} thành viên`;
       const initials = (g.name || "SV").replace(/[^A-Za-z0-9À-ỹ ]/g, "").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "SV";
       $("sideSrvIco").innerHTML = g.icon_url ? `<img src="${g.icon_url}" alt="">` : initials;
