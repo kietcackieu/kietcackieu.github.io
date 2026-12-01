@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bot Pro Max | Hệ Thống Bảo Vệ, Minigames &amp; Tiện Ích Discord</title>
+  <meta name="description" content="Bot Discord toàn diện với Anti-Nuke Ultra <1ms, Smart Backup, Auto Quest 24/7, Cày Huy Hiệu Vàng, Minigames và Web Dashboard đồng bộ." />
+  <meta name="theme-color" content="#facc15" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kietcackieu.github.io/" />
+  <meta property="og:title" content="Bot Pro Max — Anti-Nuke Ultra, Auto Quest &amp; Web Dashboard" />
+  <meta property="og:description" content="Bảo vệ máy chủ Discord dưới 1ms, tự động cày Quest 24/7, Huy Hiệu Vàng Pro Max, Minigames &amp; Web Control trực quan." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070709'/%3E%3Cpath d='M32 10L50 18V31C50 42.5 42.3 52.3 32 55C21.7 52.3 14 42.5 14 31V18L32 10Z' fill='%23facc15'/%3E%3Cpath d='M26 32L30 36L39 27' stroke='%23070709' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -30,7 +38,7 @@
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
@@ -39,19 +47,49 @@
 
     /* ==================== NAVBAR ==================== */
     .home-bg {
+      padding-top: 88px;
       background-image:
         radial-gradient(ellipse 75% 42% at 50% -6%, rgba(234, 179, 8, 0.16), transparent),
         radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 100% 100%, 26px 26px;
     }
-    .nav-wrap { position: sticky; top: 14px; z-index: 60; padding: 0 16px; margin-top: 14px; }
+    .nav-wrap { position: fixed; top: 14px; left: 0; right: 0; z-index: 90; padding: 0 16px; pointer-events: none; }
+    .nav-wrap .pill-nav { pointer-events: auto; }
     .pill-nav {
       max-width: 1180px; margin: 0 auto; height: 62px; padding: 0 14px 0 20px;
       background: rgba(14, 15, 19, 0.86); backdrop-filter: blur(16px);
       border: 1px solid var(--border); border-radius: 999px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
+    .pill-nav.scrolled {
+      background: rgba(10, 11, 15, 0.96);
+      border-color: rgba(250, 204, 21, 0.28);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
+    .mobile-menu-btn {
+      display: none; width: 38px; height: 38px; border-radius: 50%;
+      background: #14161d; border: 1px solid var(--border-hi); color: var(--text);
+      font-size: 1.1rem; cursor: pointer; align-items: center; justify-content: center;
+    }
+    .mobile-drawer {
+      max-width: 1180px; margin: 8px auto 0; padding: 10px;
+      background: rgba(14, 15, 19, 0.97); backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hi); border-radius: 18px;
+      display: flex; flex-direction: column; gap: 4px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.65);
+      pointer-events: auto;
+    }
+    .mobile-drawer a {
+      padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; color: var(--text);
+    }
+    .mobile-drawer a:hover { background: rgba(250, 204, 21, 0.1); color: var(--gold); }
+    .trust-strip {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+      font-size: 0.78rem; color: var(--muted); margin: -12px 0 22px;
+    }
+    .trust-strip span { display: inline-flex; align-items: center; gap: 5px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
     .brand-ava {
       width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: #09090b;
@@ -334,7 +372,23 @@
       background: radial-gradient(circle, rgba(250, 204, 21, 0.14), transparent 70%);
       pointer-events: none; z-index: 0; animation: floatAura 8s ease-in-out infinite;
     }
-    .home-bg > * { position: relative; z-index: 1; }
+    .home-bg > *:not(.nav-wrap) { position: relative; z-index: 1; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+    .step-card {
+      background: linear-gradient(180deg, #12141c 0%, #0d0e13 100%);
+      border: 1px solid var(--border); border-radius: 16px; padding: 24px 22px;
+      position: relative; overflow: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+    }
+    .step-card:hover { transform: translateY(-4px); border-color: rgba(250, 204, 21, 0.42); }
+    .step-num {
+      font-size: 0.78rem; font-weight: 900; letter-spacing: 0.1em; color: #09090b;
+      background: linear-gradient(135deg, #fde047, #eab308);
+      display: inline-block; padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .step-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+    .step-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.55; }
+    @media (max-width: 900px) { .steps-grid { grid-template-columns: 1fr; } }
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
     .reveal.in { opacity: 1; transform: translateY(0); }
     .modal-card { animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -382,6 +436,14 @@
       .hero, .charts-grid, .two-col, .dash-shell, .mod-grid, .cmd-detail-grid { grid-template-columns: 1fr; }
       .kpi-grid, .png-4cards { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .status-dot-pill { display: none; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 12px 14px; gap: 8px; }
+      .side-label { display: none; }
+      .side-nav { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: none; }
+      .side-nav::-webkit-scrollbar { display: none; }
+      .side-item { width: auto; white-space: nowrap; flex-shrink: 0; padding: 8px 12px; }
+      .dash-content { padding: 16px; }
     }
     @media (max-width: 720px) {
       .strip-tabs { grid-template-columns: repeat(3, 1fr); }
@@ -412,8 +474,15 @@
           <div id="homeAuthSlot">
             <button class="btn btn-gold" onclick="openDashboard(event)">Dashboard</button>
           </div>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Mở menu">☰</button>
         </div>
       </header>
+      <div class="mobile-drawer hidden" id="mobileDrawer">
+        <a href="#" onclick="showHome(event);toggleMobileMenu(false)">🏠 Trang Chủ</a>
+        <a href="#" onclick="showCommandsPage(event);toggleMobileMenu(false)">📖 Commands (Bảng Lệnh)</a>
+        <a href="#hoi-dap" onclick="showHome();toggleMobileMenu(false)">❓ Hỏi Đáp</a>
+        <a href="#" onclick="openDashboard(event);toggleMobileMenu(false)">🎛️ Dashboard</a>
+      </div>
     </div>
 
     <!-- HOME CONTENT -->
@@ -430,6 +499,13 @@
             <button class="btn btn-gold" onclick="openInviteModal()">➕ Mời Bot Vào Server</button>
             <button class="btn btn-dark" onclick="showCommandsPage(event)">📖 Xem Commands</button>
             <button class="btn btn-dark" onclick="openDashboard(event)">Open Dashboard ↗</button>
+          </div>
+          <div class="trust-strip">
+            <span>🔒 Discord OAuth2 chính chủ</span>
+            <span>•</span>
+            <span>🛡️ Khóa chỉnh sửa với Admin chưa Whitelist</span>
+            <span>•</span>
+            <span>⚡ Gateway Audit Log &lt;1ms</span>
           </div>
           <div class="hero-stats">
             <div class="h-stat"><strong id="hGuilds">10+</strong><span>Máy chủ bảo vệ</span></div>
@@ -498,44 +574,73 @@
               <button class="dc-btn dc-blurple" onclick="simDiscordBtn('audit')">🔍 Quét Lỗ Hổng</button>
             </div>
             <div class="dc-ephemeral hidden" id="simReply"></div>
+          </div>
 
-          <!-- AUTO QUEST DISCORD UI REPLICA -->
+          <!-- AUTO QUEST DISCORD UI PREVIEW -->
           <div class="dc-v2-container hidden" id="simPaneQuest" style="border-left-color:#5865f2;">
-            <div style="background:#171921;border-radius:8px;padding:12px;">
-              <div style="font-weight:800;font-size:0.92rem;color:#fff;margin-bottom:6px;">🎯 AUTO QUEST DISCORD 24/7</div>
-              <div style="font-size:0.78rem;color:#d1d5db;line-height:1.6;">
-                • <strong>Trạng thái:</strong> <span style="color:#22c55e;">🟢 Hoạt động ổn định</span><br/>
-                • <strong>Hỗ trợ:</strong> Xem Video • Treo Game Desktop • Play Activity<br/>
-                • <strong>Nhiệm vụ mẫu:</strong> <code>Discord Quest — 15 phút</code><br/>
-                • <strong>Tiến độ:</strong> <code id="simQBar">▰▰▰▰▰▰▰▰▱▱</code> <strong id="simQPct" style="color:var(--gold);">80%</strong>
+            <div class="png-sim">
+              <div class="png-top-accent" style="background:linear-gradient(90deg,#5865f2,#22c55e);"></div>
+              <div class="png-header">
+                <div>
+                  <div class="png-title">🎯 AUTO QUEST DISCORD 24/7</div>
+                  <div class="png-sub">Tự động nhận &amp; hoàn thành mọi Quest nhận Orb / Vật phẩm</div>
+                </div>
+                <div class="png-pills">
+                  <div class="png-pill-on">HOẠT ĐỘNG 24/7</div>
+                </div>
               </div>
-              <div class="dc-ephemeral hidden" id="simQuestReply" style="margin-top:8px;"></div>
-            </div>
-            <div class="dc-btn-row">
-              <button class="dc-btn dc-blurple" onclick="simQuestBtn('start')">🚀 Bắt Đầu Làm Quest</button>
-              <button class="dc-btn dc-green" onclick="simQuestBtn('247')">🔁 Bật Auto 24/7</button>
-              <button class="dc-btn dc-gray" onclick="simQuestBtn('claim')">🎁 Claim Quà</button>
+              <div class="png-4cards">
+                <div class="png-mini-card"><span>🎬 Video Quest</span><strong style="color:#86efac;">Tự tua &amp; hoàn thành</strong></div>
+                <div class="png-mini-card"><span>🎮 Desktop Game</span><strong style="color:#93c5fd;">Giả lập Heartbeat</strong></div>
+                <div class="png-mini-card"><span>🕹️ Play Activity</span><strong style="color:#facc15;">Tự động 100%</strong></div>
+                <div class="png-mini-card"><span>🔔 Thông báo</span><strong style="color:#e5e7eb;">Gửi DM riêng</strong></div>
+              </div>
+              <div style="background:#151722;border:1px solid rgba(88,101,242,0.28);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:0.78rem;color:#d1d5db;line-height:1.6;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <strong>Nhiệm vụ: Discord Quest — 15 phút</strong>
+                  <span style="color:var(--gold);font-weight:800;">90%</span>
+                </div>
+                <div style="height:7px;background:#232738;border-radius:999px;overflow:hidden;margin-bottom:6px;">
+                  <div style="width:90%;height:100%;background:linear-gradient(90deg,#5865f2,#22c55e);border-radius:999px;"></div>
+                </div>
+                <div style="color:#9ca3af;font-size:0.73rem;">⚡ Hỗ trợ 3 tốc độ • Tự quét Quest mới mỗi 30 phút • Chống kẹt phiên</div>
+              </div>
+              <div class="png-foot">Lệnh sử dụng: /autoquest • An toàn • Không cần treo máy</div>
             </div>
           </div>
 
-          <!-- BADGE SPOOFER (HUY HIỆU VÀNG) DISCORD UI REPLICA -->
+          <!-- BADGE SPOOFER (HUY HIỆU VÀNG) DISCORD UI PREVIEW -->
           <div class="dc-v2-container hidden" id="simPaneBadge" style="border-left-color:#facc15;">
-            <div style="background:#171921;border-radius:8px;padding:12px;">
-              <div style="font-weight:800;font-size:0.92rem;color:#facc15;margin-bottom:6px;">⚔️ CÀY HUY HIỆU VÀNG PRO MAX</div>
-              <div style="font-size:0.78rem;color:#d1d5db;line-height:1.6;">
-                • <strong>Kho Game:</strong> <code>10,000+ tựa game chính thức Discord</code><br/>
-                • <strong>Chống trùng lặp:</strong> Lọc bỏ game cũ từng chạy ở lần 2, 3...<br/>
-                • <strong>Huy hiệu mục tiêu:</strong> <code>⚔️ Game Time</code> &amp; <code>🎮 Game Variety</code><br/>
-                • <strong>Đã nạp:</strong> <strong id="simBStats" style="color:#86efac;">1,000 games • 200,000 giờ</strong>
+            <div class="png-sim">
+              <div class="png-top-accent" style="background:linear-gradient(90deg,#facc15,#f97316);"></div>
+              <div class="png-header">
+                <div>
+                  <div class="png-title" style="color:#facc15;">⚔️ CÀY HUY HIỆU VÀNG PRO MAX</div>
+                  <div class="png-sub">Nạp lịch sử Game Time &amp; Game Variety chính thức từ Discord</div>
+                </div>
+                <div class="png-pills">
+                  <div class="png-pill-score">MAX TIER GOLD</div>
+                </div>
               </div>
-              <div class="dc-ephemeral hidden" id="simBadgeReply" style="margin-top:8px;"></div>
+              <div class="png-4cards">
+                <div class="png-mini-card"><span>⚔️ Game Time</span><strong style="color:#facc15;">200,000+ giờ</strong></div>
+                <div class="png-mini-card"><span>🎮 Game Variety</span><strong style="color:#86efac;">1,000+ tựa game</strong></div>
+                <div class="png-mini-card"><span>🗂️ Kho Game</span><strong style="color:#93c5fd;">10,000+ Official</strong></div>
+                <div class="png-mini-card"><span>🛡️ Chống Trùng</span><strong style="color:#f6ad55;">Lọc game cũ tự động</strong></div>
+              </div>
+              <div style="background:#151722;border:1px solid rgba(250,204,21,0.28);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:0.78rem;color:#d1d5db;line-height:1.6;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <strong>Tiến trình: Đang nạp Batch Game Variety</strong>
+                  <span style="color:#86efac;font-weight:800;">Hoàn tất 100%</span>
+                </div>
+                <div style="height:7px;background:#232738;border-radius:999px;overflow:hidden;margin-bottom:6px;">
+                  <div style="width:100%;height:100%;background:linear-gradient(90deg,#eab308,#fde047);border-radius:999px;"></div>
+                </div>
+                <div style="color:#9ca3af;font-size:0.73rem;">✅ Tự động đổi game mới ở các lần chạy 2, 3... không bao giờ lặp lại game cũ</div>
+              </div>
+              <div class="png-foot">Lệnh sử dụng: /badgespoofer • Cập nhật huy hiệu vàng nhanh chóng</div>
             </div>
-            <div class="dc-btn-row">
-              <button class="dc-btn dc-blurple" onclick="simBadgeBtn('max')">⚔️ Cày Max Huy Hiệu</button>
-              <button class="dc-btn dc-green" onclick="simBadgeBtn('variety')">🎮 Game Variety</button>
-              <button class="dc-btn dc-gray" onclick="simBadgeBtn('inspect')">🔍 Kiểm Tra Hồ Sơ</button>
-            </div>
-          </div>          </div>
+          </div>
         </div>
       </section>
 
@@ -615,6 +720,29 @@
         </div>
       </section>
 
+      <section class="sec reveal" id="bat-dau">
+        <span class="sec-tag">Triển Khai Nhanh</span>
+        <h2>Bảo vệ &amp; vận hành Server chỉ trong 3 bước</h2>
+        <p class="sec-sub">Không cần cấu hình phức tạp — mời Bot vào máy chủ là hệ thống tự động đồng bộ ngay.</p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">BƯỚC 01</span>
+            <h3>Mời Bot &amp; Kéo Role Top 1</h3>
+            <p>Bấm <strong>Thêm vào Server</strong> và kéo Role của Bot lên vị trí cao nhất trong Cài đặt Vai trò để quyền Fast-Ban phát huy tối đa sức mạnh.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">BƯỚC 02</span>
+            <h3>Bật Anti-Nuke &amp; Smart Backup</h3>
+            <p>Gõ <code>/antinuke</code> trên Discord hoặc bật trực tiếp tại Web Dashboard. Bot tự động sao lưu cấu trúc kênh, role và phân quyền sạch.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">BƯỚC 03</span>
+            <h3>Điều Khiển Từ Xa 24/7</h3>
+            <p>Đăng nhập bằng Discord để theo dõi trạng thái từng máy chủ, quản lý Whitelist, kỷ luật thành viên và nhận cảnh báo riêng qua DM.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="sec reveal" id="hoi-dap">
         <div style="text-align:center;">
           <span class="sec-tag">Câu Hỏi Thường Gặp</span>
@@ -652,9 +780,18 @@
         </div>
       </section>
 
-      <footer style="border-top:1px solid var(--border);padding:26px 0;display:flex;justify-content:space-between;color:var(--muted);font-size:0.84rem;flex-wrap:wrap;gap:12px;">
-        <div>© 2026 <strong id="footBotName">Bot Pro Max</strong> • Hosted on kietcackieu.github.io</div>
-        <div>All Systems Operational</div>
+      <footer style="border-top:1px solid var(--border);padding:30px 0 36px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:0.84rem;flex-wrap:wrap;gap:16px;">
+        <div>
+          <div>© 2026 <strong id="footBotName" style="color:var(--text);">Bot Pro Max</strong> • kietcackieu.github.io</div>
+          <div style="font-size:0.76rem;margin-top:4px;">All Systems Operational • Bảo vệ Anti-Nuke &amp; Quản trị Discord 24/7</div>
+        </div>
+        <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-weight:600;">
+          <a href="#" onclick="showHome(event)">Trang Chủ</a>
+          <a href="#" onclick="showCommandsPage(event)">Commands</a>
+          <a href="#" onclick="openDashboard(event)">Dashboard</a>
+          <a href="#" onclick="openInviteModal();return false;">Mời Bot</a>
+          <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" style="color:var(--gold);font-weight:700;">↑ Lên đầu trang</a>
+        </div>
       </footer>
     </main>
 
@@ -1442,33 +1579,22 @@
       $("simCmdLabel").textContent = mode === "antinuke" ? "/antinuke" : (mode === "autoquest" ? "/autoquest" : "/badgespoofer");
     }
 
-    function simQuestBtn(act) {
-      const el = $("simQuestReply");
-      el.classList.remove("hidden");
-      if (act === "start") {
-        $("simQBar").textContent = "▰▰▰▰▰▰▰▰▰▰";
-        $("simQPct").textContent = "100%";
-        el.textContent = "✅ Đã hoàn thành nhiệm vụ Discord Quest! Bấm Claim Quà để nhận thưởng ngay.";
-      } else if (act === "247") {
-        el.textContent = "🔁 Đã kích hoạt Auto Quest 24/7! Bot sẽ tự quét mỗi 30 phút khi có Quest mới.";
-      } else {
-        el.textContent = "🎁 Đã mở trang Quests — Phần thưởng Orb & vật phẩm đã sẵn sàng nhận!";
-      }
+    function toggleMobileMenu(force) {
+      const d = $("mobileDrawer");
+      if (!d) return;
+      if (typeof force === "boolean") d.classList.toggle("hidden", !force);
+      else d.classList.toggle("hidden");
     }
-
-    function simBadgeBtn(act) {
-      const el = $("simBadgeReply");
-      el.classList.remove("hidden");
-      if (act === "max") {
-        $("simBStats").textContent = "2,500 games • 500,000 giờ";
-        el.textContent = "⚔️ Đã nạp thành công 2,500 tựa game mới (HTTP 204 Accepted) lên Discord!";
-      } else if (act === "variety") {
-        $("simBStats").textContent = "3,200 games • 320,000 giờ";
-        el.textContent = "🎮 Đã đẩy tiến độ Game Variety không trùng lặp — cập nhật sau 24–48h!";
-      } else {
-        el.textContent = "🔍 Hồ sơ đạt chuẩn: Đã mở khóa nhánh Game Time & Game Variety!";
+    window.addEventListener("scroll", () => {
+      const nav = document.querySelector(".pill-nav");
+      if (nav) nav.classList.toggle("scrolled", window.scrollY > 24);
+    }, { passive: true });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "/" && !$("commandsPage").classList.contains("hidden") && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        $("cmdSearchInput")?.focus();
       }
-    }
+    });
 
     function initScrollReveal() {
       const obs = new IntersectionObserver((entries) => {
@@ -1785,6 +1911,9 @@
     async function execCmd(action, needsGuild, extra = {}) {
       const gid = $("guildSelect").value;
       if (needsGuild && !gid) return toast("Vui lòng chọn Server trước!", true);
+      const activeBtn = document.activeElement && document.activeElement.tagName === "BUTTON" ? document.activeElement : null;
+      const prevTxt = activeBtn ? activeBtn.textContent : "";
+      if (activeBtn) { activeBtn.disabled = true; activeBtn.style.opacity = "0.65"; }
       const cmdId = `cmd_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
       const payload = { action, guild_id: gid || null, oauth_token: session.oauthToken || "", ...extra };
       toast(`⏳ Đang gửi lệnh ${action}...`);
@@ -1813,6 +1942,9 @@
         }
         toast("Bot chưa phản hồi — hãy kiểm tra bot đã chạy bản mới nhất chưa!", true);
       } catch (e) { toast(`Lỗi kết nối: ${e.message}`, true); }
+      finally {
+        if (activeBtn) { activeBtn.disabled = false; activeBtn.style.opacity = ""; if (prevTxt) activeBtn.textContent = prevTxt; }
+      }
     }
 
     function addWlUser() { const v = ($("wlUserInput").value || "").trim(); if (!v) return toast("Nhập User/Bot ID!", true); execCmd("antinuke_whitelist_add", true, { target_id: v }); $("wlUserInput").value = ""; }
