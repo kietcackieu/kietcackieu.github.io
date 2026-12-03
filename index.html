@@ -357,7 +357,23 @@
       50% { transform: translateY(-10px) scale(1.04); opacity: 1; }
     }
     @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes navDropIn {
+      from { opacity: 0; transform: translateY(-28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes flyInLeft {
+      from { opacity: 0; transform: translateX(-48px) scale(0.98); filter: blur(4px); }
+      to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+    }
+    @keyframes flyInRight {
+      from { opacity: 0; transform: translateX(52px) scale(0.97); filter: blur(4px); }
+      to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+    }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes modalPop {
@@ -368,6 +384,22 @@
       0% { background-position: -200% center; }
       100% { background-position: 200% center; }
     }
+    .nav-wrap .pill-nav { animation: navDropIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero > div:first-child > * {
+      opacity: 0;
+      animation: flyInLeft 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero > div:first-child > *:nth-child(1) { animation-delay: 0.05s; }
+    .hero > div:first-child > *:nth-child(2) { animation-delay: 0.14s; }
+    .hero > div:first-child > *:nth-child(3) { animation-delay: 0.22s; }
+    .hero > div:first-child > *:nth-child(4) { animation-delay: 0.30s; }
+    .hero > div:first-child > *:nth-child(5) { animation-delay: 0.37s; }
+    .hero > div:first-child > *:nth-child(6) { animation-delay: 0.44s; }
+    .hero .dc-msg-wrap {
+      opacity: 0;
+      animation: flyInRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+    .view-anim { animation: viewEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .home-bg::before {
       content: ""; position: fixed; top: -180px; left: 50%; width: 760px; height: 420px; margin-left: -380px;
       background: radial-gradient(circle, rgba(250, 204, 21, 0.14), transparent 70%);
@@ -390,8 +422,29 @@
     .step-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
     .step-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.55; }
     @media (max-width: 900px) { .steps-grid { grid-template-columns: 1fr; } }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(34px) scale(0.98); transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.in { opacity: 1; transform: translateY(0) scale(1); }
+    .reveal .showcase-card, .reveal .step-card, .reveal .faq-item {
+      opacity: 0;
+      transform: translateY(36px) scale(0.96);
+      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .reveal .showcase-card:nth-child(3n+1), .reveal .step-card:nth-child(1) { transform: translateX(-42px) translateY(16px) scale(0.97); }
+    .reveal .showcase-card:nth-child(3n), .reveal .step-card:nth-child(3) { transform: translateX(42px) translateY(16px) scale(0.97); }
+    .reveal.in .showcase-card, .reveal.in .step-card, .reveal.in .faq-item {
+      opacity: 1;
+      transform: translateX(0) translateY(0) scale(1);
+    }
+    .reveal.in .showcase-card:nth-child(1), .reveal.in .step-card:nth-child(1), .reveal.in .faq-item:nth-child(1) { transition-delay: 0.06s; }
+    .reveal.in .showcase-card:nth-child(2), .reveal.in .step-card:nth-child(2), .reveal.in .faq-item:nth-child(2) { transition-delay: 0.14s; }
+    .reveal.in .showcase-card:nth-child(3), .reveal.in .step-card:nth-child(3), .reveal.in .faq-item:nth-child(3) { transition-delay: 0.22s; }
+    .reveal.in .showcase-card:nth-child(4) { transition-delay: 0.30s; }
+    .reveal.in .showcase-card:nth-child(5) { transition-delay: 0.38s; }
+    .reveal.in .showcase-card:nth-child(6) { transition-delay: 0.46s; }
+    .strip-tabs, .strip-detail {
+      opacity: 0;
+      animation: fadeSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+    }
     .modal-card { animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
     .dc-msg-wrap, .cmd-box, .srv-card, .kpi-card, .panel-card, .showcase-card {
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
@@ -479,7 +532,7 @@
         <nav class="nav-links">
           <a href="#" class="active-link" id="navHomeLink" onclick="showHome(event)">Trang Chủ</a>
           <a href="#" id="navCmdLink" onclick="showCommandsPage(event)">Commands</a>
-          <a href="#hoi-dap" onclick="showHome()">Hỏi Đáp</a>
+          <a href="#hoi-dap" onclick="showHome(event, {scrollTo:'#hoi-dap'})">Hỏi Đáp</a>
           <a href="#" onclick="openDashboard(event)">Dashboard</a>
         </nav>
         <div class="nav-right">
@@ -496,7 +549,7 @@
       <div class="mobile-drawer hidden" id="mobileDrawer">
         <a href="#" onclick="showHome(event);toggleMobileMenu(false)">🏠 Trang Chủ</a>
         <a href="#" onclick="showCommandsPage(event);toggleMobileMenu(false)">📖 Commands (Bảng Lệnh)</a>
-        <a href="#hoi-dap" onclick="showHome();toggleMobileMenu(false)">❓ Hỏi Đáp</a>
+        <a href="#hoi-dap" onclick="showHome(event, {scrollTo:'#hoi-dap'});toggleMobileMenu(false)">❓ Hỏi Đáp</a>
         <a href="#" onclick="openDashboard(event);toggleMobileMenu(false)">🎛️ Dashboard</a>
       </div>
     </div>
@@ -1402,7 +1455,20 @@
     function openInviteModal() { $("inviteModal").classList.remove("hidden"); }
     function closeModal(id) { $(id).classList.add("hidden"); }
 
-    function showHome(e) {
+    function setRouteHash(hashStr) {
+      if (window.location.hash !== hashStr) {
+        history.pushState(null, "", hashStr);
+      }
+    }
+
+    function triggerViewAnim(el) {
+      if (!el) return;
+      el.classList.remove("view-anim");
+      void el.offsetWidth;
+      el.classList.add("view-anim");
+    }
+
+    function showHome(e, opts = {}) {
       if (e) e.preventDefault();
       $("dashView").classList.add("hidden");
       $("serverSelectView").classList.add("hidden");
@@ -1411,20 +1477,38 @@
       $("homeMainContent").classList.remove("hidden");
       $("navHomeLink").classList.add("active-link");
       $("navCmdLink").classList.remove("active-link");
+      document.title = "Bot Pro Max | Trang Chủ";
+      if (!opts.skipHash) setRouteHash(opts.scrollTo ? opts.scrollTo : "#/");
+      if (opts.scrollTo) {
+        const target = document.querySelector(opts.scrollTo);
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth" }), 40);
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      triggerViewAnim($("homeMainContent"));
     }
 
-    function openServerGrid() {
+    function openServerGrid(opts = {}) {
       $("homeView").classList.add("hidden");
       $("dashView").classList.add("hidden");
       $("serverSelectView").classList.remove("hidden");
+      document.title = "Bot Pro Max | Chọn Máy Chủ";
+      if (!opts.skipHash) setRouteHash("#/servers");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      triggerViewAnim($("serverSelectView"));
       renderServerGrid();
     }
 
-    function selectServerAndOpen(gid) {
+    function selectServerAndOpen(gid, opts = {}) {
       $("guildSelect").value = gid;
       $("serverSelectView").classList.add("hidden");
+      $("homeView").classList.add("hidden");
       $("dashView").classList.remove("hidden");
       $("ownerSideSection").classList.toggle("hidden", !(session.user && session.user.isBotOwner));
+      document.title = "Bot Pro Max | Dashboard";
+      if (!opts.skipHash) setRouteHash(`#/dashboard/${gid}`);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      triggerViewAnim($("dashView"));
       renderDashboard();
     }
 
@@ -1489,16 +1573,20 @@
       $("srvGridBox").innerHTML = cardsHtml + addNewCard;
     }
 
-    function showCommandsPage(e) {
+    function showCommandsPage(e, opts = {}) {
       if (e) e.preventDefault();
       $("dashView").classList.add("hidden");
+      $("serverSelectView").classList.add("hidden");
       $("homeView").classList.remove("hidden");
       $("homeMainContent").classList.add("hidden");
       $("commandsPage").classList.remove("hidden");
       $("navHomeLink").classList.remove("active-link");
       $("navCmdLink").classList.add("active-link");
+      document.title = "Bot Pro Max | Commands";
+      if (!opts.skipHash) setRouteHash("#/commands");
       renderCommandsPage();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "instant" });
+      triggerViewAnim($("commandsPage"));
     }
 
     function setCmdGroup(group, btn) {
@@ -1753,16 +1841,13 @@
       enterDashboard();
     }
 
-    function enterDashboard() {
-      if (!$("guildSelect").value) {
-        openServerGrid();
+    function enterDashboard(opts = {}) {
+      const gid = $("guildSelect").value;
+      if (!gid) {
+        openServerGrid(opts);
         return;
       }
-      $("homeView").classList.add("hidden");
-      $("serverSelectView").classList.add("hidden");
-      $("dashView").classList.remove("hidden");
-      $("ownerSideSection").classList.toggle("hidden", !(session.user && session.user.isBotOwner));
-      renderDashboard();
+      selectServerAndOpen(gid, opts);
     }
 
     function logout(silent = false) {
@@ -2013,14 +2098,43 @@
       execCmd("owner_set_status", false, { status_text: txt });
     }
 
+    function applyRouteFromHash() {
+      const h = window.location.hash || "#/";
+      if (h.startsWith("#/commands")) {
+        showCommandsPage(null, { skipHash: true });
+      } else if (h.startsWith("#/servers")) {
+        if (session.user) openServerGrid({ skipHash: true });
+        else { showHome(null, { skipHash: true }); $("loginModal").classList.remove("hidden"); }
+      } else if (h.startsWith("#/dashboard")) {
+        if (!session.user) {
+          showHome(null, { skipHash: true });
+          $("loginModal").classList.remove("hidden");
+          return;
+        }
+        const parts = h.split("/");
+        const targetGid = parts[2] || "";
+        if (targetGid) $("guildSelect").value = targetGid;
+        enterDashboard({ skipHash: true });
+      } else if (h === "#hoi-dap") {
+        showHome(null, { skipHash: true, scrollTo: "#hoi-dap" });
+      } else {
+        showHome(null, { skipHash: true });
+      }
+    }
+
+    window.addEventListener("hashchange", () => {
+      if (!window.location.hash.includes("access_token=")) applyRouteFromHash();
+    });
+
     window.addEventListener("DOMContentLoaded", async () => {
       initScrollReveal();
       renderSimPanel();
+      const rawHash = window.location.hash || "";
       await syncState();
-      if (window.location.hash.includes("access_token=")) {
-        const params = new URLSearchParams(window.location.hash.slice(1));
+      if (rawHash.includes("access_token=")) {
+        const params = new URLSearchParams(rawHash.slice(1));
         const tok = params.get("access_token");
-        history.replaceState(null, "", window.location.pathname);
+        history.replaceState(null, "", window.location.pathname + "#/servers");
         if (tok && await hydrateOAuthSession(tok)) {
           enterDashboard();
           toast("✅ Đăng nhập Discord thành công!");
@@ -2029,6 +2143,9 @@
       }
       const savedOauth = localStorage.getItem("dc_oauth_token");
       if (savedOauth) await hydrateOAuthSession(savedOauth);
+      if (rawHash && rawHash !== "#/" && !rawHash.includes("access_token=")) {
+        applyRouteFromHash();
+      }
     });
   </script>
 </body>
