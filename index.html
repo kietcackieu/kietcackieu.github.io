@@ -1622,7 +1622,14 @@
       window._tTimer = setTimeout(() => el.classList.add("hidden"), 4000);
     }
 
-    function openInviteModal() { $("inviteModal").classList.remove("hidden"); }
+    function openInviteModal(gid = "") {
+      const c1 = (stateData.public && stateData.public.bot_id) || FALLBACK_CLIENT_ID;
+      const c2 = (stateData.antiPublic && stateData.antiPublic.bot_id) || ANTI_CLIENT_ID;
+      const gParam = gid ? `&guild_id=${gid}` : "";
+      if ($("modalInviteLink")) $("modalInviteLink").href = `https://discord.com/oauth2/authorize?client_id=${c1}&permissions=8&scope=bot%20applications.commands${gParam}`;
+      if ($("modalAntiInviteLink")) $("modalAntiInviteLink").href = `https://discord.com/oauth2/authorize?client_id=${c2}&permissions=8&scope=bot%20applications.commands${gParam}`;
+      $("inviteModal").classList.remove("hidden");
+    }
     function closeModal(id) { $(id).classList.add("hidden"); }
 
     function setRouteHash(hashStr) {
@@ -1713,13 +1720,16 @@
       const cardsHtml = filtered.map((g) => {
         const dispName = cleanFancyTxt(g.name || "Server"); const initials = dispName.replace(/[^A-Za-z0-9À-ỹ ]/g, "").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "SV";
         const ico = g.icon_url ? `<img src="${g.icon_url}" alt="">` : initials;
+        const botBadge = (g.community_active && g.anti_active)
+          ? "⚡ 2 Bot Active"
+          : (g.anti_active ? "🛡️ Anti-Nuke Active" : "🤖 Cộng Đồng Active");
         const statusHtml = g.active
-          ? `<div class="srv-st-active">Bot Active • ${g.member_count || 0} tv</div>`
+          ? `<div class="srv-st-active">${botBadge} • ${g.member_count || 0} tv</div>`
           : `<div class="srv-st-none">Chưa cài Bot</div>`;
         const editable = canEditGuildSecurity(g) || Boolean(g.web_allow_admin);
         const btnHtml = g.active
           ? `<button class="srv-btn-manage" onclick="selectServerAndOpen('${g.id}')">${editable ? "⚙️ Quản Lý Server" : "👁️ Xem Server (Chỉ xem)"}</button>`
-          : `<a class="srv-btn-add" target="_blank" href="https://discord.com/oauth2/authorize?client_id=${clientId}&permissions=8&scope=bot%20applications.commands&guild_id=${g.id}">+ Thêm Vào Server</a>`;
+          : `<button class="srv-btn-add" onclick="openInviteModal('${g.id}')">+ Thêm Vào Server</button>`;
         return `<div class="srv-card">
           <div class="srv-card-top">
             <div class="srv-ico">${ico}</div>
@@ -1922,16 +1932,20 @@
         ]);
         const data = (r1.status === "fulfilled" && r1.value) ? r1.value : null;
         const antiData = (r2.status === "fulfilled" && r2.value) ? r2.value : null;
-        if (data && data.public) {
+        if ((data && data.public) || (antiData && antiData.public)) {
+          const basePublic = (data && data.public) ? data.public : (antiData.public || {});
           const antiMap = {};
           ((antiData && antiData.guilds) || []).forEach((ag) => {
             antiMap[String(ag.id)] = ag;
           });
-          const mergedGuilds = (data.guilds || []).map((g) => {
+          const seenGids = new Set();
+          const mergedGuilds = ((data && data.guilds) || []).map((g) => {
+            seenGids.add(String(g.id));
             const ag = antiMap[String(g.id)];
-            if (!ag) return { ...g, anti_active: false };
+            if (!ag) return { ...g, community_active: true, anti_active: false };
             return {
               ...g,
+              community_active: true,
               anti_active: true,
               antinuke_enabled: ag.antinuke_enabled,
               punishment: ag.punishment,
@@ -1949,16 +1963,29 @@
               raid_min_account_age_days: ag.raid_min_account_age_days,
             };
           });
-          const combinedLogs = [...(data.logs || []), ...((antiData && antiData.logs) || [])]
+          // Thêm các server CHỈ cài Bot 2 (Anti-Nuke) mà không cài Bot 1 (Cộng Đồng)
+          ((antiData && antiData.guilds) || []).forEach((ag) => {
+            if (!seenGids.has(String(ag.id))) {
+              mergedGuilds.push({
+                ...ag,
+                community_active: false,
+                anti_active: true,
+                channels: [],
+                roles: [],
+              });
+            }
+          });
+          const combinedLogs = [...((data && data.logs) || []), ...((antiData && antiData.logs) || [])]
             .sort((a, b) => (b.time || 0) - (a.time || 0))
             .slice(0, 30);
           stateData = {
-            ...data,
+            ...(data || {}),
+            public: basePublic,
             guilds: mergedGuilds,
             logs: combinedLogs,
             antiPublic: (antiData && antiData.public) ? antiData.public : null,
           };
-          const p = data.public;
+          const p = basePublic;
           const safeBotName = cleanFancyTxt(p.bot_name || "Bot Pro Max");
           $("homeBotName").textContent = safeBotName;
           $("tryBotName").textContent = safeBotName;
