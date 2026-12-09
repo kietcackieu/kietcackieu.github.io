@@ -422,8 +422,9 @@
     .step-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
     .step-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.55; }
     @media (max-width: 900px) { .steps-grid { grid-template-columns: 1fr; } }
-    .reveal { opacity: 0; transform: translateY(34px) scale(0.98); transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal.in { opacity: 1; transform: translateY(0) scale(1); }
+    .reveal { opacity: 0; transform: translateX(-56px) scale(0.98); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal:nth-of-type(even) { transform: translateX(56px) scale(0.98); }
+    .reveal.in { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
     .reveal .showcase-card, .reveal .step-card, .reveal .faq-item {
       opacity: 0;
       transform: translateY(36px) scale(0.96);
@@ -948,9 +949,10 @@
         <button class="side-item active" data-tab="overview" onclick="switchTab('overview', this)"><span>🏠 Tổng Quan</span></button>
         <button class="side-item" data-tab="antinuke" onclick="switchTab('antinuke', this)"><span>🛡️ Anti-Nuke &amp; Whitelist</span></button>
         <button class="side-item" data-tab="backup" onclick="switchTab('backup', this)"><span>💾 Backup &amp; An Ninh</span></button>
+        <button class="side-item" data-tab="welcome" onclick="switchTab('welcome', this)"><span>🎉 Welcome &amp; Leave</span></button>
         <button class="side-item" data-tab="settings" onclick="switchTab('settings', this)"><span>⚙️ Cài Đặt Server</span></button>
         <button class="side-item" data-tab="moderation" onclick="switchTab('moderation', this)"><span>⚖️ Quản Trị &amp; Kỷ Luật</span></button>
-        <button class="side-item" data-tab="messages" onclick="switchTab('messages', this)"><span>📨 Gửi Tin &amp; Poll</span></button>
+        <button class="side-item" data-tab="messages" onclick="switchTab('messages', this)"><span>📨 Tin Nhắn, Poll &amp; GA</span></button>
         <button class="side-item" data-tab="leaderboard" onclick="switchTab('leaderboard', this)"><span>🏆 Top Đại Gia</span></button>
       </div>
 
@@ -1040,6 +1042,13 @@
 
         <!-- TAB 2: ANTI-NUKE & WHITELIST -->
         <div id="tab-antinuke" class="hidden">
+          <div id="antiBotBanner" class="panel-card" style="display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-color:rgba(250,204,21,0.45);background:rgba(250,204,21,0.06);">
+            <div style="font-size:0.86rem;">
+              <strong style="color:var(--gold);">⚠️ Server này chưa có Bot 2 (Anti-Nuke Riêng)!</strong>
+              <div style="color:var(--muted);margin-top:2px;">Hãy mời Bot Anti-Nuke vào server và kéo Role lên Top 1 để kích hoạt bảo vệ tốc độ cao.</div>
+            </div>
+            <a id="antiInviteGuildBtn" href="https://discord.com/oauth2/authorize?client_id=1566742777188843614&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-gold btn-rect">🛡️ Mời Bot Anti-Nuke Vào Server ↗</a>
+          </div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
             <div>
               <h2 style="font-size:1.5rem;font-weight:800;">🛡️ Anti-Nuke Ultra &amp; Whitelist</h2>
@@ -1099,10 +1108,119 @@
           </div>
         </div>
 
-        <!-- TAB 4: SERVER SETTINGS -->
+        <!-- TAB 3.5: WELCOME & LEAVE STUDIO -->
+        <div id="tab-welcome" class="hidden">
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">🎉 Thiết Lập Welcome &amp; Leave (Kiểu Mimu • Setup 1 Chạm)</h2>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">
+            Chọn nhanh mẫu giao diện đẹp bên dưới hoặc tự chỉnh chữ, màu, ảnh Banner &amp; Auto-Role. Hỗ trợ:
+            <code>{user}</code>, <code>{username}</code>, <code>{server}</code>, <code>{member_count}</code>, <code>{joined_at}</code>.
+          </p>
+          <div class="panel-card" style="padding:14px 16px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <strong style="font-size:0.88rem;">✨ Chọn Nhanh Mẫu Đẹp (1 Click):</strong>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-dark btn-rect" onclick="applyWlcPreset('pastel')">🌸 Pastel Cute (Mimu)</button>
+                <button class="btn btn-dark btn-rect" onclick="applyWlcPreset('gold')">👑 Gold Luxury</button>
+                <button class="btn btn-dark btn-rect" onclick="applyWlcPreset('cyber')">⚡ Cyber Gaming</button>
+                <button class="btn btn-dark btn-rect" onclick="applyWlcPreset('minimal')">🌙 Minimal Dark</button>
+              </div>
+            </div>
+          </div>
+          <div class="two-col" style="margin-bottom:16px;">
+            <div style="background:#2b2d31;border-radius:10px;padding:12px;border-left:4px solid #f472b6;" id="wlcLiveBox">
+              <div style="font-size:0.7rem;color:#949ba4;margin-bottom:6px;">XEM TRƯỚC THẺ WELCOME</div>
+              <div style="font-weight:800;font-size:0.9rem;color:#fff;margin-bottom:4px;" id="wlcPrevTitle">✧･ﾟ CHÀO MỪNG ･ﾟ✧</div>
+              <div style="font-size:0.8rem;color:#dbdee1;white-space:pre-line;line-height:1.5;" id="wlcPrevMsg"></div>
+              <img id="wlcPrevImg" class="hidden" style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;margin-top:8px;" alt="" />
+            </div>
+            <div style="background:#2b2d31;border-radius:10px;padding:12px;border-left:4px solid #fb7185;" id="leaveLiveBox">
+              <div style="font-size:0.7rem;color:#949ba4;margin-bottom:6px;">XEM TRƯỚC THẺ LEAVE</div>
+              <div style="font-weight:800;font-size:0.9rem;color:#fff;margin-bottom:4px;" id="leavePrevTitle">✧･ﾟ TẠM BIỆT ･ﾟ✧</div>
+              <div style="font-size:0.8rem;color:#dbdee1;white-space:pre-line;line-height:1.5;" id="leavePrevMsg"></div>
+              <img id="leavePrevImg" class="hidden" style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;margin-top:8px;" alt="" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="panel-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
+              <h3><span>👋 Chào Mừng Thành Viên (Welcome)</span></h3>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="wlcEnabled" /> Bật thông báo Welcome khi có người mới
+              </label>
+              <div>
+                <label style="font-size:0.78rem;color:var(--muted);">Kênh gửi Welcome</label>
+                <select id="setWelcomeCh" class="input" style="margin-top:4px;"></select>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 110px;gap:8px;">
+                <div>
+                  <label style="font-size:0.78rem;color:var(--muted);">Tiêu đề thẻ</label>
+                  <input id="wlcTitle" oninput="updateWlcLeavePreview()" class="input" style="margin-top:4px;" placeholder="🎉 CHÀO MỪNG THÀNH VIÊN MỚI!" />
+                </div>
+                <div>
+                  <label style="font-size:0.78rem;color:var(--muted);">Màu viền</label>
+                  <input id="wlcColor" oninput="updateWlcLeavePreview()" type="color" class="input" style="margin-top:4px;height:40px;padding:4px;" value="#2ecc71" />
+                </div>
+              </div>
+              <div>
+                <label style="font-size:0.78rem;color:var(--muted);">Nội dung lời chào</label>
+                <textarea id="wlcMsg" oninput="updateWlcLeavePreview()" class="input" rows="3" style="margin-top:4px;"></textarea>
+              </div>
+              <div>
+                <label style="font-size:0.78rem;color:var(--muted);">Link Ảnh / GIF Banner (tùy chọn)</label>
+                <input id="wlcBanner" oninput="updateWlcLeavePreview()" class="input" style="margin-top:4px;" placeholder="https://..." />
+              </div>
+              <div>
+                <label style="font-size:0.78rem;color:var(--muted);">Tự động cấp Role khi vào Server (Auto-Role)</label>
+                <select id="wlcAutoRole" class="input" style="margin-top:4px;"></select>
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="wlcDmEnabled" /> Gửi thêm tin nhắn chào mừng riêng qua DM
+              </label>
+              <input id="wlcDmMsg" class="input" placeholder="Nội dung DM chào mừng (nếu bật)..." />
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                <button class="btn btn-gold btn-rect" onclick="saveWelcomeCfg()">💾 Lưu Welcome</button>
+                <button class="btn btn-dark btn-rect" onclick="execCmd('test_welcome', true)">🧪 Gửi Thử Welcome</button>
+              </div>
+            </div>
+
+            <div class="panel-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
+              <h3><span>🚪 Tạm Biệt Thành Viên (Leave)</span></h3>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="leaveEnabled" /> Bật thông báo Leave khi có người rời Server
+              </label>
+              <div>
+                <label style="font-size:0.78rem;color:var(--muted);">Kênh gửi Leave</label>
+                <select id="setLeaveCh" class="input" style="margin-top:4px;"></select>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 110px;gap:8px;">
+                <div>
+                  <label style="font-size:0.78rem;color:var(--muted);">Tiêu đề thẻ</label>
+                  <input id="leaveTitle" oninput="updateWlcLeavePreview()" class="input" style="margin-top:4px;" placeholder="👋 TẠM BIỆT THÀNH VIÊN!" />
+                </div>
+                <div>
+                  <label style="font-size:0.78rem;color:var(--muted);">Màu viền</label>
+                  <input id="leaveColor" oninput="updateWlcLeavePreview()" type="color" class="input" style="margin-top:4px;height:40px;padding:4px;" value="#ef4444" />
+                </div>
+              </div>
+              <div>
+                <label style="font-size:0.78rem;color:var(--muted);">Nội dung tạm biệt</label>
+                <textarea id="leaveMsg" oninput="updateWlcLeavePreview()" class="input" rows="3" style="margin-top:4px;"></textarea>
+              </div>
+              <div>
+                <label style="font-size:0.78rem;color:var(--muted);">Link Ảnh / GIF Banner (tùy chọn)</label>
+                <input id="leaveBanner" oninput="updateWlcLeavePreview()" class="input" style="margin-top:4px;" placeholder="https://..." />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;">
+                <button class="btn btn-gold btn-rect" onclick="saveLeaveCfg()">💾 Lưu Leave</button>
+                <button class="btn btn-dark btn-rect" onclick="execCmd('test_leave', true)">🧪 Gửi Thử Leave</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: SERVER SETTINGS (TOÀN BỘ LỆNH SETUP) -->
         <div id="tab-settings" class="hidden">
-          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">⚙️ Cài Đặt Server Tự Động</h2>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Thiết lập kênh Nhật ký, Chào mừng, Kênh bẫy Bot Spam, quyền Admin trên Web và lệnh bị cấm.</p>
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">⚙️ Cài Đặt Server Toàn Diện</h2>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Điều khiển toàn bộ lệnh setup của Bot: Kênh hệ thống, Kênh thống kê, Mốc mời Role, Admin Bot, Anti-Nuke nâng cao &amp; Cấm lệnh.</p>
           <div class="panel-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
             <div>
               <strong style="font-size:0.95rem;">🔐 Quyền Admin Server dùng Web Dashboard</strong>
@@ -1114,7 +1232,7 @@
           </div>
           <div class="two-col">
             <div class="panel-card" style="margin-bottom:0;">
-              <h3><span>📢 Kênh Hệ Thống</span></h3>
+              <h3><span>📢 Kênh Hệ Thống &amp; Thống Kê</span></h3>
               <div style="display:flex;flex-direction:column;gap:12px;">
                 <div>
                   <label style="font-size:0.8rem;color:var(--muted);">Kênh Nhật Ký Server (/setnhatky)</label>
@@ -1124,17 +1242,18 @@
                   </div>
                 </div>
                 <div>
-                  <label style="font-size:0.8rem;color:var(--muted);">Kênh Chào Mừng Thành Viên (/setkenh)</label>
-                  <div style="display:flex;gap:8px;margin-top:4px;">
-                    <select id="setWelcomeCh" class="input"></select>
-                    <button class="btn btn-gold btn-rect" onclick="saveServerCh('welcome', 'setWelcomeCh')">Lưu</button>
-                  </div>
-                </div>
-                <div>
                   <label style="font-size:0.8rem;color:var(--muted);">Kênh Bẫy Chống Bot Spam (/setkenhanti)</label>
                   <div style="display:flex;gap:8px;margin-top:4px;">
                     <select id="setTrapCh" class="input"></select>
                     <button class="btn btn-gold btn-rect" onclick="saveServerCh('trap', 'setTrapCh')">Lưu</button>
+                  </div>
+                </div>
+                <div style="padding-top:8px;border-top:1px solid var(--border);">
+                  <label style="font-size:0.8rem;color:var(--muted);">📊 Kênh Voice Thống Kê Server (/thongkeserver): <strong id="statsStatusLbl" style="color:var(--text);">Chưa tạo</strong></label>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+                    <button class="btn btn-gold btn-rect" onclick="execCmd('stats_channels_setup', true)">➕ Tạo Tự Động</button>
+                    <button class="btn btn-dark btn-rect" onclick="execCmd('stats_channels_refresh', true)">🔄 Cập Nhật</button>
+                    <button class="btn btn-red btn-rect" onclick="execCmd('stats_channels_remove', true)">🗑️ Xóa</button>
                   </div>
                 </div>
               </div>
@@ -1148,6 +1267,39 @@
                 <button class="btn btn-red btn-rect" onclick="toggleDisableCmd()">Cấm / Mở</button>
               </div>
               <div id="disabledCmdsList" class="chip-list"></div>
+              <div style="padding-top:14px;margin-top:14px;border-top:1px solid var(--border);">
+                <div style="font-size:0.85rem;font-weight:700;margin-bottom:8px;">🛡️ Tùy Chọn Backup &amp; Anti-Raid Nâng Cao</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                  <button id="btnAutoUpdateBp" class="btn btn-dark btn-rect" onclick="execCmd('antinuke_toggle_extra', true, {field:'auto_update_backup'})">⚡ Auto Update Backup</button>
+                  <button id="btnAutoRestore" class="btn btn-dark btn-rect" onclick="execCmd('antinuke_toggle_extra', true, {field:'auto_restore'})">♻️ Auto Restore</button>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <span style="font-size:0.78rem;color:var(--muted);white-space:nowrap;">Tuổi nick Anti-Raid (ngày):</span>
+                  <input id="raidMinAgeInput" type="number" class="input" style="max-width:90px;" value="7" />
+                  <button class="btn btn-gold btn-rect" onclick="execCmd('antinuke_toggle_extra', true, {field:'raid_min_account_age_days', value: Number($('raidMinAgeInput').value || 0)})">Lưu</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-top:16px;">
+            <div class="panel-card" style="margin-bottom:0;">
+              <h3><span>💌 Mốc Thưởng Role Lượt Mời (/setinviterole)</span></h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="invRoleCount" type="number" class="input" style="max-width:110px;" placeholder="Số mời" min="1" />
+                <select id="invRoleSelect" class="input" style="flex:1;"></select>
+                <button class="btn btn-gold btn-rect" onclick="addInviteRole()">➕ Thêm</button>
+              </div>
+              <div id="inviteRolesList" class="chip-list"></div>
+            </div>
+
+            <div class="panel-card" style="margin-bottom:0;">
+              <h3><span>🤖 Quản Trị Viên Nội Bộ Bot (/addadmin)</span></h3>
+              <div style="display:flex;gap:8px;">
+                <input id="botAdminIdInput" class="input" placeholder="Nhập User ID cấp quyền Admin Bot..." />
+                <button class="btn btn-gold btn-rect" onclick="addBotAdmin()">➕ Cấp quyền</button>
+              </div>
+              <div id="botAdminsList" class="chip-list"></div>
             </div>
           </div>
         </div>
@@ -1210,6 +1362,16 @@
               <select id="pollChannelSelect" class="input"></select>
               <textarea id="pollQuestion" class="input" rows="4" placeholder="Nhập câu hỏi thăm dò ý kiến cộng đồng..."></textarea>
               <button class="btn btn-gold btn-rect" style="align-self:flex-start;" onclick="sendPoll()">📊 Đăng Poll Ngay</button>
+            </div>
+          </div>
+          <div class="panel-card" style="margin-top:16px;">
+            <h3><span>🎉 Tổ Chức Giveaway Tự Động (/giveaway)</span></h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr 110px 110px auto;gap:10px;align-items:center;">
+              <select id="gaChannelSelect" class="input"></select>
+              <input id="gaPrize" class="input" placeholder="Phần thưởng (VD: Nitro Boost 1 tháng)" />
+              <input id="gaMins" type="number" class="input" value="60" min="1" placeholder="Phút" />
+              <input id="gaWinners" type="number" class="input" value="1" min="1" placeholder="Số giải" />
+              <button class="btn btn-gold btn-rect" onclick="launchGiveaway()">🎉 Mở Giveaway</button>
             </div>
           </div>
         </div>
@@ -1284,10 +1446,17 @@
       <p style="color:var(--muted);font-size:0.86rem;margin-top:6px;">Thêm bot vào máy chủ Discord để kích hoạt Anti-Nuke, Minigames &amp; Tiện Ích.</p>
       <div class="modal-row" style="text-align:left;">
         <div>
-          <strong style="font-size:0.92rem;">Bot Pro Max (Full Quyền)</strong>
-          <div style="font-size:0.78rem;color:var(--muted);">Anti-Nuke Ultra, Backup, Minigames, Quest</div>
+          <strong style="font-size:0.92rem;">🤖 Bot 1 — Cộng Đồng &amp; Tiện Ích</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">Welcome/Leave Mimu, Minigames, Auto Quest, Badge, Giveaway</div>
         </div>
-        <a id="modalInviteLink" href="https://discord.com/oauth2/authorize?client_id=1546795479600341022&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-gold" style="padding:8px 14px;font-size:0.82rem;">Mời Bot ↗</a>
+        <a id="modalInviteLink" href="https://discord.com/oauth2/authorize?client_id=1546795479600341022&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-gold" style="padding:8px 14px;font-size:0.82rem;">Mời Bot 1 ↗</a>
+      </div>
+      <div class="modal-row" style="text-align:left;border-color:rgba(34,197,94,0.35);">
+        <div>
+          <strong style="font-size:0.92rem;">🛡️ Bot 2 — Anti-Nuke Riêng (Tốc Độ Cao)</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">20 Lớp Chống Nuke, Smart Backup &amp; Khôi Phục Tự Động</div>
+        </div>
+        <a id="modalAntiInviteLink" href="https://discord.com/oauth2/authorize?client_id=1566742777188843614&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-green" style="padding:8px 14px;font-size:0.82rem;">Mời Bot 2 ↗</a>
       </div>
       <div class="modal-row" style="text-align:left;background:#12141b;">
         <div style="font-size:0.8rem;color:var(--muted);">
@@ -1317,6 +1486,7 @@
   <script>
     const FIREBASE_BASE = "https://botdiscord-93aba-default-rtdb.firebaseio.com";
     const FALLBACK_CLIENT_ID = "1546795479600341022";
+    const ANTI_CLIENT_ID = "1566742777188843614";
     const MODULE_LABELS = {
       anti_guild_update: "Anti Guild Update",
       anti_dangerous_perm: "Anti Dangerous Perm",
@@ -1705,10 +1875,11 @@
         entries.forEach((en) => {
           if (en.isIntersecting) {
             en.target.classList.add("in");
-            obs.unobserve(en.target);
+          } else {
+            en.target.classList.remove("in");
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
       document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
     }
 
@@ -1745,10 +1916,48 @@
 
     async function syncState() {
       try {
-        const res = await fetch(`${FIREBASE_BASE}/web_bridge/state.json`);
-        const data = await res.json();
+        const [r1, r2] = await Promise.allSettled([
+          fetch(`${FIREBASE_BASE}/web_bridge/state.json`).then((r) => r.ok ? r.json() : null),
+          fetch(`${FIREBASE_BASE}/web_bridge_anti/state.json`).then((r) => r.ok ? r.json() : null),
+        ]);
+        const data = (r1.status === "fulfilled" && r1.value) ? r1.value : null;
+        const antiData = (r2.status === "fulfilled" && r2.value) ? r2.value : null;
         if (data && data.public) {
-          stateData = data;
+          const antiMap = {};
+          ((antiData && antiData.guilds) || []).forEach((ag) => {
+            antiMap[String(ag.id)] = ag;
+          });
+          const mergedGuilds = (data.guilds || []).map((g) => {
+            const ag = antiMap[String(g.id)];
+            if (!ag) return { ...g, anti_active: false };
+            return {
+              ...g,
+              anti_active: true,
+              antinuke_enabled: ag.antinuke_enabled,
+              punishment: ag.punishment,
+              lockdown: ag.lockdown,
+              security_score: ag.security_score,
+              backup_channels: ag.backup_channels,
+              backup_roles: ag.backup_roles,
+              backup_checksum: ag.backup_checksum,
+              modules: ag.modules,
+              whitelist: ag.whitelist,
+              whitelist_roles: ag.whitelist_roles,
+              whitelist_ids: ag.whitelist_ids,
+              auto_update_backup: ag.auto_update_backup,
+              auto_restore: ag.auto_restore,
+              raid_min_account_age_days: ag.raid_min_account_age_days,
+            };
+          });
+          const combinedLogs = [...(data.logs || []), ...((antiData && antiData.logs) || [])]
+            .sort((a, b) => (b.time || 0) - (a.time || 0))
+            .slice(0, 30);
+          stateData = {
+            ...data,
+            guilds: mergedGuilds,
+            logs: combinedLogs,
+            antiPublic: (antiData && antiData.public) ? antiData.public : null,
+          };
           const p = data.public;
           const safeBotName = cleanFancyTxt(p.bot_name || "Bot Pro Max");
           $("homeBotName").textContent = safeBotName;
@@ -1970,6 +2179,14 @@
         </div>`;
       }).join("");
 
+      const antiBanner = $("antiBotBanner");
+      if (antiBanner) {
+        const showBanner = g.anti_active === false;
+        antiBanner.style.display = showBanner ? "flex" : "none";
+        const antiCid = (stateData.antiPublic && stateData.antiPublic.bot_id) || ANTI_CLIENT_ID;
+        const invBtn = $("antiInviteGuildBtn");
+        if (invBtn) invBtn.href = `https://discord.com/oauth2/authorize?client_id=${antiCid}&permissions=8&scope=bot%20applications.commands&guild_id=${g.id}`;
+      }
       $("anModCount").textContent = `${onCnt}/${keys.length} ON`;
       $("modGrid").innerHTML = keys.map((k) => {
         const isOn = g.antinuke_enabled && mods[k] !== false;
@@ -1989,13 +2206,53 @@
 
       $("wlRoleSelect").innerHTML = (g.roles || []).map((r) => `<option value="${r.id}">@${r.name}</option>`).join("") || `<option value="">Không có Role</option>`;
 
-      // Channel dropdowns
+      // Channel & Role dropdowns
       fillChannelSelect("channelSelect", g.channels);
       fillChannelSelect("pollChannelSelect", g.channels);
+      fillChannelSelect("gaChannelSelect", g.channels);
       fillChannelSelect("modChannelSelect", g.channels);
       fillChannelSelect("setLogCh", g.channels, g.log_channel, true);
       fillChannelSelect("setWelcomeCh", g.channels, g.welcome_channel, true);
+      fillChannelSelect("setLeaveCh", g.channels, g.leave_channel, true);
       fillChannelSelect("setTrapCh", g.channels, g.trap_channel, true);
+
+      const roleOpts = (g.roles || []).map((r) => `<option value="${r.id}">@${r.name}</option>`).join("");
+      $("wlcAutoRole").innerHTML = `<option value="">-- Không tự động cấp Role --</option>` + roleOpts;
+      $("wlcAutoRole").value = g.welcome_auto_role_id || "";
+      $("invRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
+
+      // Welcome & Leave form sync
+      $("wlcEnabled").checked = !!g.welcome_enabled;
+      $("wlcTitle").value = g.welcome_title || "";
+      $("wlcMsg").value = g.welcome_message || "";
+      $("wlcColor").value = (g.welcome_color && g.welcome_color.startsWith("#")) ? g.welcome_color : "#2ecc71";
+      $("wlcBanner").value = g.welcome_banner_url || "";
+      $("wlcDmEnabled").checked = !!g.welcome_dm_enabled;
+      $("wlcDmMsg").value = g.welcome_dm_message || "";
+
+      $("leaveEnabled").checked = !!g.leave_enabled;
+      $("leaveTitle").value = g.leave_title || "";
+      $("leaveMsg").value = g.leave_message || "";
+      $("leaveColor").value = (g.leave_color && g.leave_color.startsWith("#")) ? g.leave_color : "#ef4444";
+      $("leaveBanner").value = g.leave_banner_url || "";
+      updateWlcLeavePreview();
+
+      // Extra setup sync
+      $("statsStatusLbl").textContent = g.stats_configured ? "🟢 Đang hoạt động" : "Chưa tạo";
+      $("statsStatusLbl").style.color = g.stats_configured ? "var(--green)" : "var(--muted)";
+      $("btnAutoUpdateBp").textContent = g.auto_update_backup ? "⚡ Auto Update Backup: BẬT" : "⚡ Auto Update Backup: TẮT";
+      $("btnAutoUpdateBp").className = g.auto_update_backup ? "btn btn-green btn-rect" : "btn btn-dark btn-rect";
+      $("btnAutoRestore").textContent = g.auto_restore ? "♻️ Auto Restore: BẬT" : "♻️ Auto Restore: TẮT";
+      $("btnAutoRestore").className = g.auto_restore ? "btn btn-green btn-rect" : "btn btn-dark btn-rect";
+      $("raidMinAgeInput").value = g.raid_min_account_age_days ?? 7;
+
+      $("inviteRolesList").innerHTML = (g.invite_roles || []).map((ir) => `
+        <span class="tag-chip">💌 ${ir.invites} mời → @${ir.role_name} <button onclick="execCmd('invite_role_remove', true, {role_id:'${ir.role_id}'})">✕</button></span>
+      `).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa cài mốc thưởng Role mời nào.</span>`;
+
+      $("botAdminsList").innerHTML = (g.admin_users || []).map((a) => `
+        <span class="tag-chip">🤖 ${a.name} <button onclick="execCmd('bot_admin_remove', true, {user_id:'${a.id}'})">✕</button></span>
+      `).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa thêm Admin Bot nội bộ nào.</span>`;
 
       // Disabled commands
       $("disabledCmdsList").innerHTML = (g.disabled_commands || []).map((c) => `
@@ -2012,7 +2269,7 @@
     function switchTab(tab, btn) {
       document.querySelectorAll(".side-item").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      ["overview", "antinuke", "backup", "settings", "moderation", "messages", "leaderboard", "owner"].forEach((t) => {
+      ["overview", "antinuke", "backup", "welcome", "settings", "moderation", "messages", "leaderboard", "owner"].forEach((t) => {
         const el = $(`tab-${t}`);
         if (el) el.classList.toggle("hidden", t !== tab);
       });
@@ -2026,18 +2283,19 @@
       const prevTxt = activeBtn ? activeBtn.textContent : "";
       if (activeBtn) { activeBtn.disabled = true; activeBtn.style.opacity = "0.65"; }
       const cmdId = `cmd_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      const bridgeBase = action.startsWith("antinuke_") ? `${FIREBASE_BASE}/web_bridge_anti` : `${FIREBASE_BASE}/web_bridge`;
       const payload = { action, guild_id: gid || null, oauth_token: session.oauthToken || "", ...extra };
       toast(`⏳ Đang gửi lệnh ${action}...`);
       try {
-        await fetch(`${FIREBASE_BASE}/web_bridge/queue/${cmdId}.json`, {
+        await fetch(`${bridgeBase}/queue/${cmdId}.json`, {
           method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
         });
         for (let i = 0; i < 16; i++) {
           await new Promise((r) => setTimeout(r, 650));
-          const res = await fetch(`${FIREBASE_BASE}/web_bridge/results/${cmdId}.json`);
+          const res = await fetch(`${bridgeBase}/results/${cmdId}.json`);
           const data = await res.json();
           if (data) {
-            fetch(`${FIREBASE_BASE}/web_bridge/results/${cmdId}.json`, { method: "DELETE" }).catch(() => {});
+            fetch(`${bridgeBase}/results/${cmdId}.json`, { method: "DELETE" }).catch(() => {});
             if (!data.ok) return toast(data.error || "Lệnh thất bại!", true);
             toast(data.message || "Thực hiện thành công!");
             if (action === "antinuke_audit" && data.issues) {
@@ -2061,6 +2319,97 @@
     function addWlUser() { const v = ($("wlUserInput").value || "").trim(); if (!v) return toast("Nhập User/Bot ID!", true); execCmd("antinuke_whitelist_add", true, { target_id: v }); $("wlUserInput").value = ""; }
     function addWlRole() { const v = $("wlRoleSelect").value; if (!v) return; execCmd("antinuke_wlrole_add", true, { role_id: v }); }
     function saveServerCh(kind, selId) { execCmd("set_server_channel", true, { kind, channel_id: $(selId).value }); }
+    const MIMU_WLC_PRESETS = {
+      pastel: {
+        wColor: "#f472b6", wTitle: "✧･ﾟ CHÀO MỪNG ĐẾN VỚI {server} ･ﾟ✧",
+        wMsg: "╭・Chào mừng {user} vừa ghé thăm mái nhà chung! 🌸\n・Bạn là thành viên thứ **{member_count}** của tụi mình\n╰・Chúc bạn có những khoảnh khắc thật chill tại **{server}** nhé! ✨",
+        lColor: "#fb7185", lTitle: "✧･ﾟ TẠM BIỆT {username} ･ﾟ✧",
+        lMsg: "╭・{user} (**{username}**) vừa rời khỏi **{server}** 🌸\n・Gia nhập từ: {joined_at}\n╰・Còn lại **{member_count}** thành viên • Hẹn gặp lại bạn nhé!"
+      },
+      gold: {
+        wColor: "#facc15", wTitle: "👑 CHÀO MỪNG THÀNH VIÊN MỚI • {server}",
+        wMsg: "✦ Xin chào {user} đã gia nhập **{server}**!\n・Thứ hạng gia nhập: **#{member_count}**\n・Hãy đọc nội quy và bắt đầu giao lưu ngay thôi!",
+        lColor: "#f59e0b", lTitle: "👋 TẠM BIỆT THÀNH VIÊN • {server}",
+        lMsg: "✦ {user} (**{username}**) đã rời khỏi máy chủ.\n・Thời gian gắn bó: {joined_at}\n・Quân số còn lại: **{member_count}** thành viên."
+      },
+      cyber: {
+        wColor: "#38bdf8", wTitle: "⚡ PLAYER JOINED • {server}",
+        wMsg: "▸ **Chiến binh:** {user} (`{username}`)\n▸ **Quân số hiện tại:** `{member_count}` thành viên\n▸ Sẵn sàng vào trận cùng anh em ngay nào! 🎮",
+        lColor: "#ef4444", lTitle: "🔌 PLAYER LEFT • {server}",
+        lMsg: "▸ **Thành viên:** {user} (`{username}`)\n▸ **Gia nhập từ:** {joined_at}\n▸ **Còn lại:** `{member_count}` thành viên."
+      },
+      minimal: {
+        wColor: "#a855f7", wTitle: "🌙 Welcome, {username}!",
+        wMsg: "Chào mừng {user} đến với **{server}**.\nThành viên thứ **{member_count}** • Chúc bạn vui vẻ!",
+        lColor: "#64748b", lTitle: "🌙 Goodbye, {username}",
+        lMsg: "{user} đã rời **{server}**. Còn lại **{member_count}** thành viên."
+      }
+    };
+    function applyWlcPreset(key) {
+      const p = MIMU_WLC_PRESETS[key]; if (!p) return;
+      $("wlcColor").value = p.wColor; $("wlcTitle").value = p.wTitle; $("wlcMsg").value = p.wMsg;
+      $("leaveColor").value = p.lColor; $("leaveTitle").value = p.lTitle; $("leaveMsg").value = p.lMsg;
+      updateWlcLeavePreview();
+      toast("✨ Đã nạp mẫu giao diện! Bấm 💾 Lưu Welcome / Leave để áp dụng.");
+    }
+    function updateWlcLeavePreview() {
+      const sName = $("sideSrvName")?.textContent || "Server";
+      const fmt = (s) => (s || "").replace(/\{user\}/g, "@ThànhViên").replace(/\{username\}/g, "ThànhViên").replace(/\{server\}/g, sName).replace(/\{member_count\}/g, "128").replace(/\{joined_at\}/g, "2 tháng trước");
+      $("wlcLiveBox").style.borderLeftColor = $("wlcColor").value || "#f472b6";
+      $("wlcPrevTitle").textContent = fmt($("wlcTitle").value);
+      $("wlcPrevMsg").textContent = fmt($("wlcMsg").value);
+      const wb = ($("wlcBanner").value || "").trim();
+      $("wlcPrevImg").classList.toggle("hidden", !wb.startsWith("http"));
+      if (wb.startsWith("http")) $("wlcPrevImg").src = wb;
+      $("leaveLiveBox").style.borderLeftColor = $("leaveColor").value || "#fb7185";
+      $("leavePrevTitle").textContent = fmt($("leaveTitle").value);
+      $("leavePrevMsg").textContent = fmt($("leaveMsg").value);
+      const lb = ($("leaveBanner").value || "").trim();
+      $("leavePrevImg").classList.toggle("hidden", !lb.startsWith("http"));
+      if (lb.startsWith("http")) $("leavePrevImg").src = lb;
+    }
+    function saveWelcomeCfg() {
+      execCmd("save_welcome_config", true, {
+        enabled: $("wlcEnabled").checked,
+        channel_id: $("setWelcomeCh").value,
+        title: $("wlcTitle").value,
+        message: $("wlcMsg").value,
+        color: $("wlcColor").value,
+        banner_url: $("wlcBanner").value,
+        auto_role_id: $("wlcAutoRole").value,
+        dm_enabled: $("wlcDmEnabled").checked,
+        dm_message: $("wlcDmMsg").value,
+      });
+    }
+    function saveLeaveCfg() {
+      execCmd("save_leave_config", true, {
+        enabled: $("leaveEnabled").checked,
+        channel_id: $("setLeaveCh").value,
+        title: $("leaveTitle").value,
+        message: $("leaveMsg").value,
+        color: $("leaveColor").value,
+        banner_url: $("leaveBanner").value,
+      });
+    }
+    function addInviteRole() {
+      const cnt = Number($("invRoleCount").value || 0), rid = $("invRoleSelect").value;
+      if (!cnt || !rid) return toast("Nhập số lượt mời và chọn Role!", true);
+      execCmd("invite_role_add", true, { invites: cnt, role_id: rid });
+      $("invRoleCount").value = "";
+    }
+    function addBotAdmin() {
+      const uid = ($("botAdminIdInput").value || "").trim();
+      if (!uid) return toast("Nhập User ID!", true);
+      execCmd("bot_admin_add", true, { user_id: uid });
+      $("botAdminIdInput").value = "";
+    }
+    function launchGiveaway() {
+      const cid = $("gaChannelSelect").value, prize = ($("gaPrize").value || "").trim();
+      const mins = Number($("gaMins").value || 60), winners = Number($("gaWinners").value || 1);
+      if (!cid || !prize) return toast("Chọn kênh và nhập phần thưởng!", true);
+      execCmd("create_giveaway", true, { channel_id: cid, prize, minutes: mins, winners });
+      $("gaPrize").value = "";
+    }
     function toggleDisableCmd() { const v = ($("disableCmdInput").value || "").trim(); if (!v) return toast("Nhập tên lệnh!", true); execCmd("toggle_disabled_cmd", true, { command_name: v }); $("disableCmdInput").value = ""; }
     function modChannelAction(act) { execCmd(act, true, { channel_id: $("modChannelSelect").value }); }
     function purgeChannel(amt) { execCmd("channel_purge", true, { channel_id: $("modChannelSelect").value, amount: amt }); }
