@@ -1734,6 +1734,9 @@
     // DANH SÁCH LỆNH ĐẦY ĐỦ (CHỈ GỒM DANHSACHLENH + LENHADMIN, GIẤU HOÀN TOÀN LỆNH OWNER)
     const COMMANDS_DB = {
       member: [
+        { sub: "Leveling & Shop (Mới)", name: "/level rank", alias: "/level rank", role: "Thành viên", cls: "cb-mem", desc: "Xem thẻ Rank Card PNG, XP và thứ hạng tương tác của bạn.", usage: "/level rank [member]", ex: "/level rank" },
+        { sub: "Leveling & Shop (Mới)", name: "/level top", alias: "/level top", role: "Thành viên", cls: "cb-mem", desc: "Bảng xếp hạng Top 10 thành viên năng nổ nhất Server.", usage: "/level top", ex: "/level top" },
+        { sub: "Leveling & Shop (Mới)", name: "/shop list", alias: "/shop buy", role: "Thành viên", cls: "cb-mem", desc: "Xem và mua Role thưởng bằng xu Minigame tại cửa hàng Server.", usage: "/shop buy <số>", ex: "/shop buy 1" },
         { sub: "Minigames & Kinh Tế", name: "/taixiu", alias: ",taixiu", role: "Thành viên", cls: "cb-mem", desc: "Mở sòng Tài Xỉu Hoàng Gia (60 giây/phiên) có đặt cược bằng nút bấm.", usage: "/taixiu", ex: "/taixiu" },
         { sub: "Minigames & Kinh Tế", name: "/baucua", alias: ",baucua", role: "Thành viên", cls: "cb-mem", desc: "Mở sòng Bầu Cua Phú Quý 6 cửa trực quan ngay trên kênh chat.", usage: "/baucua", ex: "/baucua" },
         { sub: "Minigames & Kinh Tế", name: "/chungkhoan", alias: ",chungkhoan", role: "Thành viên", cls: "cb-mem", desc: "Mở sàn Chứng Khoán có biểu đồ PNG cập nhật mỗi 6 giây, hỗ trợ Long/Short đòn bẩy.", usage: "/chungkhoan", ex: "/chungkhoan" },
@@ -1767,6 +1770,11 @@
         { sub: "Tiện Ích & Giải Trí", name: "/help", alias: ",help", role: "Thành viên", cls: "cb-mem", desc: "Gửi báo lỗi, góp ý tính năng hoặc liên hệ hỗ trợ.", usage: "/help <noidung>", ex: "/help Góp ý thêm game mới" }
       ],
       admin: [
+        { sub: "Cộng Đồng Pro (Bot 1)", name: "/automod toggle", alias: "/automod badword", role: "Admin", cls: "cb-adm", desc: "Bật/tắt AutoMod chống spam link, scam, ghost ping và thêm từ cấm.", usage: "/automod toggle", ex: "/automod toggle" },
+        { sub: "Cộng Đồng Pro (Bot 1)", name: "/ticket panel", alias: "/ticket panel", role: "Admin", cls: "cb-adm", desc: "Gửi bảng mở Ticket hỗ trợ kèm nút Claim & xuất file Transcript.", usage: "/ticket panel [danh_muc]", ex: "/ticket panel" },
+        { sub: "Cộng Đồng Pro (Bot 1)", name: "/tempvoice setup", alias: "/tempvoice off", role: "Admin", cls: "cb-adm", desc: "Tạo kênh Join-to-Create tự động sinh phòng thoại riêng cho member.", usage: "/tempvoice setup", ex: "/tempvoice setup" },
+        { sub: "Cộng Đồng Pro (Bot 1)", name: "/shop add", alias: "/level reward", role: "Admin", cls: "cb-adm", desc: "Thêm Role bán trong Shop xu hoặc gắn Role thưởng khi lên Level.", usage: "/shop add <role> <giá>", ex: "/shop add @VIP 5000" },
+        { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/verify", alias: "/rollback", role: "Chủ Server", cls: "cb-adm", desc: "Tạo cổng xác minh Anti-Raid (/verify) hoặc lùi bản Backup lịch sử (/rollback).", usage: "/verify <kênh> <role>", ex: "/verify #xac-minh @Member" },
         { sub: "Anti-Nuke & Backup", name: "/antinuke", alias: ",antinuke", role: "Chủ Server", cls: "cb-own", desc: "Mở bảng Dashboard ảnh PNG 20 lớp bảo vệ, bật/tắt module, Lockdown & Quét Lỗ Hổng.", usage: "/antinuke", ex: "/antinuke" },
         { sub: "Anti-Nuke & Backup", name: "/backup", alias: ",backup", role: "Chủ Server", cls: "cb-own", desc: "Chụp Update Backup (0 API Call), kiểm tra Checksum SHA-256, xuất JSON hoặc Smart Restore.", usage: "/backup <thao_tac>", ex: "/backup update" },
         { sub: "Anti-Nuke & Backup", name: "/antinuke_audit", alias: ",antinuke_audit", role: "Chủ Server", cls: "cb-own", desc: "Quét lỗ hổng bảo mật toàn Server, chấm điểm 0–100 và chỉ ra bot/role nguy hiểm.", usage: "/antinuke_audit", ex: "/antinuke_audit" },
