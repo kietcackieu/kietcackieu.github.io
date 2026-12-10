@@ -520,6 +520,87 @@
       .srv-mgr-page { padding: 24px 14px 48px; }
     }
   </style>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <style id="saas-pro-max-css">
+    :root {
+      --bg-base: #09090b;
+      --bg-surface: #111217;
+      --bg-elevated: #161822;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --ring-focus: 0 0 0 2px rgba(250, 204, 21, 0.45);
+    }
+    body { background: var(--bg-base); }
+    .panel-card, .srv-card, .modal-card {
+      background: var(--bg-surface);
+      border-color: var(--border-hairline);
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .panel-card:hover { border-color: var(--border-strong); }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: none;
+      box-shadow: var(--ring-focus);
+    }
+    .lucide-ic { width: 16px; height: 16px; stroke-width: 1.8; flex-shrink: 0; vertical-align: -2px; }
+    .side-item { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+    .side-item .side-item-inner { display: flex; align-items: center; gap: 9px; }
+    .dual-bot-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bot-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border-hairline);
+      color: var(--text); font-family: 'JetBrains Mono', monospace;
+    }
+    .bot-pill .b-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,0.7); }
+    .bot-pill.off .b-dot { background: #ef4444; box-shadow: none; }
+    .cmdk-trigger {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 11px; border-radius: 9px; font-size: 0.78rem; color: var(--muted);
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border-hairline);
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .cmdk-trigger:hover { color: var(--text); border-color: var(--border-strong); background: rgba(255,255,255,0.06); }
+    .cmdk-kbd {
+      padding: 1px 6px; border-radius: 5px; font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace; background: rgba(255,255,255,0.07); color: var(--text);
+    }
+    .cmdk-backdrop {
+      position: fixed; inset: 0; background: rgba(4,5,8,0.72); backdrop-filter: blur(8px);
+      z-index: 9999; display: flex; align-items: flex-start; justify-content: center; padding-top: 12vh;
+    }
+    .cmdk-box {
+      width: min(560px, 92vw); background: #12141c; border: 1px solid var(--border-strong);
+      border-radius: 16px; box-shadow: 0 24px 70px rgba(0,0,0,0.65); overflow: hidden;
+    }
+    .cmdk-input-wrap { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); }
+    .cmdk-input-wrap input {
+      width: 100%; background: transparent; border: none; color: var(--text); font-size: 0.95rem; outline: none;
+    }
+    .cmdk-list { max-height: 340px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 3px; }
+    .cmdk-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 0.86rem; color: var(--text);
+      background: transparent; border: none; text-align: left; width: 100%;
+    }
+    .cmdk-item:hover { background: rgba(250,204,21,0.1); color: var(--gold); }
+    .floating-save-bar {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(120px);
+      background: #161822; border: 1px solid rgba(250,204,21,0.45); border-radius: 14px;
+      padding: 10px 16px; display: flex; align-items: center; gap: 14px; z-index: 9000;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6); transition: transform 0.22s cubic-bezier(0.22,1,0.36,1);
+    }
+    .floating-save-bar.show { transform: translateX(-50%) translateY(0); }
+    .tier-badge {
+      font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+      text-transform: uppercase; font-family: 'JetBrains Mono', monospace;
+    }
+    .tier-owner { background: rgba(250,204,21,0.16); color: #facc15; }
+    .tier-admin { background: rgba(59,130,246,0.18); color: #60a5fa; }
+    .tier-mod { background: rgba(34,197,94,0.16); color: #4ade80; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
 <body>
   <!-- ==================== VIEW 1: LANDING PAGE ==================== -->
@@ -946,14 +1027,16 @@
 
       <div class="side-label">Điều Khiển Server</div>
       <div class="side-nav">
-        <button class="side-item active" data-tab="overview" onclick="switchTab('overview', this)"><span>🏠 Tổng Quan</span></button>
-        <button class="side-item" data-tab="antinuke" onclick="switchTab('antinuke', this)"><span>🛡️ Anti-Nuke &amp; Whitelist</span></button>
-        <button class="side-item" data-tab="backup" onclick="switchTab('backup', this)"><span>💾 Backup &amp; An Ninh</span></button>
-        <button class="side-item" data-tab="welcome" onclick="switchTab('welcome', this)"><span>🎉 Welcome &amp; Leave</span></button>
-        <button class="side-item" data-tab="settings" onclick="switchTab('settings', this)"><span>⚙️ Cài Đặt Server</span></button>
-        <button class="side-item" data-tab="moderation" onclick="switchTab('moderation', this)"><span>⚖️ Quản Trị &amp; Kỷ Luật</span></button>
-        <button class="side-item" data-tab="messages" onclick="switchTab('messages', this)"><span>📨 Tin Nhắn, Poll &amp; GA</span></button>
-        <button class="side-item" data-tab="leaderboard" onclick="switchTab('leaderboard', this)"><span>🏆 Top Đại Gia</span></button>
+        <button class="side-item active" data-tab="overview" onclick="switchTab('overview', this)"><span class="side-item-inner"><i data-lucide="layout-dashboard" class="lucide-ic"></i> Tổng Quan</span></button>
+        <button class="side-item" data-tab="antinuke" onclick="switchTab('antinuke', this)"><span class="side-item-inner"><i data-lucide="shield-alert" class="lucide-ic"></i> Anti-Nuke &amp; Whitelist</span></button>
+        <button class="side-item" data-tab="backup" onclick="switchTab('backup', this)"><span class="side-item-inner"><i data-lucide="database-backup" class="lucide-ic"></i> Backup &amp; An Ninh</span></button>
+        <button class="side-item" data-tab="community" onclick="switchTab('community', this)"><span class="side-item-inner"><i data-lucide="sparkles" class="lucide-ic"></i> Cộng Đồng Pro</span></button>
+        <button class="side-item" data-tab="welcome" onclick="switchTab('welcome', this)"><span class="side-item-inner"><i data-lucide="party-popper" class="lucide-ic"></i> Welcome &amp; Leave</span></button>
+        <button class="side-item" data-tab="settings" onclick="switchTab('settings', this)"><span class="side-item-inner"><i data-lucide="sliders-horizontal" class="lucide-ic"></i> Cài Đặt Server</span></button>
+        <button class="side-item" data-tab="moderation" onclick="switchTab('moderation', this)"><span class="side-item-inner"><i data-lucide="gavel" class="lucide-ic"></i> Quản Trị &amp; Kỷ Luật</span></button>
+        <button class="side-item" data-tab="messages" onclick="switchTab('messages', this)"><span class="side-item-inner"><i data-lucide="megaphone" class="lucide-ic"></i> Tin Nhắn, Poll &amp; GA</span></button>
+        <button class="side-item" data-tab="leaderboard" onclick="switchTab('leaderboard', this)"><span class="side-item-inner"><i data-lucide="trophy" class="lucide-ic"></i> Top Đại Gia</span></button>
+        <button class="side-item" data-tab="docs" onclick="switchTab('docs', this)"><span class="side-item-inner"><i data-lucide="book-open" class="lucide-ic"></i> Hướng Dẫn &amp; FAQ</span></button>
       </div>
 
       <div id="ownerSideSection" class="hidden">
@@ -974,8 +1057,17 @@
     <div class="dash-main">
       <div class="topbar">
         <div class="breadcrumb"><span id="bcServer">Server</span> / Control / <strong id="bcTab">Tổng Quan</strong></div>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div class="status-dot-pill">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="cmdk-trigger" onclick="openCmdPalette()" title="Tìm nhanh tab hoặc server (Ctrl+K)">
+            <i data-lucide="search" class="lucide-ic"></i>
+            <span>Tìm nhanh...</span>
+            <span class="cmdk-kbd">Ctrl K</span>
+          </button>
+          <div class="dual-bot-pills">
+            <div class="bot-pill off" id="pillBot1" title="Trạng thái Bot 1 (Cộng Đồng)"><span class="b-dot"></span><span id="pillBot1Txt">Bot 1: --</span></div>
+            <div class="bot-pill off" id="pillBot2" title="Trạng thái Bot 2 (Anti-Nuke)"><span class="b-dot"></span><span id="pillBot2Txt">Bot 2: --</span></div>
+          </div>
+          <div class="status-dot-pill hidden">
             <span class="dot off" id="dashStatusDot"></span>
             <span id="dashStatusTxt">Checking...</span>
           </div>
@@ -1068,19 +1160,33 @@
           <div class="two-col">
             <div class="panel-card" style="margin-bottom:0;">
               <h3><span>👤 Whitelist User / Bot</span></h3>
-              <div style="display:flex;gap:8px;">
-                <input id="wlUserInput" class="input" placeholder="Nhập User ID hoặc Bot ID..." />
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="wlUserInput" class="input" style="flex:1;min-width:150px;" placeholder="Nhập User ID hoặc Bot ID..." />
+                <select id="wlTierSelect" class="input" style="width:auto;min-width:130px;">
+                  <option value="owner">Cấp 3: Extra Owner</option>
+                  <option value="admin">Cấp 2: Trusted Admin</option>
+                  <option value="mod">Cấp 1: Trusted Mod</option>
+                </select>
                 <button class="btn btn-gold btn-rect" onclick="addWlUser()">+ Thêm</button>
               </div>
               <div id="wlUsersList" class="chip-list"></div>
             </div>
             <div class="panel-card" style="margin-bottom:0;">
-              <h3><span>🎭 Whitelist Role (Chỉ người thật)</span></h3>
+              <h3><span><i data-lucide="shield-check" class="lucide-ic"></i> Whitelist Role (Chỉ người thật)</span></h3>
               <div style="display:flex;gap:8px;">
                 <select id="wlRoleSelect" class="input"></select>
                 <button class="btn btn-gold btn-rect" onclick="addWlRole()">+ Thêm</button>
               </div>
               <div id="wlRolesList" class="chip-list"></div>
+            </div>
+          </div>
+          <div class="panel-card" style="margin-top:16px;">
+            <h3><span><i data-lucide="lock-keyhole" class="lucide-ic"></i> Cổng Xác Minh Anti-Raid (Verify Gate)</span></h3>
+            <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">Gửi bảng xác minh mã 4 số chống nick clone/raid vào kênh đã chọn để tự động cấp Role thành viên.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="verifyChSelect" class="input" style="flex:1;min-width:160px;"></select>
+              <select id="verifyRoleSelect" class="input" style="flex:1;min-width:160px;"></select>
+              <button class="btn btn-green btn-rect" onclick="deployVerifyGate()">Gửi Bảng Verify Gate</button>
             </div>
           </div>
         </div>
@@ -1102,9 +1208,95 @@
               </div>
             </div>
           </div>
+          <div class="panel-card">
+            <h3><span><i data-lucide="history" class="lucide-ic"></i> Lịch Sử 3 Mốc Backup (Rollback Chống Nuke)</span></h3>
+            <div id="bpHistoryList" style="display:flex;flex-direction:column;gap:8px;font-size:0.85rem;color:var(--muted);">Chưa có mốc lịch sử nào.</div>
+          </div>
           <div class="panel-card hidden" id="auditResultCard">
             <h3><span>Kết Quả Quét Lỗ Hổng</span><span id="auditScoreBadge" style="color:var(--gold);"></span></h3>
             <div id="auditDetails" style="font-size:0.88rem;line-height:1.8;"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3.2: CỘNG ĐỒNG PRO (AUTOMOD, LEVELING, TICKET, TEMP VOICE, SHOP) -->
+        <div id="tab-community" class="hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div>
+              <h2 style="font-size:1.5rem;font-weight:800;">Cộng Đồng Pro Max</h2>
+              <p style="color:var(--muted);font-size:0.88rem;">AutoMod cấp thành viên, Leveling + Rank Card PNG, Ticket System, Temp Voice &amp; Shop đổi Role.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btnToggleLeveling" class="btn btn-dark btn-rect" onclick="execCmd('toggle_leveling', true)">Leveling / XP: ON</button>
+              <button id="btnToggleQuestTools" class="btn btn-dark btn-rect" onclick="execCmd('toggle_quest_tools', true)">Quest &amp; Badge: ON</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3><span><i data-lucide="shield-ban" class="lucide-ic"></i> AutoMod Cấp Thành Viên (Chống Spam &amp; Link Scam)</span></h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px;">
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;"><input type="checkbox" id="amEnabled" onchange="markDirty('community')" /> <strong>Bật AutoMod tổng</strong></label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;"><input type="checkbox" id="amInvite" onchange="markDirty('community')" /> Chặn link mời Server khác</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;"><input type="checkbox" id="amScam" onchange="markDirty('community')" /> Chặn link Scam / Nitro giả</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;"><input type="checkbox" id="amSpam" onchange="markDirty('community')" /> Chống spam tin liên tục</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;"><input type="checkbox" id="amMention" onchange="markDirty('community')" /> Chống spam tag hàng loạt</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;"><input type="checkbox" id="amGhost" onchange="markDirty('community')" /> Phát hiện Ghost Ping</label>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="amBadWords" class="input" style="flex:1;min-width:200px;" placeholder="Danh sách từ cấm (cách nhau bằng dấu phẩy)..." oninput="markDirty('community')" />
+              <button class="btn btn-gold btn-rect" onclick="saveAutomodConfig()">Lưu AutoMod</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="panel-card" style="margin-bottom:0;">
+              <h3><span><i data-lucide="ticket" class="lucide-ic"></i> Ticket System (Có Transcript)</span></h3>
+              <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">Gửi bảng bấm nút mở Ticket hỗ trợ / báo cáo / nhận quà Giveaway vào kênh chỉ định.</p>
+              <div style="display:flex;gap:8px;">
+                <select id="ticketChSelect" class="input"></select>
+                <button class="btn btn-gold btn-rect" onclick="sendTicketPanel()">Gửi Bảng Ticket</button>
+              </div>
+            </div>
+            <div class="panel-card" style="margin-bottom:0;">
+              <h3><span><i data-lucide="mic" class="lucide-ic"></i> Temp Voice (Join-to-Create)</span></h3>
+              <p id="tvStatusTxt" style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">Tự tạo phòng thoại riêng khi member vào kênh gốc và tự xóa khi trống.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-green btn-rect" onclick="execCmd('setup_tempvoice', true, {disable:false})">Tạo Kênh Temp Voice</button>
+                <button class="btn btn-red btn-rect" onclick="execCmd('setup_tempvoice', true, {disable:true})">Tắt Temp Voice</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-top:16px;">
+            <h3><span><i data-lucide="shopping-bag" class="lucide-ic"></i> Cửa Hàng Role (Server Shop Economy)</span></h3>
+            <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">Cho phép thành viên dùng tiền cày Minigame mua Role màu / VIP bằng lệnh <code>/shop list</code> &amp; <code>/shop buy</code>.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <select id="shopRoleSelect" class="input" style="flex:1;min-width:160px;"></select>
+              <input id="shopPriceInput" type="number" class="input" style="width:140px;" placeholder="Giá xu (VD: 5000)" value="5000" />
+              <button class="btn btn-gold btn-rect" onclick="addShopItem()">+ Thêm Vào Shop</button>
+            </div>
+            <div id="shopItemsList" class="chip-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB DOCS & FAQ -->
+        <div id="tab-docs" class="hidden">
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">Hướng Dẫn Nhanh &amp; FAQ</h2>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Checklist 30 giây giúp hệ thống 2 Bot vận hành ổn định 100%.</p>
+          <div class="panel-card">
+            <h3><span>1. Kiến trúc 2 Bot độc lập (Dual-Bot)</span></h3>
+            <p style="font-size:0.86rem;color:var(--muted);line-height:1.7;">
+              • <strong>Bot 1 (Cộng Đồng):</strong> Chạy Welcome/Leave, AutoMod, Leveling, Ticket, Temp Voice, Shop, Minigames, Giveaway.<br>
+              • <strong>Bot 2 (Anti-Nuke Riêng):</strong> Tách riêng host để đạt tốc độ phản xạ ban &lt;1ms nội bộ, không bị ảnh hưởng khi member chơi game hay chạy Quest.<br>
+              • Bạn có thể cài <strong>chỉ Bot 1</strong>, <strong>chỉ Bot 2</strong> hoặc <strong>cả 2 Bot</strong> — Web Dashboard tự động hợp nhất dữ liệu theo thời gian thực.
+            </p>
+          </div>
+          <div class="panel-card">
+            <h3><span>2. Câu hỏi thường gặp (Troubleshooting)</span></h3>
+            <div style="font-size:0.86rem;color:var(--muted);line-height:1.8;">
+              <div>• <strong>Tại sao Bot Anti-Nuke không ban được kẻ phá hoại?</strong> → Vào <em>Cài đặt Server → Vai trò</em> và kéo Role của Bot 2 lên <strong>vị trí Top 1</strong>.</div>
+              <div>• <strong>Tại sao Shop / Welcome Auto-Role không cấp được Role?</strong> → Role của Bot 1 phải nằm <strong>cao hơn</strong> Role thưởng cần cấp.</div>
+              <div>• <strong>Làm sao mở bảng điều khiển nhanh trên Web?</strong> → Nhấn <code>Ctrl + K</code> ở bất kỳ đâu trong Dashboard để nhảy nhanh giữa các mục.</div>
+            </div>
           </div>
         </div>
 
@@ -1479,6 +1671,26 @@
         🔗 Tiếp Tục Với Discord
       </button>
     </div>
+  </div>
+
+  
+  <!-- COMMAND PALETTE (CTRL+K) -->
+  <div id="cmdkModal" class="cmdk-backdrop hidden" onclick="if(event.target===this) closeCmdPalette()">
+    <div class="cmdk-box">
+      <div class="cmdk-input-wrap">
+        <i data-lucide="search" class="lucide-ic" style="color:var(--gold);"></i>
+        <input id="cmdkInput" type="text" placeholder="Tìm tab cài đặt, tính năng hoặc server..." oninput="renderCmdPalette()" />
+        <span class="cmdk-kbd">ESC</span>
+      </div>
+      <div id="cmdkList" class="cmdk-list"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING SAVE BAR -->
+  <div id="floatingSaveBar" class="floating-save-bar">
+    <span style="font-size:0.84rem;font-weight:600;color:var(--text);">Bạn có thay đổi chưa lưu</span>
+    <button class="btn btn-dark btn-rect" style="padding:6px 12px;font-size:0.8rem;" onclick="resetDirty()">Đặt lại</button>
+    <button class="btn btn-gold btn-rect" style="padding:6px 14px;font-size:0.8rem;" onclick="commitDirtySave()">Lưu thay đổi</button>
   </div>
 
   <div id="toast" class="toast hidden"></div>
@@ -2008,6 +2220,16 @@
           const statusStr = isOnline ? "All Systems Operational" : "Connecting...";
           $("homeStatusTxt").textContent = statusStr;
           $("dashStatusTxt").textContent = statusStr;
+          const b1On = !!(data && data.public && data.public.online);
+          const b2On = !!(antiData && antiData.public && antiData.public.online);
+          if ($("pillBot1")) {
+            $("pillBot1").classList.toggle("off", !b1On);
+            $("pillBot1Txt").textContent = b1On ? `Bot 1 • ${data.public.latency_ms ?? 0}ms` : "Bot 1: Offline";
+          }
+          if ($("pillBot2")) {
+            $("pillBot2").classList.toggle("off", !b2On);
+            $("pillBot2Txt").textContent = b2On ? `Bot 2 • ${antiData.public.latency_ms ?? 0}ms` : "Bot 2: Offline";
+          }
         }
         if (session.user) renderDashboard();
       } catch (e) {
@@ -2223,9 +2445,42 @@
       }).join("");
 
       // Whitelist lists
-      $("wlUsersList").innerHTML = (g.whitelist || []).map((u) => `
-        <span class="tag-chip">${u.bot ? "🤖" : "👤"} ${u.name} <button onclick="execCmd('antinuke_whitelist_remove', true, {target_id:'${u.id}'})">✕</button></span>
-      `).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa có User/Bot nào trong Whitelist.</span>`;
+      $("wlUsersList").innerHTML = (g.whitelist || []).map((u) => {
+        const t = (u.tier || "owner").toLowerCase();
+        const tCls = t === "mod" ? "tier-mod" : (t === "admin" ? "tier-admin" : "tier-owner");
+        return `<span class="tag-chip"><span class="tier-badge ${tCls}">${t}</span> ${u.name} <button onclick="execCmd('antinuke_whitelist_remove', true, {target_id:'${u.id}'})">✕</button></span>`;
+      }).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa có User/Bot nào trong Whitelist.</span>`;
+
+      // Backup 3-snapshot history
+      if ($("bpHistoryList")) {
+        const hist = g.backup_history || [];
+        $("bpHistoryList").innerHTML = hist.length ? hist.map((h, i) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-hairline);">
+            <div><strong style="color:var(--text);">Mốc #${i + 1}</strong> • <code>${h.checksum || "N/A"}</code> • ${h.channels || 0} kênh, ${h.roles || 0} role</div>
+            <button class="btn btn-dark btn-rect" style="padding:5px 10px;font-size:0.76rem;" onclick="execCmd('antinuke_rollback', true, {index:${i}})">Rollback</button>
+          </div>
+        `).join("") : `<span>Chưa có mốc lịch sử nào (sẽ tự lưu khi Backup thay đổi).</span>`;
+      }
+
+      // Community Pro sync
+      const am = g.automod || {};
+      if ($("amEnabled")) {
+        $("amEnabled").checked = !!am.enabled;
+        $("amInvite").checked = am.anti_invite !== false;
+        $("amScam").checked = am.anti_scam !== false;
+        $("amSpam").checked = am.anti_spam !== false;
+        $("amMention").checked = am.anti_mass_mention !== false;
+        $("amGhost").checked = am.anti_ghost_ping !== false;
+        $("amBadWords").value = (am.bad_words || []).join(", ");
+      }
+      if ($("btnToggleLeveling")) $("btnToggleLeveling").textContent = g.leveling_enabled !== false ? "Leveling / XP: ON" : "Leveling / XP: OFF";
+      if ($("btnToggleQuestTools")) $("btnToggleQuestTools").textContent = g.allow_quest_tools !== false ? "Quest & Badge: ON" : "Quest & Badge: OFF";
+      if ($("tvStatusTxt")) $("tvStatusTxt").textContent = g.tempvoice_hub_id ? `Đang bật (ID kênh gốc: ${g.tempvoice_hub_id})` : "Tự tạo phòng thoại riêng khi member vào kênh gốc và tự xóa khi trống.";
+      if ($("shopItemsList")) {
+        $("shopItemsList").innerHTML = (g.shop_items || []).map((it) => `
+          <span class="tag-chip">@${it.role_name || it.role_id} • ${Number(it.price || 0).toLocaleString("vi-VN")} xu <button onclick="execCmd('shop_remove_item', true, {role_id:'${it.role_id}'})">✕</button></span>
+        `).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa có Role nào trong cửa hàng.</span>`;
+      }
 
       $("wlRolesList").innerHTML = (g.whitelist_roles || []).map((r) => `
         <span class="tag-chip">🎭 ${r.name} <button onclick="execCmd('antinuke_wlrole_remove', true, {role_id:'${r.id}'})">✕</button></span>
@@ -2242,11 +2497,15 @@
       fillChannelSelect("setWelcomeCh", g.channels, g.welcome_channel, true);
       fillChannelSelect("setLeaveCh", g.channels, g.leave_channel, true);
       fillChannelSelect("setTrapCh", g.channels, g.trap_channel, true);
+      fillChannelSelect("verifyChSelect", g.channels);
+      fillChannelSelect("ticketChSelect", g.channels);
 
       const roleOpts = (g.roles || []).map((r) => `<option value="${r.id}">@${r.name}</option>`).join("");
       $("wlcAutoRole").innerHTML = `<option value="">-- Không tự động cấp Role --</option>` + roleOpts;
       $("wlcAutoRole").value = g.welcome_auto_role_id || "";
       $("invRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
+      if ($("verifyRoleSelect")) $("verifyRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
+      if ($("shopRoleSelect")) $("shopRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
 
       // Welcome & Leave form sync
       $("wlcEnabled").checked = !!g.welcome_enabled;
@@ -2343,7 +2602,78 @@
       }
     }
 
-    function addWlUser() { const v = ($("wlUserInput").value || "").trim(); if (!v) return toast("Nhập User/Bot ID!", true); execCmd("antinuke_whitelist_add", true, { target_id: v }); $("wlUserInput").value = ""; }
+    function addWlUser() {
+      const v = ($("wlUserInput").value || "").trim();
+      const tier = ($("wlTierSelect") && $("wlTierSelect").value) || "owner";
+      if (!v) return toast("Nhập User/Bot ID!", true);
+      execCmd("antinuke_whitelist_add", true, { target_id: v, tier });
+      $("wlUserInput").value = "";
+    }
+    function deployVerifyGate() {
+      execCmd("antinuke_verify_setup", true, { channel_id: $("verifyChSelect").value, role_id: $("verifyRoleSelect").value });
+    }
+    function saveAutomodConfig() {
+      clearDirty();
+      execCmd("save_automod", true, {
+        enabled: $("amEnabled").checked,
+        anti_invite: $("amInvite").checked,
+        anti_scam: $("amScam").checked,
+        anti_spam: $("amSpam").checked,
+        anti_mass_mention: $("amMention").checked,
+        anti_ghost_ping: $("amGhost").checked,
+        bad_words: $("amBadWords").value || "",
+      });
+    }
+    function sendTicketPanel() { execCmd("send_ticket_panel", true, { channel_id: $("ticketChSelect").value }); }
+    function addShopItem() { execCmd("shop_add_item", true, { role_id: $("shopRoleSelect").value, price: Number($("shopPriceInput").value || 5000) }); }
+
+    let dirtySection = null;
+    function markDirty(sec) { dirtySection = sec; $("floatingSaveBar")?.classList.add("show"); }
+    function clearDirty() { dirtySection = null; $("floatingSaveBar")?.classList.remove("show"); }
+    function resetDirty() { clearDirty(); renderDashboard(); toast("Đã khôi phục giá trị cũ!"); }
+    function commitDirtySave() {
+      if (dirtySection === "community") return saveAutomodConfig();
+      clearDirty();
+    }
+
+    const CMDK_TABS = [
+      { id: "overview", label: "Tổng Quan Server", desc: "Thống kê & biểu đồ" },
+      { id: "antinuke", label: "Anti-Nuke & Whitelist", desc: "20 lớp bảo vệ, Whitelist 3 tầng, Verify Gate" },
+      { id: "backup", label: "Backup & An Ninh", desc: "Smart Backup, Rollback 3 mốc, Audit" },
+      { id: "community", label: "Cộng Đồng Pro", desc: "AutoMod, Leveling, Ticket, Temp Voice, Shop" },
+      { id: "welcome", label: "Welcome & Leave", desc: "Chào mừng kiểu Mimu & Auto-Role" },
+      { id: "settings", label: "Cài Đặt Server", desc: "Kênh log, stats, admin, cấm lệnh" },
+      { id: "moderation", label: "Quản Trị & Kỷ Luật", desc: "Kick, Ban, Mute, Purge" },
+      { id: "messages", label: "Tin Nhắn, Poll & Giveaway", desc: "Gửi thông báo & tạo Giveaway" },
+      { id: "leaderboard", label: "Top Đại Gia", desc: "Bảng xếp hạng Economy" },
+      { id: "docs", label: "Hướng Dẫn & FAQ", desc: "Kiến trúc 2 Bot & xử lý lỗi" },
+    ];
+    function openCmdPalette() {
+      $("cmdkModal")?.classList.remove("hidden");
+      if ($("cmdkInput")) { $("cmdkInput").value = ""; $("cmdkInput").focus(); }
+      renderCmdPalette();
+    }
+    function closeCmdPalette() { $("cmdkModal")?.classList.add("hidden"); }
+    function renderCmdPalette() {
+      const q = ($("cmdkInput")?.value || "").trim().toLowerCase();
+      const box = $("cmdkList");
+      if (!box) return;
+      const items = CMDK_TABS.filter((x) => !q || x.label.toLowerCase().includes(q) || x.desc.toLowerCase().includes(q));
+      box.innerHTML = items.map((x) => `
+        <button class="cmdk-item" onclick="closeCmdPalette(); const b=document.querySelector('.side-item[data-tab=\'${x.id}\']'); if(b) switchTab('${x.id}', b);">
+          <span><strong>${x.label}</strong></span>
+          <span style="font-size:0.76rem;color:var(--muted);">${x.desc}</span>
+        </button>
+      `).join("") || `<div style="padding:14px;text-align:center;color:var(--muted);font-size:0.84rem;">Không tìm thấy mục phù hợp</div>`;
+    }
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        if (!$("dashView").classList.contains("hidden")) { e.preventDefault(); openCmdPalette(); }
+      } else if (e.key === "Escape") {
+        closeCmdPalette();
+      }
+    });
+    window.addEventListener("DOMContentLoaded", () => { if (window.lucide) lucide.createIcons(); });
     function addWlRole() { const v = $("wlRoleSelect").value; if (!v) return; execCmd("antinuke_wlrole_add", true, { role_id: v }); }
     function saveServerCh(kind, selId) { execCmd("set_server_channel", true, { kind, channel_id: $(selId).value }); }
     const MIMU_WLC_PRESETS = {
