@@ -1218,12 +1218,12 @@
           </div>
         </div>
 
-        <!-- TAB 3.2: CỘNG ĐỒNG PRO (AUTOMOD, LEVELING, TICKET, TEMP VOICE) -->
+        <!-- TAB 3.2: CỘNG ĐỒNG PRO (AUTOMOD, TICKET, TEMP VOICE, AUTO-RESPONDER) -->
         <div id="tab-community" class="hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
             <div>
               <h2 style="font-size:1.5rem;font-weight:800;">Cộng Đồng Pro Max</h2>
-              <p style="color:var(--muted);font-size:0.88rem;">AutoMod cấp thành viên, Leveling + Rank Card PNG, Ticket System &amp; Temp Voice 8 nút Pro.</p>
+              <p style="color:var(--muted);font-size:0.88rem;">AutoMod cấp thành viên, Ticket System, Temp Voice 8 nút Pro &amp; Auto-Responder kiểu Mimu.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button id="btnToggleLeveling" class="btn btn-dark btn-rect" onclick="execCmd('toggle_leveling', true)">Leveling / XP: ON</button>
@@ -1275,7 +1275,7 @@
           <div class="panel-card">
             <h3><span>1. Kiến trúc 2 Bot độc lập (Dual-Bot)</span></h3>
             <p style="font-size:0.86rem;color:var(--muted);line-height:1.7;">
-              • <strong>Bot 1 (Cộng Đồng):</strong> Chạy Welcome/Leave, AutoMod, Leveling, Ticket, Temp Voice, Minigames, Giveaway.<br>
+              • <strong>Bot 1 (Cộng Đồng):</strong> Chạy Welcome/Leave Studio, AutoMod, Ticket, Temp Voice 8 nút, Auto-Responder, BXH ảnh PNG, Minigames, Giveaway.<br>
               • <strong>Bot 2 (Anti-Nuke Riêng):</strong> Tách riêng host để đạt tốc độ phản xạ ban &lt;1ms nội bộ, không bị ảnh hưởng khi member chơi game hay chạy Quest.<br>
               • Bạn có thể cài <strong>chỉ Bot 1</strong>, <strong>chỉ Bot 2</strong> hoặc <strong>cả 2 Bot</strong> — Web Dashboard tự động hợp nhất dữ liệu theo thời gian thực.
             </p>
@@ -1724,88 +1724,55 @@
     // DANH SÁCH LỆNH ĐẦY ĐỦ (CHỈ GỒM DANHSACHLENH + LENHADMIN, GIẤU HOÀN TOÀN LỆNH OWNER)
     const COMMANDS_DB = {
       member: [
-        { sub: "Leveling & XP (Mới)", name: "/level rank", alias: "/level rank", role: "Thành viên", cls: "cb-mem", desc: "Xem thẻ Rank Card PNG, XP và thứ hạng tương tác của bạn.", usage: "/level rank [member]", ex: "/level rank" },
-        { sub: "Leveling & XP (Mới)", name: "/level top", alias: "/level top", role: "Thành viên", cls: "cb-mem", desc: "Bảng xếp hạng Top 10 thành viên năng nổ nhất Server.", usage: "/level top", ex: "/level top" },
+        { sub: "Bảng Xếp Hạng PNG (Mới)", name: "/top", alias: "/top <loại>", role: "Thành viên", cls: "cb-mem", desc: "Xuất bảng xếp hạng dạng ảnh PNG đẹp: Online, Tin Nhắn, Tuổi Nick, Invites, Đại Gia Server & Liên Server.", usage: "/top <loại>", ex: "/top tinnhan" },
         { sub: "Minigames & Kinh Tế", name: "/taixiu", alias: ",taixiu", role: "Thành viên", cls: "cb-mem", desc: "Mở sòng Tài Xỉu Hoàng Gia (60 giây/phiên) có đặt cược bằng nút bấm.", usage: "/taixiu", ex: "/taixiu" },
         { sub: "Minigames & Kinh Tế", name: "/baucua", alias: ",baucua", role: "Thành viên", cls: "cb-mem", desc: "Mở sòng Bầu Cua Phú Quý 6 cửa trực quan ngay trên kênh chat.", usage: "/baucua", ex: "/baucua" },
         { sub: "Minigames & Kinh Tế", name: "/chungkhoan", alias: ",chungkhoan", role: "Thành viên", cls: "cb-mem", desc: "Mở sàn Chứng Khoán có biểu đồ PNG cập nhật mỗi 6 giây, hỗ trợ Long/Short đòn bẩy.", usage: "/chungkhoan", ex: "/chungkhoan" },
         { sub: "Minigames & Kinh Tế", name: "/vi", alias: ",vi", role: "Thành viên", cls: "cb-mem", desc: "Xem số dư két sắt, tài sản đang đầu tư và thứ hạng Đại Gia của bạn hoặc người khác.", usage: "/vi [member]", ex: "/vi @TenBan" },
         { sub: "Minigames & Kinh Tế", name: "/guitien", alias: ",guitien", role: "Thành viên", cls: "cb-mem", desc: "Chuyển khoản nhanh cho thành viên khác (hỗ trợ 10k, 5tr, 1ty, 50%, all).", usage: "/guitien <member> <sotien>", ex: "/guitien @Ban 500k" },
-        { sub: "Minigames & Kinh Tế", name: "/topdaigia", alias: ",topdaigia", role: "Thành viên", cls: "cb-mem", desc: "Bảng xếp hạng 10 Đại Gia giàu nhất trong máy chủ hiện tại.", usage: "/topdaigia", ex: "/topdaigia" },
-        { sub: "Minigames & Kinh Tế", name: "/topdaigiaserver", alias: ",topdaigiaserver", role: "Thành viên", cls: "cb-mem", desc: "Bảng vàng 10 Tài Phiệt giàu nhất toàn bộ hệ thống liên Server.", usage: "/topdaigiaserver", ex: "/topdaigiaserver" },
 
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/profile", alias: ",profile", role: "Thành viên", cls: "cb-mem", desc: "Xem Hồ Sơ Cá Nhân toàn diện: tin nhắn, giờ online, tuổi nick, ví tiền & hạng.", usage: "/profile [member]", ex: "/profile" },
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/avatar", alias: ",avatar", role: "Thành viên", cls: "cb-mem", desc: "Xem và tải ảnh đại diện (Avatar) của thành viên kích thước 4K.", usage: "/avatar [member]", ex: "/avatar @Ban" },
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/banner", alias: ",banner", role: "Thành viên", cls: "cb-mem", desc: "Xem và tải ảnh bìa (Banner) cá nhân kích thước tối đa.", usage: "/banner [member]", ex: "/banner @Ban" },
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/serverinfo", alias: ",serverinfo", role: "Thành viên", cls: "cb-mem", desc: "Xem bảng thông số toàn diện của máy chủ hiện tại.", usage: "/serverinfo", ex: "/serverinfo" },
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/avatarserver", alias: ",avatarserver", role: "Thành viên", cls: "cb-mem", desc: "Xem và tải logo/icon của máy chủ kích thước MAX.", usage: "/avatarserver", ex: "/avatarserver" },
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/bannerserver", alias: ",bannerserver", role: "Thành viên", cls: "cb-mem", desc: "Xem và tải ảnh bìa (Banner) của máy chủ.", usage: "/bannerserver", ex: "/bannerserver" },
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/rolethanhvien", alias: ",rolethanhvien", role: "Thành viên", cls: "cb-mem", desc: "Kiểm tra toàn bộ Role và quyền hạn của một thành viên.", usage: "/rolethanhvien [member]", ex: "/rolethanhvien @Ban" },
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/danhsachrole", alias: ",danhsachrole", role: "Thành viên", cls: "cb-mem", desc: "Thống kê toàn bộ chức vụ (Role) đang có trong server.", usage: "/danhsachrole", ex: "/danhsachrole" },
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/invites", alias: ",invites", role: "Thành viên", cls: "cb-mem", desc: "Kiểm tra số lượt mời thành viên và tiến độ nhận Role thưởng.", usage: "/invites [member]", ex: "/invites" },
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/topinvites", alias: ",topinvites", role: "Thành viên", cls: "cb-mem", desc: "Top 10 thành viên mời nhiều người tham gia server nhất.", usage: "/topinvites", ex: "/topinvites" },
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/toptinnhan", alias: ",toptinnhan", role: "Thành viên", cls: "cb-mem", desc: "Top 10 Chiến Thần gửi nhiều tin nhắn nhất trong server.", usage: "/toptinnhan", ex: "/toptinnhan" },
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/toponline", alias: ",toponline", role: "Thành viên", cls: "cb-mem", desc: "Top 10 thành viên có thời gian Online lâu nhất máy chủ.", usage: "/toponline", ex: "/toponline" },
-        { sub: "Hồ Sơ & Xếp Hạng", name: "/toptuoinick", alias: ",toptuoinick", role: "Thành viên", cls: "cb-mem", desc: "Top 10 tài khoản Discord lâu đời nhất trong máy chủ.", usage: "/toptuoinick", ex: "/toptuoinick" },
+        { sub: "Hồ Sơ & Thông Tin", name: "/profile", alias: ",profile", role: "Thành viên", cls: "cb-mem", desc: "Xem Hồ Sơ Cá Nhân toàn diện: tin nhắn, giờ online, tuổi nick, ví tiền & hạng.", usage: "/profile [member]", ex: "/profile" },
+        { sub: "Hồ Sơ & Thông Tin", name: "/avatar", alias: "/avatar [server]", role: "Thành viên", cls: "cb-mem", desc: "Xem và tải ảnh đại diện 4K của thành viên hoặc Logo máy chủ.", usage: "/avatar [member] [đối_tượng]", ex: "/avatar" },
+        { sub: "Hồ Sơ & Thông Tin", name: "/banner", alias: "/banner [server]", role: "Thành viên", cls: "cb-mem", desc: "Xem và tải ảnh bìa 4K cá nhân hoặc Banner máy chủ.", usage: "/banner [member] [đối_tượng]", ex: "/banner" },
+        { sub: "Hồ Sơ & Thông Tin", name: "/serverinfo", alias: ",serverinfo", role: "Thành viên", cls: "cb-mem", desc: "Xem bảng thông số toàn diện của máy chủ hiện tại.", usage: "/serverinfo", ex: "/serverinfo" },
+        { sub: "Hồ Sơ & Thông Tin", name: "/rolethanhvien", alias: ",rolethanhvien", role: "Thành viên", cls: "cb-mem", desc: "Kiểm tra toàn bộ Role và quyền hạn của một thành viên.", usage: "/rolethanhvien [member]", ex: "/rolethanhvien @Ban" },
+        { sub: "Hồ Sơ & Thông Tin", name: "/danhsachrole", alias: ",danhsachrole", role: "Thành viên", cls: "cb-mem", desc: "Thống kê toàn bộ chức vụ (Role) đang có trong server.", usage: "/danhsachrole", ex: "/danhsachrole" },
+        { sub: "Hồ Sơ & Thông Tin", name: "/invites", alias: ",invites", role: "Thành viên", cls: "cb-mem", desc: "Kiểm tra số lượt mời thành viên và tiến độ nhận Role thưởng.", usage: "/invites [member]", ex: "/invites" },
 
-        { sub: "Tiện Ích & Giải Trí", name: "/phuchoi", alias: ",phuchoi", role: "Thành viên", cls: "cb-mem", desc: "Khôi phục (Snipe) tin nhắn, ảnh và tệp vừa bị xóa trong 10 phút gần nhất.", usage: "/phuchoi", ex: "/phuchoi" },
-        { sub: "Tiện Ích & Giải Trí", name: "/afk", alias: ",afk", role: "Thành viên", cls: "cb-mem", desc: "Bật trạng thái treo máy AFK, tự động nhắn lại lý do khi có người tag bạn.", usage: "/afk [lido]", ex: "/afk Đang đi ăn cơm" },
-        { sub: "Tiện Ích & Giải Trí", name: "/poll", alias: ",poll", role: "Thành viên", cls: "cb-mem", desc: "Tạo bảng thăm dò ý kiến (Bình chọn) nhanh gọn trên kênh.", usage: "/poll <cau_hoi>", ex: "/poll Tối nay chơi game gì?" },
-        { sub: "Tiện Ích & Giải Trí", name: "/xoachat", alias: ",xoachat", role: "Thành viên", cls: "cb-mem", desc: "Tự xóa hàng loạt tin nhắn của chính bạn trong kênh hiện tại (tối đa 1,000 tin).", usage: "/xoachat <soluong>", ex: "/xoachat 20" },
-        { sub: "Tiện Ích & Giải Trí", name: "/phantichtamly", alias: ",phantichtamly", role: "Thành viên", cls: "cb-mem", desc: "Máy quét phân tích phong cách phát ngôn vui nhộn của thành viên.", usage: "/phantichtamly [member]", ex: "/phantichtamly @Ban" },
-        { sub: "Tiện Ích & Giải Trí", name: "/tylethanhcong", alias: ",tylethanhcong", role: "Thành viên", cls: "cb-mem", desc: "Máy tiên tri đo % tỷ lệ thành công cho dự định của bạn.", usage: "/tylethanhcong <y_tuong>", ex: "/tylethanhcong Thi đậu đại học" },
-        { sub: "Tiện Ích & Giải Trí", name: "/danhsachlenh", alias: ",danhsachlenh", role: "Thành viên", cls: "cb-mem", desc: "Hiển thị bảng danh sách lệnh công khai ngay trên Discord.", usage: "/danhsachlenh", ex: "/danhsachlenh" },
-        { sub: "Tiện Ích & Giải Trí", name: "/thembot", alias: ",thembot", role: "Thành viên", cls: "cb-mem", desc: "Lấy đường link mời Bot vào máy chủ Discord của bạn.", usage: "/thembot", ex: "/thembot" },
-        { sub: "Tiện Ích & Giải Trí", name: "/help", alias: ",help", role: "Thành viên", cls: "cb-mem", desc: "Gửi báo lỗi, góp ý tính năng hoặc liên hệ hỗ trợ.", usage: "/help <noidung>", ex: "/help Góp ý thêm game mới" }
+        { sub: "Tiện Ích Hàng Ngày", name: "/phuchoi", alias: ",phuchoi", role: "Thành viên", cls: "cb-mem", desc: "Khôi phục (Snipe) tin nhắn, ảnh và tệp vừa bị xóa trong 10 phút gần nhất.", usage: "/phuchoi", ex: "/phuchoi" },
+        { sub: "Tiện Ích Hàng Ngày", name: "/afk", alias: ",afk", role: "Thành viên", cls: "cb-mem", desc: "Bật trạng thái treo máy AFK, tự động nhắn lại lý do khi có người tag bạn.", usage: "/afk [lido]", ex: "/afk Đang đi ăn cơm" },
+        { sub: "Tiện Ích Hàng Ngày", name: "/clear", alias: "/clear <số>", role: "Thành viên", cls: "cb-mem", desc: "Tự xóa nhanh tin nhắn của chính bạn (Admin có thể xóa cả kênh hoặc theo thành viên).", usage: "/clear <số_lượng> [member]", ex: "/clear 20" },
+        { sub: "Tiện Ích Hàng Ngày", name: "/poll", alias: ",poll", role: "Thành viên", cls: "cb-mem", desc: "Tạo bảng thăm dò ý kiến (Bình chọn) nhanh gọn trên kênh.", usage: "/poll <cau_hoi>", ex: "/poll Tối nay chơi game gì?" },
+        { sub: "Tiện Ích Hàng Ngày", name: "/autoresponder list", alias: "/autoresponder", role: "Thành viên", cls: "cb-mem", desc: "Xem danh sách các từ khóa trả lời tự động kiểu Mimu đang bật trong Server.", usage: "/autoresponder list", ex: "/autoresponder list" },
+        { sub: "Tiện Ích Hàng Ngày", name: "/danhsachlenh", alias: ",danhsachlenh", role: "Thành viên", cls: "cb-mem", desc: "Hiển thị bảng danh sách lệnh công khai đã tinh gọn ngay trên Discord.", usage: "/danhsachlenh", ex: "/danhsachlenh" },
+        { sub: "Tiện Ích Hàng Ngày", name: "/thembot", alias: ",thembot", role: "Thành viên", cls: "cb-mem", desc: "Lấy đường link mời Bot vào máy chủ Discord của bạn.", usage: "/thembot", ex: "/thembot" },
+        { sub: "Tiện Ích Hàng Ngày", name: "/help", alias: ",help", role: "Thành viên", cls: "cb-mem", desc: "Gửi báo lỗi, góp ý tính năng hoặc liên hệ hỗ trợ.", usage: "/help <noidung>", ex: "/help Góp ý thêm game mới" }
       ],
       admin: [
-        { sub: "Cộng Đồng Pro (Bot 1)", name: "/automod setup", alias: "/automod badword", role: "Admin", cls: "cb-adm", desc: "Mở Studio cấu hình AutoMod tương tác: bật/tắt từng lớp lọc spam, link, scam, ghost ping & từ cấm.", usage: "/automod setup", ex: "/automod setup" },
-        { sub: "Cộng Đồng Pro (Bot 1)", name: "/ticket setup", alias: "/ticket setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio thiết lập Ticket: chọn kênh gửi, danh mục, role Staff, tùy chỉnh tiêu đề, màu sắc & ảnh bìa.", usage: "/ticket setup", ex: "/ticket setup" },
-        { sub: "Cộng Đồng Pro (Bot 1)", name: "/tempvoice setup", alias: "/tempvoice off", role: "Admin", cls: "cb-adm", desc: "Mở Studio thiết lập Temp Voice: chọn danh mục, tên phòng, lời chào & bảng điều khiển 8 nút Pro.", usage: "/tempvoice setup", ex: "/tempvoice setup" },
-        { sub: "Cộng Đồng Pro (Bot 1)", name: "/level reward", alias: "/level toggle", role: "Admin", cls: "cb-adm", desc: "Gắn Role thưởng tự động khi thành viên lên cấp hoặc bật/tắt hệ thống XP.", usage: "/level reward <cấp> <role>", ex: "/level reward 10 @VIP" },
-        { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/verify", alias: "/rollback", role: "Chủ Server", cls: "cb-adm", desc: "Tạo cổng xác minh Anti-Raid (/verify) hoặc lùi bản Backup lịch sử (/rollback).", usage: "/verify <kênh> <role>", ex: "/verify #xac-minh @Member" },
-        { sub: "Anti-Nuke & Backup", name: "/antinuke", alias: ",antinuke", role: "Chủ Server", cls: "cb-own", desc: "Mở bảng Dashboard ảnh PNG 20 lớp bảo vệ, bật/tắt module, Lockdown & Quét Lỗ Hổng.", usage: "/antinuke", ex: "/antinuke" },
-        { sub: "Anti-Nuke & Backup", name: "/backup", alias: ",backup", role: "Chủ Server", cls: "cb-own", desc: "Chụp Update Backup (0 API Call), kiểm tra Checksum SHA-256, xuất JSON hoặc Smart Restore.", usage: "/backup <thao_tac>", ex: "/backup update" },
-        { sub: "Anti-Nuke & Backup", name: "/antinuke_audit", alias: ",antinuke_audit", role: "Chủ Server", cls: "cb-own", desc: "Quét lỗ hổng bảo mật toàn Server, chấm điểm 0–100 và chỉ ra bot/role nguy hiểm.", usage: "/antinuke_audit", ex: "/antinuke_audit" },
-        { sub: "Anti-Nuke & Backup", name: "/whitelist", alias: ",whitelist", role: "Chủ Server", cls: "cb-own", desc: "Thêm hoặc xóa người dùng / bot tin cậy khỏi danh sách kiểm soát Anti-Nuke.", usage: "/whitelist <them|xoa|xem> [member]", ex: "/whitelist them @BotTinCay" },
-        { sub: "Anti-Nuke & Backup", name: "/whitelistrole", alias: ",whitelistrole", role: "Chủ Server", cls: "cb-own", desc: "Thêm hoặc xóa Role miễn trừ Anti-Nuke (chỉ áp dụng cho người thật, chặn bot lách).", usage: "/whitelistrole <them|xoa|xem> [role]", ex: "/whitelistrole them @Staff" },
+        { sub: "Studio Cộng Đồng (Bot 1)", name: "/welcome", alias: "Welcome & Leave Studio", role: "Admin", cls: "cb-adm", desc: "Menu Studio gộp trọn bộ Welcome & Leave: chọn kênh, mẫu Mimu, Auto-Role, DM, chỉnh chữ/màu/banner, Test & Bật/Tắt.", usage: "/welcome", ex: "/welcome" },
+        { sub: "Studio Cộng Đồng (Bot 1)", name: "/automod setup", alias: "/automod setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio cấu hình AutoMod tương tác: bật/tắt chống spam, link, scam, ghost ping & từ cấm.", usage: "/automod setup", ex: "/automod setup" },
+        { sub: "Studio Cộng Đồng (Bot 1)", name: "/ticket setup", alias: "/ticket setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio thiết lập Ticket: chọn kênh gửi, danh mục, role Staff, tùy chỉnh tiêu đề, màu sắc & ảnh bìa.", usage: "/ticket setup", ex: "/ticket setup" },
+        { sub: "Studio Cộng Đồng (Bot 1)", name: "/tempvoice setup", alias: "/tempvoice setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio Temp Voice: chọn danh mục, tên phòng, lời chào hài hước & bảng điều khiển 8 nút Pro.", usage: "/tempvoice setup", ex: "/tempvoice setup" },
+        { sub: "Studio Cộng Đồng (Bot 1)", name: "/autoresponder add", alias: "/autoresponder remove", role: "Admin", cls: "cb-adm", desc: "Thêm hoặc xóa từ khóa tự động trả lời kiểu Mimu (hỗ trợ {user}, {mention}, {server}).", usage: "/autoresponder add <từ_khóa> <nội_dung>", ex: "/autoresponder add ip play.server.vn" },
 
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/ban", alias: ",ban", role: "Admin", cls: "cb-adm", desc: "Cấm vĩnh viễn thành viên và dọn sạch lịch sử tin nhắn 7 ngày gần nhất.", usage: "/ban <member> [ly_do]", ex: "/ban @Spammer Phá rối" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/unban", alias: ",unban", role: "Admin", cls: "cb-adm", desc: "Gỡ cấm (Unban) một người dùng khỏi máy chủ theo User ID hoặc tên.", usage: "/unban <id_hoac_ten> [ly_do]", ex: "/unban 123456789012345678" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/kick", alias: ",kick", role: "Admin", cls: "cb-adm", desc: "Đuổi thành viên khỏi server kèm dọn lịch sử chat gần nhất.", usage: "/kick <member> [ly_do]", ex: "/kick @User Vi phạm nội quy" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/mute", alias: ",mute", role: "Admin", cls: "cb-adm", desc: "Cấm ngôn (Timeout) thành viên trong số phút chỉ định.", usage: "/mute <member> <phut> [ly_do]", ex: "/mute @User 30 Spam chat" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/unmute", alias: ",unmute", role: "Admin", cls: "cb-adm", desc: "Gỡ cấm ngôn (xóa Timeout) cho thành viên ngay lập tức.", usage: "/unmute <member> [ly_do]", ex: "/unmute @User" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/canhcao", alias: ",canhcao", role: "Admin", cls: "cb-adm", desc: "Ghi nhận cảnh cáo thành viên vào hồ sơ kỷ luật của Server.", usage: "/canhcao <member> <ly_do>", ex: "/canhcao @User Nói tục" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/danhsachcanhcao", alias: ",danhsachcanhcao", role: "Admin", cls: "cb-adm", desc: "Xem lịch sử cảnh cáo của một thành viên hoặc toàn bộ Server.", usage: "/danhsachcanhcao [member]", ex: "/danhsachcanhcao" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/xoacanhcao", alias: ",xoacanhcao", role: "Admin", cls: "cb-adm", desc: "Xóa 1 lần cảnh cáo theo số thứ tự hoặc xóa trắng cảnh cáo của thành viên.", usage: "/xoacanhcao <member> [stt]", ex: "/xoacanhcao @User 1" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/lock", alias: ",lock", role: "Admin", cls: "cb-adm", desc: "Khóa kênh chat không cho thành viên gửi tin nhắn.", usage: "/lock [channel] [ly_do]", ex: "/lock #general Bảo trì" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/unlock", alias: ",unlock", role: "Admin", cls: "cb-adm", desc: "Mở khóa lại kênh chat để mọi người nhắn tin bình thường.", usage: "/unlock [channel]", ex: "/unlock #general" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/xoatinnhan", alias: ",xoatinnhan", role: "Admin", cls: "cb-adm", desc: "Xóa nhanh hàng loạt tin nhắn trong kênh hiện tại (tối đa 1,000 tin).", usage: "/xoatinnhan <soluong>", ex: "/xoatinnhan 50" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/xoachatnguoidung", alias: ",xoachatnguoidung", role: "Admin", cls: "cb-adm", desc: "Xóa hàng loạt tin nhắn của riêng một thành viên trong kênh.", usage: "/xoachatnguoidung <member> <soluong>", ex: "/xoachatnguoidung @User 100" },
+        { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/antinuke", alias: ",antinuke", role: "Chủ Server", cls: "cb-own", desc: "Mở bảng Dashboard ảnh PNG 20 lớp bảo vệ, bật/tắt module, Lockdown & Quét Lỗ Hổng.", usage: "/antinuke", ex: "/antinuke" },
+        { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/backup", alias: ",backup", role: "Chủ Server", cls: "cb-own", desc: "Chụp Update Backup (0 API Call), kiểm tra Checksum SHA-256, xuất JSON hoặc Smart Restore.", usage: "/backup <thao_tac>", ex: "/backup update" },
+        { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/rollback", alias: "/verify", role: "Chủ Server", cls: "cb-own", desc: "Lùi về 1 trong 3 bản Snapshot lịch sử (/rollback) hoặc tạo cổng xác minh Anti-Raid (/verify).", usage: "/rollback", ex: "/rollback" },
+        { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/whitelist", alias: ",whitelist", role: "Chủ Server", cls: "cb-own", desc: "Quản lý Whitelist 3 tầng (mod/admin/owner) cho cả thành viên, bot và Role miễn trừ.", usage: "/whitelist <them|xoa|xem> [member|role]", ex: "/whitelist them @BotTinCay" },
+        { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/antinuke_audit", alias: ",audit", role: "Chủ Server", cls: "cb-own", desc: "Quét lỗ hổng bảo mật toàn Server, chấm điểm 0–100 và chỉ ra bot/role nguy hiểm.", usage: "/antinuke_audit", ex: "/antinuke_audit" },
 
-        { sub: "Cấu Hình Server", name: "/setnhatky", alias: ",setnhatky", role: "Admin", cls: "cb-adm", desc: "Đặt kênh Nhật Ký Server (ghi nhận sửa/xóa tin nhắn, voice, role, ban/kick...).", usage: "/setnhatky <channel>", ex: "/setnhatky #mod-log" },
-        { sub: "Cấu Hình Server", name: "/tatnhatky", alias: ",tatnhatky", role: "Admin", cls: "cb-adm", desc: "Tắt tính năng ghi Nhật Ký Server.", usage: "/tatnhatky", ex: "/tatnhatky" },
-        { sub: "Cấu Hình Server", name: "/setkenh", alias: ",setkenh", role: "Admin", cls: "cb-adm", desc: "Cài đặt kênh gửi lời chào mừng khi có thành viên mới vào Server.", usage: "/setkenh <channel>", ex: "/setkenh #welcome" },
-        { sub: "Cấu Hình Server", name: "/xoakenh", alias: ",xoakenh", role: "Admin", cls: "cb-adm", desc: "Tắt tính năng gửi thông báo chào mừng thành viên mới.", usage: "/xoakenh", ex: "/xoakenh" },
-        { sub: "Cấu Hình Server", name: "/setkenhanti", alias: ",setkenhanti", role: "Admin", cls: "cb-adm", desc: "Đặt kênh bẫy chống Bot Spam (tài khoản nào nhắn vào kênh này sẽ tự động bị Kick).", usage: "/setkenhanti <channel>", ex: "/setkenhanti #do-not-chat" },
-        { sub: "Cấu Hình Server", name: "/tatkenhanti", alias: ",tatkenhanti", role: "Admin", cls: "cb-adm", desc: "Tắt kênh bẫy chống Bot Spam.", usage: "/tatkenhanti", ex: "/tatkenhanti" },
-        { sub: "Cấu Hình Server", name: "/camlenh", alias: ",camlenh", role: "Admin", cls: "cb-adm", desc: "Cấm hoặc mở khóa một lệnh bất kỳ trong máy chủ (Admin vẫn dùng được).", usage: "/camlenh <cam|mo|xem> [ten_lenh]", ex: "/camlenh cam taixiu" },
-        { sub: "Cấu Hình Server", name: "/molenh", alias: ",molenh", role: "Admin", cls: "cb-adm", desc: "Mở khóa nhanh một lệnh đang bị cấm trong máy chủ.", usage: "/molenh <ten_lenh>", ex: "/molenh taixiu" },
-        { sub: "Cấu Hình Server", name: "/setinviterole", alias: ",setinviterole", role: "Admin", cls: "cb-adm", desc: "Cài mốc thưởng Role tự động khi thành viên mời đủ số người tham gia.", usage: "/setinviterole <role> <so_luong>", ex: "/setinviterole @VIP 5" },
-        { sub: "Cấu Hình Server", name: "/xoainviterole", alias: ",xoainviterole", role: "Admin", cls: "cb-adm", desc: "Xóa mốc thưởng Role theo lượt mời.", usage: "/xoainviterole <role>", ex: "/xoainviterole @VIP" },
-        { sub: "Cấu Hình Server", name: "/addadmin", alias: ",addadmin", role: "Chủ Server", cls: "cb-own", desc: "Cấp quyền Quản trị viên Bot cho một thành viên trong Server này.", usage: "/addadmin <member>", ex: "/addadmin @Mod" },
-        { sub: "Cấu Hình Server", name: "/uotadmin", alias: ",uotadmin", role: "Chủ Server", cls: "cb-own", desc: "Thu hồi quyền Quản trị viên Bot của thành viên trong Server.", usage: "/uotadmin <member>", ex: "/uotadmin @Mod" },
-        { sub: "Cấu Hình Server", name: "/thongkeserver", alias: ",thongkeserver", role: "Admin", cls: "cb-adm", desc: "Thiết lập kênh Voice tự động đếm tổng Thành viên & Bot realtime.", usage: "/thongkeserver <thao_tac>", ex: "/thongkeserver bat" },
-        { sub: "Cấu Hình Server", name: "/quyenbot", alias: ",quyenbot", role: "Admin", cls: "cb-adm", desc: "Kiểm tra toàn bộ quyền hạn và vị trí Role hiện tại của Bot trong Server.", usage: "/quyenbot", ex: "/quyenbot" },
-        { sub: "Cấu Hình Server", name: "/danhsachlenhadmin", alias: ",danhsachlenhadmin", role: "Admin", cls: "cb-adm", desc: "Xem bảng tổng hợp lệnh Quản trị viên ngay trên Discord.", usage: "/danhsachlenhadmin", ex: "/danhsachlenhadmin" },
+        { sub: "Kỷ Luật & Dọn Dẹp", name: "/warn", alias: "/warn add|list|clear", role: "Admin", cls: "cb-adm", desc: "Cảnh cáo thành viên vi phạm, xem lịch sử cảnh cáo hoặc xóa cảnh cáo.", usage: "/warn add <member> <lý_do>", ex: "/warn add @User Spam" },
+        { sub: "Kỷ Luật & Dọn Dẹp", name: "/kick", alias: "/ban /unban", role: "Admin", cls: "cb-adm", desc: "Đuổi (Kick), cấm vĩnh viễn (Ban) hoặc gỡ cấm (Unban) thành viên vi phạm.", usage: "/ban <member> [lý_do]", ex: "/ban @Spammer Phá rối" },
+        { sub: "Kỷ Luật & Dọn Dẹp", name: "/mute", alias: "/unmute", role: "Admin", cls: "cb-adm", desc: "Cấm ngôn (Timeout) thành viên theo thời gian hoặc gỡ cấm ngôn.", usage: "/mute <member> <phút>", ex: "/mute @User 10" },
+        { sub: "Kỷ Luật & Dọn Dẹp", name: "/lock", alias: "/unlock", role: "Admin", cls: "cb-adm", desc: "Khóa hoặc mở khóa kênh chat hiện tại.", usage: "/lock", ex: "/lock" },
+        { sub: "Kỷ Luật & Dọn Dẹp", name: "/clear", alias: "/clear <số> [member]", role: "Admin", cls: "cb-adm", desc: "Xóa hàng loạt tin nhắn trong kênh hoặc lọc xóa riêng theo một thành viên.", usage: "/clear <số_lượng> [member]", ex: "/clear 50" },
 
-        { sub: "Sự Kiện & Tiện Ích Admin", name: "/giveaway", alias: ",giveaway", role: "Admin", cls: "cb-adm", desc: "Tạo sự kiện Giveaway bốc thăm tự động kèm điều kiện Role & đếm ngược.", usage: "/giveaway <thoi_gian> <giai_thuong> [so_nguoi]", ex: "/giveaway 1h Nitro Classic 1" },
-        { sub: "Sự Kiện & Tiện Ích Admin", name: "/rerollgiveaway", alias: ",rerollgiveaway", role: "Admin", cls: "cb-adm", desc: "Quay chọn lại người trúng giải cho Giveaway đã kết thúc.", usage: "/rerollgiveaway <id_tin_nhan> [so_luong]", ex: "/rerollgiveaway 123456789 1" },
-        { sub: "Sự Kiện & Tiện Ích Admin", name: "/minichat", alias: ",minichat", role: "Admin", cls: "cb-adm", desc: "Tổ chức sự kiện Đua Top Chat tự động và tự trao Role thưởng.", usage: "/minichat <bat_dau> <thoi_luong> <giai_thuong>", ex: "/minichat 5m 1h 500k" },
-        { sub: "Sự Kiện & Tiện Ích Admin", name: "/componentsv2", alias: ",componentsv2", role: "Admin", cls: "cb-adm", desc: "Mở Component Studio thiết kế bảng thông báo nhiều tầng Components V2.", usage: "/componentsv2 [kenh]", ex: "/componentsv2 #thong-bao" },
-        { sub: "Sự Kiện & Tiện Ích Admin", name: "/pickrole", alias: ",pickrole", role: "Admin", cls: "cb-adm", desc: "Tạo bảng chọn Role tự động bằng icon reaction hiện đại.", usage: "/pickrole <tieu_de> [kenh]", ex: "/pickrole Chọn Vai Trò #roles" },
-        { sub: "Sự Kiện & Tiện Ích Admin", name: "/autoquest", alias: ",autoquest", role: "Admin", cls: "cb-adm", desc: "Mở bảng điều khiển UI Auto Quest Discord tại kênh chỉ định.", usage: "/autoquest [kenh]", ex: "/autoquest #auto-quest" },
-        { sub: "Sự Kiện & Tiện Ích Admin", name: "/badgespoofer", alias: ",badgespoofer", role: "Admin", cls: "cb-adm", desc: "Thiết lập bảng điều khiển quản lý Huy Hiệu Discord (Game Time & Variety).", usage: "/badgespoofer [kenh]", ex: "/badgespoofer #huy-hieu" }
+        { sub: "Cấu Hình & Sự Kiện", name: "/nhatky", alias: "/kenhbay", role: "Admin", cls: "cb-adm", desc: "Bật/tắt Nhật Ký Server (/nhatky) hoặc Kênh Bẫy chống bot spam (/kenhbay).", usage: "/nhatky bat #log", ex: "/nhatky bat #server-log" },
+        { sub: "Cấu Hình & Sự Kiện", name: "/botadmin", alias: "/botadmin add|remove|list", role: "Chủ Server", cls: "cb-own", desc: "Cấp quyền, thu hồi hoặc xem danh sách Ban Quản Trị Bot trong Server.", usage: "/botadmin list", ex: "/botadmin list" },
+        { sub: "Cấu Hình & Sự Kiện", name: "/inviterole", alias: "/inviterole set|remove|list", role: "Admin", cls: "cb-adm", desc: "Cài đặt, xóa hoặc xem các mốc thưởng Role tự động theo lượt mời.", usage: "/inviterole set <số> <role>", ex: "/inviterole set 5 @VIP" },
+        { sub: "Cấu Hình & Sự Kiện", name: "/pickrole", alias: "/pickrole tao|xoa", role: "Admin", cls: "cb-adm", desc: "Tạo hoặc gỡ bảng Pick Role UI hiện đại cho thành viên tự nhận Role.", usage: "/pickrole tao", ex: "/pickrole tao" },
+        { sub: "Cấu Hình & Sự Kiện", name: "/componentsv2", alias: "/camlenh /thongkeserver", role: "Admin", cls: "cb-adm", desc: "Tạo thông báo Components V2, khóa/mở lệnh (/camlenh), thống kê kênh voice (/thongkeserver).", usage: "/componentsv2", ex: "/componentsv2" },
+        { sub: "Cấu Hình & Sự Kiện", name: "/giveaway", alias: "/rerollgiveaway /minichat", role: "Admin", cls: "cb-adm", desc: "Tạo Giveaway bốc thăm trúng thưởng, quay lại giải hoặc mở sự kiện Đua Top Chat.", usage: "/giveaway", ex: "/giveaway" }
       ]
     };
 
@@ -2630,7 +2597,7 @@
       { id: "overview", label: "Tổng Quan Server", desc: "Thống kê & biểu đồ" },
       { id: "antinuke", label: "Anti-Nuke & Whitelist", desc: "20 lớp bảo vệ, Whitelist 3 tầng, Verify Gate" },
       { id: "backup", label: "Backup & An Ninh", desc: "Smart Backup, Rollback 3 mốc, Audit" },
-      { id: "community", label: "Cộng Đồng Pro", desc: "AutoMod, Leveling, Ticket, Temp Voice" },
+      { id: "community", label: "Cộng Đồng Pro", desc: "AutoMod, Ticket, Temp Voice, Auto-Responder" },
       { id: "welcome", label: "Welcome & Leave", desc: "Chào mừng kiểu Mimu & Auto-Role" },
       { id: "settings", label: "Cài Đặt Server", desc: "Kênh log, stats, admin, cấm lệnh" },
       { id: "moderation", label: "Quản Trị & Kỷ Luật", desc: "Kick, Ban, Mute, Purge" },
