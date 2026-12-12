@@ -1218,12 +1218,12 @@
           </div>
         </div>
 
-        <!-- TAB 3.2: CỘNG ĐỒNG PRO (AUTOMOD, LEVELING, TICKET, TEMP VOICE, SHOP) -->
+        <!-- TAB 3.2: CỘNG ĐỒNG PRO (AUTOMOD, LEVELING, TICKET, TEMP VOICE) -->
         <div id="tab-community" class="hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
             <div>
               <h2 style="font-size:1.5rem;font-weight:800;">Cộng Đồng Pro Max</h2>
-              <p style="color:var(--muted);font-size:0.88rem;">AutoMod cấp thành viên, Leveling + Rank Card PNG, Ticket System, Temp Voice &amp; Shop đổi Role.</p>
+              <p style="color:var(--muted);font-size:0.88rem;">AutoMod cấp thành viên, Leveling + Rank Card PNG, Ticket System &amp; Temp Voice 8 nút Pro.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button id="btnToggleLeveling" class="btn btn-dark btn-rect" onclick="execCmd('toggle_leveling', true)">Leveling / XP: ON</button>
@@ -1266,16 +1266,6 @@
             </div>
           </div>
 
-          <div class="panel-card" style="margin-top:16px;">
-            <h3><span><i data-lucide="shopping-bag" class="lucide-ic"></i> Cửa Hàng Role (Server Shop Economy)</span></h3>
-            <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">Cho phép thành viên dùng tiền cày Minigame mua Role màu / VIP bằng lệnh <code>/shop list</code> &amp; <code>/shop buy</code>.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-              <select id="shopRoleSelect" class="input" style="flex:1;min-width:160px;"></select>
-              <input id="shopPriceInput" type="number" class="input" style="width:140px;" placeholder="Giá xu (VD: 5000)" value="5000" />
-              <button class="btn btn-gold btn-rect" onclick="addShopItem()">+ Thêm Vào Shop</button>
-            </div>
-            <div id="shopItemsList" class="chip-list"></div>
-          </div>
         </div>
 
         <!-- TAB DOCS & FAQ -->
@@ -1285,7 +1275,7 @@
           <div class="panel-card">
             <h3><span>1. Kiến trúc 2 Bot độc lập (Dual-Bot)</span></h3>
             <p style="font-size:0.86rem;color:var(--muted);line-height:1.7;">
-              • <strong>Bot 1 (Cộng Đồng):</strong> Chạy Welcome/Leave, AutoMod, Leveling, Ticket, Temp Voice, Shop, Minigames, Giveaway.<br>
+              • <strong>Bot 1 (Cộng Đồng):</strong> Chạy Welcome/Leave, AutoMod, Leveling, Ticket, Temp Voice, Minigames, Giveaway.<br>
               • <strong>Bot 2 (Anti-Nuke Riêng):</strong> Tách riêng host để đạt tốc độ phản xạ ban &lt;1ms nội bộ, không bị ảnh hưởng khi member chơi game hay chạy Quest.<br>
               • Bạn có thể cài <strong>chỉ Bot 1</strong>, <strong>chỉ Bot 2</strong> hoặc <strong>cả 2 Bot</strong> — Web Dashboard tự động hợp nhất dữ liệu theo thời gian thực.
             </p>
@@ -1294,7 +1284,7 @@
             <h3><span>2. Câu hỏi thường gặp (Troubleshooting)</span></h3>
             <div style="font-size:0.86rem;color:var(--muted);line-height:1.8;">
               <div>• <strong>Tại sao Bot Anti-Nuke không ban được kẻ phá hoại?</strong> → Vào <em>Cài đặt Server → Vai trò</em> và kéo Role của Bot 2 lên <strong>vị trí Top 1</strong>.</div>
-              <div>• <strong>Tại sao Shop / Welcome Auto-Role không cấp được Role?</strong> → Role của Bot 1 phải nằm <strong>cao hơn</strong> Role thưởng cần cấp.</div>
+              <div>• <strong>Tại sao Level Reward / Welcome Auto-Role không cấp được Role?</strong> → Role của Bot 1 phải nằm <strong>cao hơn</strong> Role thưởng cần cấp.</div>
               <div>• <strong>Làm sao mở bảng điều khiển nhanh trên Web?</strong> → Nhấn <code>Ctrl + K</code> ở bất kỳ đâu trong Dashboard để nhảy nhanh giữa các mục.</div>
             </div>
           </div>
@@ -1734,9 +1724,8 @@
     // DANH SÁCH LỆNH ĐẦY ĐỦ (CHỈ GỒM DANHSACHLENH + LENHADMIN, GIẤU HOÀN TOÀN LỆNH OWNER)
     const COMMANDS_DB = {
       member: [
-        { sub: "Leveling & Shop (Mới)", name: "/level rank", alias: "/level rank", role: "Thành viên", cls: "cb-mem", desc: "Xem thẻ Rank Card PNG, XP và thứ hạng tương tác của bạn.", usage: "/level rank [member]", ex: "/level rank" },
-        { sub: "Leveling & Shop (Mới)", name: "/level top", alias: "/level top", role: "Thành viên", cls: "cb-mem", desc: "Bảng xếp hạng Top 10 thành viên năng nổ nhất Server.", usage: "/level top", ex: "/level top" },
-        { sub: "Leveling & Shop (Mới)", name: "/shop list", alias: "/shop buy", role: "Thành viên", cls: "cb-mem", desc: "Xem và mua Role thưởng bằng xu Minigame tại cửa hàng Server.", usage: "/shop buy <số>", ex: "/shop buy 1" },
+        { sub: "Leveling & XP (Mới)", name: "/level rank", alias: "/level rank", role: "Thành viên", cls: "cb-mem", desc: "Xem thẻ Rank Card PNG, XP và thứ hạng tương tác của bạn.", usage: "/level rank [member]", ex: "/level rank" },
+        { sub: "Leveling & XP (Mới)", name: "/level top", alias: "/level top", role: "Thành viên", cls: "cb-mem", desc: "Bảng xếp hạng Top 10 thành viên năng nổ nhất Server.", usage: "/level top", ex: "/level top" },
         { sub: "Minigames & Kinh Tế", name: "/taixiu", alias: ",taixiu", role: "Thành viên", cls: "cb-mem", desc: "Mở sòng Tài Xỉu Hoàng Gia (60 giây/phiên) có đặt cược bằng nút bấm.", usage: "/taixiu", ex: "/taixiu" },
         { sub: "Minigames & Kinh Tế", name: "/baucua", alias: ",baucua", role: "Thành viên", cls: "cb-mem", desc: "Mở sòng Bầu Cua Phú Quý 6 cửa trực quan ngay trên kênh chat.", usage: "/baucua", ex: "/baucua" },
         { sub: "Minigames & Kinh Tế", name: "/chungkhoan", alias: ",chungkhoan", role: "Thành viên", cls: "cb-mem", desc: "Mở sàn Chứng Khoán có biểu đồ PNG cập nhật mỗi 6 giây, hỗ trợ Long/Short đòn bẩy.", usage: "/chungkhoan", ex: "/chungkhoan" },
@@ -1770,10 +1759,10 @@
         { sub: "Tiện Ích & Giải Trí", name: "/help", alias: ",help", role: "Thành viên", cls: "cb-mem", desc: "Gửi báo lỗi, góp ý tính năng hoặc liên hệ hỗ trợ.", usage: "/help <noidung>", ex: "/help Góp ý thêm game mới" }
       ],
       admin: [
-        { sub: "Cộng Đồng Pro (Bot 1)", name: "/automod toggle", alias: "/automod badword", role: "Admin", cls: "cb-adm", desc: "Bật/tắt AutoMod chống spam link, scam, ghost ping và thêm từ cấm.", usage: "/automod toggle", ex: "/automod toggle" },
-        { sub: "Cộng Đồng Pro (Bot 1)", name: "/ticket panel", alias: "/ticket panel", role: "Admin", cls: "cb-adm", desc: "Gửi bảng mở Ticket hỗ trợ kèm nút Claim & xuất file Transcript.", usage: "/ticket panel [danh_muc]", ex: "/ticket panel" },
-        { sub: "Cộng Đồng Pro (Bot 1)", name: "/tempvoice setup", alias: "/tempvoice off", role: "Admin", cls: "cb-adm", desc: "Tạo kênh Join-to-Create tự động sinh phòng thoại riêng cho member.", usage: "/tempvoice setup", ex: "/tempvoice setup" },
-        { sub: "Cộng Đồng Pro (Bot 1)", name: "/shop add", alias: "/level reward", role: "Admin", cls: "cb-adm", desc: "Thêm Role bán trong Shop xu hoặc gắn Role thưởng khi lên Level.", usage: "/shop add <role> <giá>", ex: "/shop add @VIP 5000" },
+        { sub: "Cộng Đồng Pro (Bot 1)", name: "/automod setup", alias: "/automod badword", role: "Admin", cls: "cb-adm", desc: "Mở Studio cấu hình AutoMod tương tác: bật/tắt từng lớp lọc spam, link, scam, ghost ping & từ cấm.", usage: "/automod setup", ex: "/automod setup" },
+        { sub: "Cộng Đồng Pro (Bot 1)", name: "/ticket setup", alias: "/ticket setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio thiết lập Ticket: chọn kênh gửi, danh mục, role Staff, tùy chỉnh tiêu đề, màu sắc & ảnh bìa.", usage: "/ticket setup", ex: "/ticket setup" },
+        { sub: "Cộng Đồng Pro (Bot 1)", name: "/tempvoice setup", alias: "/tempvoice off", role: "Admin", cls: "cb-adm", desc: "Mở Studio thiết lập Temp Voice: chọn danh mục, tên phòng, lời chào & bảng điều khiển 8 nút Pro.", usage: "/tempvoice setup", ex: "/tempvoice setup" },
+        { sub: "Cộng Đồng Pro (Bot 1)", name: "/level reward", alias: "/level toggle", role: "Admin", cls: "cb-adm", desc: "Gắn Role thưởng tự động khi thành viên lên cấp hoặc bật/tắt hệ thống XP.", usage: "/level reward <cấp> <role>", ex: "/level reward 10 @VIP" },
         { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/verify", alias: "/rollback", role: "Chủ Server", cls: "cb-adm", desc: "Tạo cổng xác minh Anti-Raid (/verify) hoặc lùi bản Backup lịch sử (/rollback).", usage: "/verify <kênh> <role>", ex: "/verify #xac-minh @Member" },
         { sub: "Anti-Nuke & Backup", name: "/antinuke", alias: ",antinuke", role: "Chủ Server", cls: "cb-own", desc: "Mở bảng Dashboard ảnh PNG 20 lớp bảo vệ, bật/tắt module, Lockdown & Quét Lỗ Hổng.", usage: "/antinuke", ex: "/antinuke" },
         { sub: "Anti-Nuke & Backup", name: "/backup", alias: ",backup", role: "Chủ Server", cls: "cb-own", desc: "Chụp Update Backup (0 API Call), kiểm tra Checksum SHA-256, xuất JSON hoặc Smart Restore.", usage: "/backup <thao_tac>", ex: "/backup update" },
@@ -2484,11 +2473,6 @@
       if ($("btnToggleLeveling")) $("btnToggleLeveling").textContent = g.leveling_enabled !== false ? "Leveling / XP: ON" : "Leveling / XP: OFF";
       if ($("btnToggleQuestTools")) $("btnToggleQuestTools").textContent = g.allow_quest_tools !== false ? "Quest & Badge: ON" : "Quest & Badge: OFF";
       if ($("tvStatusTxt")) $("tvStatusTxt").textContent = g.tempvoice_hub_id ? `Đang bật (ID kênh gốc: ${g.tempvoice_hub_id})` : "Tự tạo phòng thoại riêng khi member vào kênh gốc và tự xóa khi trống.";
-      if ($("shopItemsList")) {
-        $("shopItemsList").innerHTML = (g.shop_items || []).map((it) => `
-          <span class="tag-chip">@${it.role_name || it.role_id} • ${Number(it.price || 0).toLocaleString("vi-VN")} xu <button onclick="execCmd('shop_remove_item', true, {role_id:'${it.role_id}'})">✕</button></span>
-        `).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa có Role nào trong cửa hàng.</span>`;
-      }
 
       $("wlRolesList").innerHTML = (g.whitelist_roles || []).map((r) => `
         <span class="tag-chip">🎭 ${r.name} <button onclick="execCmd('antinuke_wlrole_remove', true, {role_id:'${r.id}'})">✕</button></span>
@@ -2513,7 +2497,6 @@
       $("wlcAutoRole").value = g.welcome_auto_role_id || "";
       $("invRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
       if ($("verifyRoleSelect")) $("verifyRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
-      if ($("shopRoleSelect")) $("shopRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
 
       // Welcome & Leave form sync
       $("wlcEnabled").checked = !!g.welcome_enabled;
@@ -2633,7 +2616,6 @@
       });
     }
     function sendTicketPanel() { execCmd("send_ticket_panel", true, { channel_id: $("ticketChSelect").value }); }
-    function addShopItem() { execCmd("shop_add_item", true, { role_id: $("shopRoleSelect").value, price: Number($("shopPriceInput").value || 5000) }); }
 
     let dirtySection = null;
     function markDirty(sec) { dirtySection = sec; $("floatingSaveBar")?.classList.add("show"); }
@@ -2648,7 +2630,7 @@
       { id: "overview", label: "Tổng Quan Server", desc: "Thống kê & biểu đồ" },
       { id: "antinuke", label: "Anti-Nuke & Whitelist", desc: "20 lớp bảo vệ, Whitelist 3 tầng, Verify Gate" },
       { id: "backup", label: "Backup & An Ninh", desc: "Smart Backup, Rollback 3 mốc, Audit" },
-      { id: "community", label: "Cộng Đồng Pro", desc: "AutoMod, Leveling, Ticket, Temp Voice, Shop" },
+      { id: "community", label: "Cộng Đồng Pro", desc: "AutoMod, Leveling, Ticket, Temp Voice" },
       { id: "welcome", label: "Welcome & Leave", desc: "Chào mừng kiểu Mimu & Auto-Role" },
       { id: "settings", label: "Cài Đặt Server", desc: "Kênh log, stats, admin, cấm lệnh" },
       { id: "moderation", label: "Quản Trị & Kỷ Luật", desc: "Kick, Ban, Mute, Purge" },
