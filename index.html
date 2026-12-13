@@ -1035,7 +1035,6 @@
         <button class="side-item" data-tab="settings" onclick="switchTab('settings', this)"><span class="side-item-inner"><i data-lucide="sliders-horizontal" class="lucide-ic"></i> Cài Đặt Server</span></button>
         <button class="side-item" data-tab="moderation" onclick="switchTab('moderation', this)"><span class="side-item-inner"><i data-lucide="gavel" class="lucide-ic"></i> Quản Trị &amp; Kỷ Luật</span></button>
         <button class="side-item" data-tab="messages" onclick="switchTab('messages', this)"><span class="side-item-inner"><i data-lucide="megaphone" class="lucide-ic"></i> Tin Nhắn, Poll &amp; GA</span></button>
-        <button class="side-item" data-tab="leaderboard" onclick="switchTab('leaderboard', this)"><span class="side-item-inner"><i data-lucide="trophy" class="lucide-ic"></i> Top Đại Gia</span></button>
         <button class="side-item" data-tab="docs" onclick="switchTab('docs', this)"><span class="side-item-inner"><i data-lucide="book-open" class="lucide-ic"></i> Hướng Dẫn &amp; FAQ</span></button>
       </div>
 
@@ -1218,12 +1217,12 @@
           </div>
         </div>
 
-        <!-- TAB 3.2: CỘNG ĐỒNG PRO (AUTOMOD, TICKET, TEMP VOICE, AUTO-RESPONDER) -->
+        <!-- TAB 3.2: CỘNG ĐỒNG PRO (AUTOMOD, TICKET PRO, AUTO-RESPONDER, TEMP VOICE, PICK ROLE) -->
         <div id="tab-community" class="hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
             <div>
-              <h2 style="font-size:1.5rem;font-weight:800;">Cộng Đồng Pro Max</h2>
-              <p style="color:var(--muted);font-size:0.88rem;">AutoMod cấp thành viên, Ticket System, Temp Voice 8 nút Pro &amp; Auto-Responder kiểu Mimu.</p>
+              <h2 style="font-size:1.5rem;font-weight:800;">✨ Studio Cộng Đồng Pro Max</h2>
+              <p style="color:var(--muted);font-size:0.88rem;">Điều khiển 100% tính năng Cộng Đồng trực tiếp trên Web: AutoMod, Ticket Đa Role &amp; Custom Nút, Auto-Responder, Temp Voice &amp; Pick Role.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button id="btnToggleLeveling" class="btn btn-dark btn-rect" onclick="execCmd('toggle_leveling', true)">Leveling / XP: ON</button>
@@ -1231,6 +1230,7 @@
             </div>
           </div>
 
+          <!-- AUTOMOD -->
           <div class="panel-card">
             <h3><span><i data-lucide="shield-ban" class="lucide-ic"></i> AutoMod Cấp Thành Viên (Chống Spam &amp; Link Scam)</span></h3>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px;">
@@ -1243,29 +1243,156 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <input id="amBadWords" class="input" style="flex:1;min-width:200px;" placeholder="Danh sách từ cấm (cách nhau bằng dấu phẩy)..." oninput="markDirty('community')" />
-              <button class="btn btn-gold btn-rect" onclick="saveAutomodConfig()">Lưu AutoMod</button>
+              <button class="btn btn-gold btn-rect" onclick="saveAutomodConfig()">💾 Lưu AutoMod</button>
             </div>
           </div>
 
+          <!-- TICKET STUDIO PRO (MULTI-ROLE + CUSTOM BUTTONS) -->
+          <div class="panel-card">
+            <h3>
+              <span><i data-lucide="ticket" class="lucide-ic"></i> Ticket Studio Pro — Đa Role Support &amp; Tùy Chỉnh Nút Bấm</span>
+              <span id="tkBtnCountBadge" style="font-size:0.78rem;color:var(--gold);">3/5 nút</span>
+            </h3>
+            <div class="two-col" style="margin-bottom:12px;">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div>
+                    <label style="font-size:0.76rem;color:var(--muted);">📌 Kênh gửi bảng Ticket</label>
+                    <select id="ticketChSelect" class="input" style="margin-top:4px;"></select>
+                  </div>
+                  <div>
+                    <label style="font-size:0.76rem;color:var(--muted);">📁 Danh mục (Category) mở Ticket</label>
+                    <select id="ticketCatSelect" class="input" style="margin-top:4px;"></select>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 100px;gap:8px;">
+                  <div>
+                    <label style="font-size:0.76rem;color:var(--muted);">Tiêu đề bảng Ticket</label>
+                    <input id="tkTitleInput" class="input" style="margin-top:4px;" placeholder="🎫 TRUNG TÂM HỖ TRỢ & TICKET" />
+                  </div>
+                  <div>
+                    <label style="font-size:0.76rem;color:var(--muted);">Màu viền</label>
+                    <input id="tkColorInput" type="color" class="input" style="margin-top:4px;height:40px;padding:4px;" value="#5865f2" />
+                  </div>
+                </div>
+                <div>
+                  <label style="font-size:0.76rem;color:var(--muted);">Mô tả hướng dẫn</label>
+                  <textarea id="tkDescInput" class="input" rows="2" style="margin-top:4px;" placeholder="Bấm nút bên dưới để mở kênh Ticket riêng tư với BQT..."></textarea>
+                </div>
+                <div>
+                  <label style="font-size:0.76rem;color:var(--muted);">Link ảnh / GIF Banner Ticket (tùy chọn)</label>
+                  <input id="tkBannerInput" class="input" style="margin-top:4px;" placeholder="https://..." />
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div style="background:#0c0e14;border:1px solid var(--border);border-radius:12px;padding:12px;">
+                  <div style="font-size:0.8rem;font-weight:700;margin-bottom:8px;">🛡️ Các Role Support được xem &amp; tiếp nhận Ticket (Chọn nhiều Role)</div>
+                  <div style="display:flex;gap:8px;">
+                    <select id="tkSupportRolePicker" class="input"></select>
+                    <button class="btn btn-dark btn-rect" onclick="addTicketRoleDraft()">+ Thêm Role</button>
+                  </div>
+                  <div id="tkSupportRolesChips" class="chip-list"></div>
+                </div>
+
+                <div style="background:#0c0e14;border:1px solid var(--border);border-radius:12px;padding:12px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <span style="font-size:0.8rem;font-weight:700;">🔘 Quản Lý Nút Bấm Mở Ticket (Tối đa 5 nút)</span>
+                    <button class="btn btn-dark btn-rect" style="padding:3px 9px;font-size:0.73rem;" onclick="resetTicketButtonsDraft()">🔄 Mặc định 3 nút</button>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 78px 98px auto;gap:6px;margin-bottom:8px;">
+                    <input id="tkNewBtnLabel" class="input" placeholder="Tên nút (VD: Mua VIP)" />
+                    <input id="tkNewBtnEmoji" class="input" placeholder="Emoji 💎" />
+                    <select id="tkNewBtnStyle" class="input">
+                      <option value="primary">🟦 Xanh</option>
+                      <option value="success">🟩 Lá</option>
+                      <option value="danger">🟥 Đỏ</option>
+                      <option value="secondary">⬜ Xám</option>
+                    </select>
+                    <button class="btn btn-gold btn-rect" onclick="addTicketButtonDraft()">+ Nút</button>
+                  </div>
+                  <div id="tkButtonsChips" class="chip-list"></div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-dark btn-rect" onclick="saveTicketStudio(false)">💾 Lưu Cấu Hình Ticket</button>
+              <button class="btn btn-gold btn-rect" onclick="saveTicketStudio(true)">🚀 Lưu &amp; Xuất Bản Bảng Ticket Ra Kênh</button>
+            </div>
+          </div>
+
+          <!-- AUTO-RESPONDER STUDIO & TEMP VOICE PRO -->
           <div class="two-col">
-            <div class="panel-card" style="margin-bottom:0;">
-              <h3><span><i data-lucide="ticket" class="lucide-ic"></i> Ticket System (Có Transcript)</span></h3>
-              <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">Gửi bảng bấm nút mở Ticket hỗ trợ / báo cáo / nhận quà Giveaway vào kênh chỉ định.</p>
-              <div style="display:flex;gap:8px;">
-                <select id="ticketChSelect" class="input"></select>
-                <button class="btn btn-gold btn-rect" onclick="sendTicketPanel()">Gửi Bảng Ticket</button>
+            <div class="panel-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
+              <h3>
+                <span><i data-lucide="message-square-reply" class="lucide-ic"></i> Auto-Responder (/autoresponder)</span>
+                <span id="arCountBadge" style="font-size:0.78rem;color:var(--gold);">0/40</span>
+              </h3>
+              <div style="display:grid;grid-template-columns:1fr 145px;gap:8px;">
+                <input id="arTriggerInput" class="input" placeholder="Từ khóa (VD: ip, donate, luật)" />
+                <select id="arModeSelect" class="input">
+                  <option value="exact">Khớp chính xác</option>
+                  <option value="contains">Chứa trong câu</option>
+                </select>
               </div>
-            </div>
-            <div class="panel-card" style="margin-bottom:0;">
-              <h3><span><i data-lucide="mic" class="lucide-ic"></i> Temp Voice (Join-to-Create)</span></h3>
-              <p id="tvStatusTxt" style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">Tự tạo phòng thoại riêng khi member vào kênh gốc và tự xóa khi trống.</p>
+              <textarea id="arReplyInput" class="input" rows="2" placeholder="Nội dung Bot tự trả lời (hỗ trợ {user}, {mention}, {server}, {channel})..."></textarea>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-green btn-rect" onclick="execCmd('setup_tempvoice', true, {disable:false})">Tạo Kênh Temp Voice</button>
-                <button class="btn btn-red btn-rect" onclick="execCmd('setup_tempvoice', true, {disable:true})">Tắt Temp Voice</button>
+                <button class="btn btn-gold btn-rect" onclick="saveAutoResponderWeb()">➕ Thêm / Cập Nhật</button>
+                <button class="btn btn-red btn-rect" onclick="clearAllAutoRespondersWeb()">🧹 Xóa Tất Cả</button>
+              </div>
+              <div id="arListBox" style="display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;margin-top:4px;"></div>
+            </div>
+
+            <div class="panel-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
+              <h3><span><i data-lucide="mic" class="lucide-ic"></i> Temp Voice Studio Pro (Join-to-Create)</span></h3>
+              <p id="tvStatusTxt" style="font-size:0.82rem;color:var(--muted);">Tự tạo phòng thoại riêng kèm bảng điều khiển 8 nút khi member vào kênh gốc.</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div>
+                  <label style="font-size:0.75rem;color:var(--muted);">🎙️ Kênh thoại gốc (Hub)</label>
+                  <select id="tvHubSelect" class="input" style="margin-top:4px;"></select>
+                </div>
+                <div>
+                  <label style="font-size:0.75rem;color:var(--muted);">📁 Danh mục tạo phòng</label>
+                  <select id="tvCatSelect" class="input" style="margin-top:4px;"></select>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 110px;gap:8px;">
+                <div>
+                  <label style="font-size:0.75rem;color:var(--muted);">🏷️ Mẫu tên phòng ({user})</label>
+                  <input id="tvNameTplInput" class="input" style="margin-top:4px;" placeholder="💖・Phòng Của {user}" />
+                </div>
+                <div>
+                  <label style="font-size:0.75rem;color:var(--muted);">👥 Giới hạn (0=∞)</label>
+                  <input id="tvLimitInput" type="number" min="0" max="99" class="input" style="margin-top:4px;" value="0" />
+                </div>
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer;">
+                <input type="checkbox" id="tvFunMsgChk" checked /> 💬 Bật câu chào / tạm biệt hài hước trong phòng thoại
+              </label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
+                <button class="btn btn-gold btn-rect" onclick="saveTempVoiceWeb(false)">💾 Lưu Cấu Hình</button>
+                <button class="btn btn-green btn-rect" onclick="saveTempVoiceWeb(true)">➕ Tự Tạo Kênh Gốc</button>
+                <button class="btn btn-red btn-rect" onclick="execCmd('save_tempvoice_config', true, {disable:true})">🔴 Tắt</button>
               </div>
             </div>
           </div>
 
+          <!-- PICK ROLE STUDIO -->
+          <div class="panel-card" style="margin-top:16px;">
+            <h3><span><i data-lucide="award" class="lucide-ic"></i> Trình Tạo Bảng Pick Role (/pickrole)</span></h3>
+            <div style="display:grid;grid-template-columns:220px 1fr 1fr;gap:8px;margin-bottom:10px;">
+              <select id="prChSelect" class="input"></select>
+              <input id="prTitleInput" class="input" placeholder="Tiêu đề (VD: ✨ HÃY CHỌN ROLE CỦA BẠN)" />
+              <input id="prSubInput" class="input" placeholder="Mô tả phụ (Thả cảm xúc tương ứng để nhận Role)..." />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input id="prEmojiInput" class="input" style="max-width:150px;" placeholder="Emoji (VD: 🎮 hoặc :ten:)" />
+              <select id="prRoleSelect" class="input" style="max-width:240px;"></select>
+              <button class="btn btn-dark btn-rect" onclick="addPickRoleDraft()">+ Thêm Cặp Emoji-Role</button>
+              <button class="btn btn-gold btn-rect" onclick="publishPickRoleWeb()">🚀 Xuất Bản Bảng Pick Role</button>
+            </div>
+            <div id="prDraftChips" class="chip-list"></div>
+          </div>
         </div>
 
         <!-- TAB DOCS & FAQ -->
@@ -1292,9 +1419,9 @@
 
         <!-- TAB 3.5: WELCOME & LEAVE STUDIO -->
         <div id="tab-welcome" class="hidden">
-          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">🎉 Thiết Lập Welcome &amp; Leave (Kiểu Mimu • Setup 1 Chạm)</h2>
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">🎉 Thiết Lập Welcome &amp; Leave (Aurora Card PNG • Components V2)</h2>
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">
-            Chọn nhanh mẫu giao diện đẹp bên dưới hoặc tự chỉnh chữ, màu, ảnh Banner &amp; Auto-Role. Hỗ trợ:
+            Tự động chuẩn hóa mọi font ký tự đặc biệt chống lỗi ô vuông <code>▯</code>. Hỗ trợ biến:
             <code>{user}</code>, <code>{username}</code>, <code>{server}</code>, <code>{member_count}</code>, <code>{joined_at}</code>, <code>{inviter}</code>, <code>{invites}</code>.
           </p>
           <div class="panel-card" style="padding:14px 16px;margin-bottom:16px;">
@@ -1309,34 +1436,42 @@
             </div>
           </div>
           <div class="two-col" style="margin-bottom:16px;">
-            <div style="background:#2b2d31;border-radius:10px;padding:12px;border-left:4px solid #f472b6;" id="wlcLiveBox">
-              <div style="font-size:0.7rem;color:#949ba4;margin-bottom:6px;">XEM TRƯỚC THẺ WELCOME (CARD PNG + COMPONENTS V2)</div>
-              <div style="font-weight:800;font-size:0.9rem;color:#fff;margin-bottom:4px;" id="wlcPrevTitle">✧･ﾟ CHÀO MỪNG ･ﾟ✧</div>
-              <div style="font-size:0.8rem;color:#dbdee1;white-space:pre-line;line-height:1.5;" id="wlcPrevMsg"></div>
-              <div id="wlcPrevCardMock" style="margin-top:8px;background:linear-gradient(135deg,#0f121b,#191e2e);border:1.5px solid #f472b6;border-radius:10px;padding:12px;display:flex;align-items:center;gap:12px;">
-                <div id="wlcPrevAvaRing" style="width:52px;height:52px;border-radius:50%;background:#1e293b;border:2.5px solid #f472b6;display:grid;place-items:center;font-weight:900;font-size:1.1rem;flex-shrink:0;">👤</div>
-                <div style="min-width:0;">
-                  <div id="wlcPrevCardBadge" style="font-size:0.65rem;font-weight:800;color:#f472b6;text-transform:uppercase;">WELCOME TO SERVER</div>
-                  <div style="font-weight:800;font-size:0.92rem;color:#fff;">@ThànhViên</div>
-                  <div style="font-size:0.72rem;color:#94a3b8;">Thành viên thứ #128</div>
+            <div style="background:#23252c;border-radius:12px;padding:14px;border-left:4px solid #f472b6;" id="wlcLiveBox">
+              <div style="font-size:0.7rem;color:#949ba4;margin-bottom:6px;font-weight:700;">XEM TRƯỚC THẺ WELCOME (AURORA PNG + NÚT CHÀO TAG ĐÔI)</div>
+              <div style="font-weight:800;font-size:0.94rem;color:#fff;margin-bottom:4px;" id="wlcPrevTitle">✧･ﾟ CHÀO MỪNG ･ﾟ✧</div>
+              <div style="font-size:0.81rem;color:#dbdee1;white-space:pre-line;line-height:1.55;" id="wlcPrevMsg"></div>
+              <div id="wlcPrevCardMock" style="margin-top:10px;background:radial-gradient(circle at 18% 25%, rgba(244,114,182,0.28), transparent 58%), radial-gradient(circle at 88% 80%, rgba(56,189,248,0.22), transparent 55%), #0b0f1a;border:1.5px solid #f472b6;border-radius:14px;padding:14px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 30px rgba(0,0,0,0.45);">
+                <div id="wlcPrevAvaRing" style="width:62px;height:62px;border-radius:50%;background:#151c2e;border:3px solid #f472b6;box-shadow:0 0 18px rgba(244,114,182,0.45);display:grid;place-items:center;font-weight:900;font-size:1.3rem;flex-shrink:0;">👤</div>
+                <div style="min-width:0;flex:1;">
+                  <div id="wlcPrevCardBadge" style="display:inline-block;font-size:0.62rem;font-weight:800;color:#f472b6;border:1px solid rgba(244,114,182,0.5);background:rgba(244,114,182,0.12);padding:2px 9px;border-radius:999px;margin-bottom:4px;">CHÀO MỪNG ĐẾN VỚI SERVER</div>
+                  <div style="font-weight:900;font-size:1.05rem;color:#fff;line-height:1.2;">ThànhViên</div>
+                  <div style="font-size:0.73rem;color:#94a3b8;margin-bottom:6px;">@thanhvien_moi</div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <span id="wlcPrevPill1" style="font-size:0.68rem;font-weight:800;padding:3px 10px;border-radius:8px;background:#f472b6;color:#090c14;">Thành viên thứ #195</span>
+                    <span style="font-size:0.68rem;font-weight:700;padding:3px 9px;border-radius:8px;background:rgba(24,32,52,0.85);color:#e2e8f0;border:1px solid rgba(255,255,255,0.12);">Tuổi nick: 365 ngày</span>
+                  </div>
                 </div>
               </div>
               <img id="wlcPrevImg" class="hidden" style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;margin-top:8px;" alt="" />
-              <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
-                <span style="background:#248046;color:#fff;font-size:0.7rem;font-weight:700;padding:4px 9px;border-radius:5px;">👋 Chào Bạn Mới</span>
-                <span style="background:#4e5058;color:#fff;font-size:0.7rem;font-weight:700;padding:4px 9px;border-radius:5px;">📜 Thông Tin Server</span>
+              <div style="display:flex;gap:6px;margin-top:9px;">
+                <span style="background:#248046;color:#fff;font-size:0.73rem;font-weight:700;padding:5px 11px;border-radius:6px;">👋 Chào Bạn Mới</span>
               </div>
             </div>
-            <div style="background:#2b2d31;border-radius:10px;padding:12px;border-left:4px solid #fb7185;" id="leaveLiveBox">
-              <div style="font-size:0.7rem;color:#949ba4;margin-bottom:6px;">XEM TRƯỚC THẺ LEAVE (CARD PNG)</div>
-              <div style="font-weight:800;font-size:0.9rem;color:#fff;margin-bottom:4px;" id="leavePrevTitle">✧･ﾟ TẠM BIỆT ･ﾟ✧</div>
-              <div style="font-size:0.8rem;color:#dbdee1;white-space:pre-line;line-height:1.5;" id="leavePrevMsg"></div>
-              <div id="leavePrevCardMock" style="margin-top:8px;background:linear-gradient(135deg,#0f121b,#191e2e);border:1.5px solid #fb7185;border-radius:10px;padding:12px;display:flex;align-items:center;gap:12px;">
-                <div id="leavePrevAvaRing" style="width:52px;height:52px;border-radius:50%;background:#1e293b;border:2.5px solid #fb7185;display:grid;place-items:center;font-weight:900;font-size:1.1rem;flex-shrink:0;">👤</div>
-                <div style="min-width:0;">
-                  <div id="leavePrevCardBadge" style="font-size:0.65rem;font-weight:800;color:#fb7185;text-transform:uppercase;">GOODBYE FROM SERVER</div>
-                  <div style="font-weight:800;font-size:0.92rem;color:#fff;">@ThànhViên</div>
-                  <div style="font-size:0.72rem;color:#94a3b8;">Còn lại 128 thành viên</div>
+
+            <div style="background:#23252c;border-radius:12px;padding:14px;border-left:4px solid #fb7185;" id="leaveLiveBox">
+              <div style="font-size:0.7rem;color:#949ba4;margin-bottom:6px;font-weight:700;">XEM TRƯỚC THẺ LEAVE (AURORA PNG)</div>
+              <div style="font-weight:800;font-size:0.94rem;color:#fff;margin-bottom:4px;" id="leavePrevTitle">✧･ﾟ TẠM BIỆT ･ﾟ✧</div>
+              <div style="font-size:0.81rem;color:#dbdee1;white-space:pre-line;line-height:1.55;" id="leavePrevMsg"></div>
+              <div id="leavePrevCardMock" style="margin-top:10px;background:radial-gradient(circle at 18% 25%, rgba(251,113,133,0.28), transparent 58%), radial-gradient(circle at 88% 80%, rgba(250,176,5,0.18), transparent 55%), #0b0f1a;border:1.5px solid #fb7185;border-radius:14px;padding:14px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 30px rgba(0,0,0,0.45);">
+                <div id="leavePrevAvaRing" style="width:62px;height:62px;border-radius:50%;background:#151c2e;border:3px solid #fb7185;box-shadow:0 0 18px rgba(251,113,133,0.45);display:grid;place-items:center;font-weight:900;font-size:1.3rem;flex-shrink:0;">👤</div>
+                <div style="min-width:0;flex:1;">
+                  <div id="leavePrevCardBadge" style="display:inline-block;font-size:0.62rem;font-weight:800;color:#fb7185;border:1px solid rgba(251,113,133,0.5);background:rgba(251,113,133,0.12);padding:2px 9px;border-radius:999px;margin-bottom:4px;">TẠM BIỆT KHỎI SERVER</div>
+                  <div style="font-weight:900;font-size:1.05rem;color:#fff;line-height:1.2;">ThànhViên</div>
+                  <div style="font-size:0.73rem;color:#94a3b8;margin-bottom:6px;">@thanhvien</div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <span id="leavePrevPill1" style="font-size:0.68rem;font-weight:800;padding:3px 10px;border-radius:8px;background:#fb7185;color:#090c14;">Còn lại 194 thành viên</span>
+                    <span style="font-size:0.68rem;font-weight:700;padding:3px 9px;border-radius:8px;background:rgba(24,32,52,0.85);color:#e2e8f0;border:1px solid rgba(255,255,255,0.12);">Hẹn gặp lại bạn!</span>
+                  </div>
                 </div>
               </div>
               <img id="leavePrevImg" class="hidden" style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;margin-top:8px;" alt="" />
@@ -1346,45 +1481,47 @@
             <div class="panel-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
               <h3><span>👋 Chào Mừng Thành Viên (Welcome)</span></h3>
               <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:600;cursor:pointer;">
-                <input type="checkbox" id="wlcEnabled" /> Bật thông báo Welcome khi có người mới
+                <input type="checkbox" id="wlcEnabled" onchange="markDirty('welcome')" /> Bật thông báo Welcome khi có người mới
               </label>
               <div>
                 <label style="font-size:0.78rem;color:var(--muted);">Kênh gửi Welcome</label>
-                <select id="setWelcomeCh" class="input" style="margin-top:4px;"></select>
+                <select id="setWelcomeCh" class="input" style="margin-top:4px;" onchange="markDirty('welcome')"></select>
               </div>
               <div style="display:grid;grid-template-columns:1fr 110px;gap:8px;">
                 <div>
                   <label style="font-size:0.78rem;color:var(--muted);">Tiêu đề thẻ</label>
-                  <input id="wlcTitle" oninput="updateWlcLeavePreview()" class="input" style="margin-top:4px;" placeholder="🎉 CHÀO MỪNG THÀNH VIÊN MỚI!" />
+                  <input id="wlcTitle" oninput="updateWlcLeavePreview();markDirty('welcome')" class="input" style="margin-top:4px;" placeholder="🎉 CHÀO MỪNG THÀNH VIÊN MỚI!" />
                 </div>
                 <div>
-                  <label style="font-size:0.78rem;color:var(--muted);">Màu viền</label>
-                  <input id="wlcColor" oninput="updateWlcLeavePreview()" type="color" class="input" style="margin-top:4px;height:40px;padding:4px;" value="#2ecc71" />
+                  <label style="font-size:0.78rem;color:var(--muted);">Màu chủ đạo</label>
+                  <input id="wlcColor" oninput="updateWlcLeavePreview();markDirty('welcome')" type="color" class="input" style="margin-top:4px;height:40px;padding:4px;" value="#2ecc71" />
                 </div>
               </div>
               <div>
                 <label style="font-size:0.78rem;color:var(--muted);">Nội dung lời chào</label>
-                <textarea id="wlcMsg" oninput="updateWlcLeavePreview()" class="input" rows="3" style="margin-top:4px;"></textarea>
+                <textarea id="wlcMsg" oninput="updateWlcLeavePreview();markDirty('welcome')" class="input" rows="3" style="margin-top:4px;"></textarea>
               </div>
               <div>
-                <label style="font-size:0.78rem;color:var(--muted);">Link Ảnh / GIF Banner (tùy chọn)</label>
-                <input id="wlcBanner" oninput="updateWlcLeavePreview()" class="input" style="margin-top:4px;" placeholder="https://..." />
+                <label style="font-size:0.78rem;color:var(--muted);">Link Ảnh nền nền Card / GIF Banner (tùy chọn)</label>
+                <input id="wlcBanner" oninput="updateWlcLeavePreview();markDirty('welcome')" class="input" style="margin-top:4px;" placeholder="https://..." />
               </div>
               <div>
                 <label style="font-size:0.78rem;color:var(--muted);">Tự động cấp Role khi vào Server (Auto-Role)</label>
-                <select id="wlcAutoRole" class="input" style="margin-top:4px;"></select>
+                <select id="wlcAutoRole" class="input" style="margin-top:4px;" onchange="markDirty('welcome')"></select>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
+                  <input type="checkbox" id="wlcCardEnabled" checked onchange="markDirty('welcome')" /> 🖼️ Vẽ Aurora Card PNG
+                </label>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="font-size:0.76rem;color:var(--muted);">⏱️ Tự xóa (giây):</span>
+                  <input id="wlcDeleteAfter" type="number" min="0" max="86400" class="input" style="width:88px;padding:6px 8px;" value="0" oninput="markDirty('welcome')" />
+                </div>
               </div>
               <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
-                <input type="checkbox" id="wlcCardEnabled" checked onchange="markDirty('welcome')" /> 🖼️ Tự động vẽ Card PNG (Avatar + Tên + Thứ tự thành viên)
+                <input type="checkbox" id="wlcDmEnabled" onchange="markDirty('welcome')" /> Gửi thêm tin nhắn chào mừng riêng qua DM
               </label>
-              <div style="display:flex;gap:8px;align-items:center;">
-                <label style="font-size:0.78rem;color:var(--muted);white-space:nowrap;">⏱️ Tự xóa sau (giây, 0 = giữ):</label>
-                <input id="wlcDeleteAfter" type="number" min="0" max="86400" class="input" style="max-width:100px;" value="0" oninput="markDirty('welcome')" />
-              </div>
-              <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
-                <input type="checkbox" id="wlcDmEnabled" /> Gửi thêm tin nhắn chào mừng riêng qua DM
-              </label>
-              <input id="wlcDmMsg" class="input" placeholder="Nội dung DM chào mừng (nếu bật)..." />
+              <input id="wlcDmMsg" class="input" placeholder="Nội dung DM chào mừng (nếu bật)..." oninput="markDirty('welcome')" />
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
                 <button class="btn btn-gold btn-rect" onclick="saveWelcomeCfg()">💾 Lưu Welcome</button>
                 <button class="btn btn-dark btn-rect" onclick="execCmd('test_welcome', true)">🧪 Gửi Thử Welcome</button>
@@ -1394,36 +1531,38 @@
             <div class="panel-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
               <h3><span>🚪 Tạm Biệt Thành Viên (Leave)</span></h3>
               <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:600;cursor:pointer;">
-                <input type="checkbox" id="leaveEnabled" /> Bật thông báo Leave khi có người rời Server
+                <input type="checkbox" id="leaveEnabled" onchange="markDirty('leave')" /> Bật thông báo Leave khi có người rời Server
               </label>
               <div>
                 <label style="font-size:0.78rem;color:var(--muted);">Kênh gửi Leave</label>
-                <select id="setLeaveCh" class="input" style="margin-top:4px;"></select>
+                <select id="setLeaveCh" class="input" style="margin-top:4px;" onchange="markDirty('leave')"></select>
               </div>
               <div style="display:grid;grid-template-columns:1fr 110px;gap:8px;">
                 <div>
                   <label style="font-size:0.78rem;color:var(--muted);">Tiêu đề thẻ</label>
-                  <input id="leaveTitle" oninput="updateWlcLeavePreview()" class="input" style="margin-top:4px;" placeholder="👋 TẠM BIỆT THÀNH VIÊN!" />
+                  <input id="leaveTitle" oninput="updateWlcLeavePreview();markDirty('leave')" class="input" style="margin-top:4px;" placeholder="👋 TẠM BIỆT THÀNH VIÊN!" />
                 </div>
                 <div>
-                  <label style="font-size:0.78rem;color:var(--muted);">Màu viền</label>
-                  <input id="leaveColor" oninput="updateWlcLeavePreview()" type="color" class="input" style="margin-top:4px;height:40px;padding:4px;" value="#ef4444" />
+                  <label style="font-size:0.78rem;color:var(--muted);">Màu chủ đạo</label>
+                  <input id="leaveColor" oninput="updateWlcLeavePreview();markDirty('leave')" type="color" class="input" style="margin-top:4px;height:40px;padding:4px;" value="#ef4444" />
                 </div>
               </div>
               <div>
                 <label style="font-size:0.78rem;color:var(--muted);">Nội dung tạm biệt</label>
-                <textarea id="leaveMsg" oninput="updateWlcLeavePreview()" class="input" rows="3" style="margin-top:4px;"></textarea>
+                <textarea id="leaveMsg" oninput="updateWlcLeavePreview();markDirty('leave')" class="input" rows="3" style="margin-top:4px;"></textarea>
               </div>
               <div>
-                <label style="font-size:0.78rem;color:var(--muted);">Link Ảnh / GIF Banner (tùy chọn)</label>
-                <input id="leaveBanner" oninput="updateWlcLeavePreview()" class="input" style="margin-top:4px;" placeholder="https://..." />
+                <label style="font-size:0.78rem;color:var(--muted);">Link Ảnh nền Card / GIF Banner (tùy chọn)</label>
+                <input id="leaveBanner" oninput="updateWlcLeavePreview();markDirty('leave')" class="input" style="margin-top:4px;" placeholder="https://..." />
               </div>
-              <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
-                <input type="checkbox" id="leaveCardEnabled" checked onchange="markDirty('leave')" /> 🖼️ Tự động vẽ Leave Card PNG
-              </label>
-              <div style="display:flex;gap:8px;align-items:center;">
-                <label style="font-size:0.78rem;color:var(--muted);white-space:nowrap;">⏱️ Tự xóa sau (giây, 0 = giữ):</label>
-                <input id="leaveDeleteAfter" type="number" min="0" max="86400" class="input" style="max-width:100px;" value="0" oninput="markDirty('leave')" />
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
+                  <input type="checkbox" id="leaveCardEnabled" checked onchange="markDirty('leave')" /> 🖼️ Vẽ Aurora Card PNG
+                </label>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="font-size:0.76rem;color:var(--muted);">⏱️ Tự xóa (giây):</span>
+                  <input id="leaveDeleteAfter" type="number" min="0" max="86400" class="input" style="width:88px;padding:6px 8px;" value="0" oninput="markDirty('leave')" />
+                </div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;">
                 <button class="btn btn-gold btn-rect" onclick="saveLeaveCfg()">💾 Lưu Leave</button>
@@ -1498,155 +1637,293 @@
             </div>
           </div>
 
-          <div class="two-col" style="margin-top:16px;">
-            <div class="panel-card" style="margin-bottom:0;">
-              <h3><span>💌 Mốc Thưởng Role Lượt Mời (/setinviterole)</span></h3>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <input id="invRoleCount" type="number" class="input" style="max-width:110px;" placeholder="Số mời" min="1" />
-                <select id="invRoleSelect" class="input" style="flex:1;"></select>
-                <button class="btn btn-gold btn-rect" onclick="addInviteRole()">➕ Thêm</button>
-              </div>
-              <div id="inviteRolesList" class="chip-list"></div>
+          <div class="panel-card" style="margin-top:16px;">
+            <h3><span>💌 Mốc Thưởng Role Lượt Mời (/inviterole)</span></h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="invRoleCount" type="number" class="input" style="max-width:130px;" placeholder="Số lượt mời" min="1" />
+              <select id="invRoleSelect" class="input" style="flex:1;max-width:340px;"></select>
+              <button class="btn btn-gold btn-rect" onclick="addInviteRole()">➕ Thêm Mốc Thưởng</button>
             </div>
-
-            <div class="panel-card" style="margin-bottom:0;">
-              <h3><span>🤖 Quản Trị Viên Nội Bộ Bot (/addadmin)</span></h3>
-              <div style="display:flex;gap:8px;">
-                <input id="botAdminIdInput" class="input" placeholder="Nhập User ID cấp quyền Admin Bot..." />
-                <button class="btn btn-gold btn-rect" onclick="addBotAdmin()">➕ Cấp quyền</button>
-              </div>
-              <div id="botAdminsList" class="chip-list"></div>
-            </div>
+            <div id="inviteRolesList" class="chip-list"></div>
           </div>
         </div>
 
-        <!-- TAB 5: MODERATION & CHANNELS -->
+        <!-- TAB 5: MODERATION, CHANNELS & CAPROLE -->
         <div id="tab-moderation" class="hidden">
-          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">⚖️ Quản Trị Kênh &amp; Kỷ Luật Nhanh</h2>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Khóa kênh, xóa hàng loạt tin nhắn và xử lý vi phạm ngay trên Web.</p>
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">⚖️ Quản Trị Kênh, Kỷ Luật &amp; Cấp Role Thời Hạn</h2>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Điều khiển 100% lệnh Quản trị (/lock, /slowmode, /clear, /warn, /mute, /unmute, /ban, /gocachly, /caprole) ngay trên Web.</p>
           <div class="two-col">
             <div class="panel-card" style="margin-bottom:0;">
-              <h3><span>🔒 Điều Khiển Kênh Chat</span></h3>
-              <select id="modChannelSelect" class="input" style="margin-bottom:12px;"></select>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+              <h3><span>🔒 Điều Khiển Kênh Chat &amp; Slowmode</span></h3>
+              <select id="modChannelSelect" class="input" style="margin-bottom:10px;"></select>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
                 <button class="btn btn-red btn-rect" onclick="modChannelAction('channel_lock')">🔒 Khóa Kênh</button>
-                <button class="btn btn-green btn-rect" onclick="modChannelAction('channel_unlock')">🔓 Mở Khóa Kênh</button>
+                <button class="btn btn-green btn-rect" onclick="modChannelAction('channel_unlock')">🔓 Mở Khóa</button>
+                <button class="btn btn-dark btn-rect" style="border-color:rgba(239,68,68,0.45);color:#fca5a5;" onclick="nukeChannelWeb()">💥 Làm Mới Sạch Kênh</button>
               </div>
-              <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">🧹 Xóa nhanh tin nhắn trong kênh:</div>
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+                <span style="font-size:0.78rem;color:var(--muted);">⏱️ Slowmode (giây):</span>
+                <input id="modSlowmodeSec" type="number" min="0" max="21600" value="0" class="input" style="max-width:95px;padding:7px 10px;" />
+                <button class="btn btn-gold btn-rect" onclick="setSlowmodeWeb()">Áp dụng</button>
+                <button class="btn btn-dark btn-rect" onclick="$('modSlowmodeSec').value=0;setSlowmodeWeb()">Tắt (0s)</button>
+              </div>
+              <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">🧹 Dọn nhanh tin nhắn (/clear):</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-dark btn-rect" onclick="purgeChannel(10)">Xóa 10 tin</button>
-                <button class="btn btn-dark btn-rect" onclick="purgeChannel(25)">Xóa 25 tin</button>
-                <button class="btn btn-dark btn-rect" onclick="purgeChannel(50)">Xóa 50 tin</button>
-                <button class="btn btn-red btn-rect" onclick="purgeChannel(100)">Xóa 100 tin</button>
+                <button class="btn btn-dark btn-rect" onclick="purgeChannel(10)">Xóa 10</button>
+                <button class="btn btn-dark btn-rect" onclick="purgeChannel(25)">Xóa 25</button>
+                <button class="btn btn-dark btn-rect" onclick="purgeChannel(50)">Xóa 50</button>
+                <button class="btn btn-red btn-rect" onclick="purgeChannel(100)">Xóa 100</button>
               </div>
             </div>
 
             <div class="panel-card" style="margin-bottom:0;">
-              <h3><span>🔨 Kỷ Luật Thành Viên Theo ID</span></h3>
+              <h3><span>🔨 Kỷ Luật Thành Viên &amp; Cảnh Cáo</span></h3>
               <div style="display:flex;flex-direction:column;gap:10px;">
                 <input id="modUserId" class="input" placeholder="Nhập User ID thành viên..." />
                 <div style="display:flex;gap:8px;">
                   <input id="modReason" class="input" placeholder="Lý do xử lý..." />
-                  <input id="modMuteMin" class="input" style="max-width:110px;" type="number" value="10" placeholder="Phút" />
+                  <input id="modMuteMin" class="input" style="max-width:110px;" type="number" value="10" placeholder="Phút Mute" />
                 </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <div style="display:flex;gap:7px;flex-wrap:wrap;">
                   <button class="btn btn-dark btn-rect" onclick="modUserAction('mod_warn')">⚠️ Cảnh Cáo</button>
+                  <button class="btn btn-dark btn-rect" onclick="inspectWarningsWeb()">📋 Xem Warn</button>
+                  <button class="btn btn-dark btn-rect" onclick="modUserAction('mod_warnings_clear')">🧹 Xóa Warn</button>
                   <button class="btn btn-dark btn-rect" onclick="modUserAction('mod_mute')">🔇 Mute</button>
+                  <button class="btn btn-green btn-rect" onclick="modUserAction('mod_unmute')">🔊 Unmute</button>
+                </div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;">
                   <button class="btn btn-red btn-rect" onclick="modUserAction('mod_kick')">👢 Kick</button>
                   <button class="btn btn-red btn-rect" onclick="modUserAction('mod_ban')">🔨 Ban</button>
                   <button class="btn btn-green btn-rect" onclick="modUserAction('mod_unban')">✅ Unban</button>
+                  <button class="btn btn-dark btn-rect" style="border-color:rgba(250,204,21,0.4);color:var(--gold);" onclick="modUserAction('antinuke_unquarantine')">🔓 Gỡ Cách Ly (/gocachly)</button>
                 </div>
+                <div id="modWarnPreviewBox" class="hidden" style="background:#0c0e14;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:0.8rem;color:#cbd5e1;"></div>
               </div>
             </div>
           </div>
+
+          <!-- CAPROLE STUDIO ON WEB -->
+          <div class="panel-card" style="margin-top:16px;">
+            <h3><span>⏱️ Cấp Role Có Thời Hạn (/caprole — Tự Động Thu Hồi Khi Hết Giờ)</span></h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr 140px 1fr auto;gap:8px;align-items:center;margin-bottom:10px;">
+              <input id="trUserId" class="input" placeholder="User ID thành viên..." />
+              <select id="trRoleSelect" class="input"></select>
+              <input id="trDuration" class="input" value="7d" placeholder="VD: 30m, 2h, 7d" />
+              <input id="trReason" class="input" placeholder="Lý do (VD: Thưởng sự kiện / VIP tuần)" />
+              <button class="btn btn-gold btn-rect" onclick="grantTempRoleWeb()">⏱️ Cấp Role</button>
+            </div>
+            <div id="tempRolesActiveList" class="chip-list"></div>
+          </div>
         </div>
 
-        <!-- TAB 6: MESSAGES & POLL -->
+        <!-- TAB 6: MESSAGES, COMPONENTS V2, POLL & GIVEAWAY -->
         <div id="tab-messages" class="hidden">
-          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">📨 Gửi Tin Nhắn &amp; Tạo Bình Chọn (Poll)</h2>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Đăng thông báo Embed đẹp mắt hoặc mở Poll bình chọn có sẵn reaction 👍 / 👎.</p>
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">📨 Trình Xuất Bản Thông Báo V2, Poll &amp; Giveaway</h2>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Đăng thông báo Components V2 hiện đại kèm ảnh &amp; nút Link, mở Poll bình chọn và quản lý Giveaway trực tiếp.</p>
           <div class="two-col">
             <div class="panel-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
-              <h3><span>📨 Gửi Embed Thông Báo</span></h3>
-              <select id="channelSelect" class="input"></select>
-              <input id="msgTitle" class="input" placeholder="Tiêu đề Embed (VD: 📢 Thông báo Server)" />
-              <textarea id="msgBody" class="input" rows="4" placeholder="Nhập nội dung muốn bot gửi..."></textarea>
-              <button class="btn btn-gold btn-rect" style="align-self:flex-start;" onclick="sendChannelMsg()">🚀 Gửi Lên Kênh</button>
+              <h3><span>✨ Gửi Thông Báo / Components V2 (/componentsv2)</span></h3>
+              <div style="display:grid;grid-template-columns:1fr 170px 76px;gap:8px;">
+                <select id="channelSelect" class="input"></select>
+                <select id="msgModeSelect" class="input">
+                  <option value="v2">✨ Components V2</option>
+                  <option value="embed">📋 Embed Chuẩn</option>
+                  <option value="plain">💬 Chữ Thường</option>
+                </select>
+                <input id="msgColorInput" type="color" class="input" style="height:40px;padding:4px;" value="#facc15" />
+              </div>
+              <input id="msgTitle" class="input" placeholder="Tiêu đề thông báo (VD: 📢 THÔNG BÁO QUAN TRỌNG)" />
+              <textarea id="msgBody" class="input" rows="4" placeholder="Nội dung tin nhắn (hỗ trợ đầy đủ Markdown Discord)..."></textarea>
+              <input id="msgImgUrl" class="input" placeholder="Link ảnh / GIF đính kèm (tùy chọn)..." />
+              <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:8px;">
+                <input id="msgBtnLabel" class="input" placeholder="Tên nút bấm Link (tùy chọn)" />
+                <input id="msgBtnUrl" class="input" placeholder="URL nút (https://...)" />
+              </div>
+              <button class="btn btn-gold btn-rect" style="align-self:flex-start;" onclick="sendChannelMsg()">🚀 Xuất Bản Lên Kênh</button>
             </div>
             <div class="panel-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
-              <h3><span>📊 Tạo Bảng Bình Chọn (Poll)</span></h3>
+              <h3><span>📊 Tạo Bảng Bình Chọn (/poll)</span></h3>
               <select id="pollChannelSelect" class="input"></select>
-              <textarea id="pollQuestion" class="input" rows="4" placeholder="Nhập câu hỏi thăm dò ý kiến cộng đồng..."></textarea>
-              <button class="btn btn-gold btn-rect" style="align-self:flex-start;" onclick="sendPoll()">📊 Đăng Poll Ngay</button>
+              <textarea id="pollQuestion" class="input" rows="5" placeholder="Nhập câu hỏi thăm dò ý kiến cộng đồng..."></textarea>
+              <button class="btn btn-gold btn-rect" style="align-self:flex-start;margin-top:auto;" onclick="sendPoll()">📊 Đăng Poll Ngay</button>
             </div>
           </div>
           <div class="panel-card" style="margin-top:16px;">
-            <h3><span>🎉 Tổ Chức Giveaway Tự Động (/giveaway)</span></h3>
-            <div style="display:grid;grid-template-columns:1fr 1fr 110px 110px auto;gap:10px;align-items:center;">
+            <h3><span>🎉 Tổ Chức &amp; Quản Lý Giveaway (/giveaway • /rerollgiveaway)</span></h3>
+            <div style="display:grid;grid-template-columns:1fr 1.2fr 110px 110px auto;gap:10px;align-items:center;margin-bottom:14px;">
               <select id="gaChannelSelect" class="input"></select>
               <input id="gaPrize" class="input" placeholder="Phần thưởng (VD: Nitro Boost 1 tháng)" />
               <input id="gaMins" type="number" class="input" value="60" min="1" placeholder="Phút" />
               <input id="gaWinners" type="number" class="input" value="1" min="1" placeholder="Số giải" />
               <button class="btn btn-gold btn-rect" onclick="launchGiveaway()">🎉 Mở Giveaway</button>
             </div>
+            <div id="activeGiveawaysBox" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
         </div>
 
-        <!-- TAB 7: LEADERBOARD -->
-        <div id="tab-leaderboard" class="hidden">
-          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">🏆 Top 10 Đại Gia Liên Server</h2>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Bảng xếp hạng tài sản đồng bộ trực tiếp từ hệ thống ví tiền Minigames của Bot.</p>
-          <div class="panel-card">
-            <table>
-              <thead><tr><th>Hạng</th><th>Người chơi</th><th>User ID</th><th>Số dư Ví</th></tr></thead>
-              <tbody id="topWalletsTbody"><tr><td colspan="4" style="color:var(--muted);">Chưa có dữ liệu bảng xếp hạng.</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- TAB 8: OWNER ADMIN (CHỈ HIỆN KHI ĐÚNG DISCORD ID CHỦ BOT) -->
+        <!-- TAB 8: SUPREME OWNER MASTER CONSOLE (CHỈ HIỆN KHI ĐÚNG DISCORD ID CHỦ BOT) -->
         <div id="tab-owner" class="hidden">
-          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">👑 Quản Trị Hệ Thống Tối Cao</h2>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Điều khiển toàn bộ hệ thống Bot, kinh tế, trạng thái và phát loa liên server.</p>
-          <div class="panel-card">
-            <h3><span>⚙️ Lệnh Hệ Thống Toàn Cục</span></h3>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="btn btn-green btn-rect" onclick="execCmd('onbot', false)">🟢 Mở Lại Bot (/onbot)</button>
-              <button class="btn btn-red btn-rect" onclick="execCmd('offbot', false)">🔴 Tạm Tắt Bot (/offbot)</button>
-              <button class="btn btn-gold btn-rect" onclick="execCmd('sync', false)">🔄 Đồng Bộ Slash (/sync)</button>
-              <button class="btn btn-dark btn-rect" onclick="execCmd('toggle_quest_maintenance', false)">🛠️ Bật/Tắt Bảo Trì Quest</button>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div>
+              <span class="sec-tag" style="margin-bottom:6px;">👑 Supreme Owner Command Center</span>
+              <h2 style="font-size:1.6rem;font-weight:900;">Trung Tâm Điều Hành Hệ Thống Tối Cao</h2>
+              <p style="color:var(--muted);font-size:0.88rem;">Giám sát RAM/Firebase thời gian thực, Reload nóng Module, quản trị toàn bộ Máy chủ, Link mời, Kinh tế &amp; Phát loa.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-gold btn-rect" onclick="execCmd('sync', false)">🔄 Đồng Bộ Slash Toàn Cầu (/sync)</button>
+              <button class="btn btn-dark btn-rect" onclick="execCmd('owner_clear_snipe_cache', false)">🧹 Giải Phóng RAM Snipe</button>
             </div>
           </div>
+
+          <!-- TELEMETRY 4 KPI CARDS (/dungluong realtime) -->
+          <div class="kpi-grid" style="margin-bottom:16px;">
+            <div class="kpi-card">
+              <div>
+                <span>🧠 RAM Container (/dungluong)</span>
+                <strong id="ownRamTxt">-- / -- MB</strong>
+                <div style="font-size:0.74rem;color:var(--muted);margin-top:3px;" id="ownRamSub">Tiến trình: -- MB</div>
+              </div>
+              <div class="kpi-ico">🧠</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <span>☁️ Firebase DB &amp; Uptime</span>
+                <strong id="ownDbTxt">-- KB</strong>
+                <div style="font-size:0.74rem;color:var(--green);margin-top:3px;" id="ownUptimeTxt">Uptime: --</div>
+              </div>
+              <div class="kpi-ico">☁️</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <span>🎯 Phiên Auto Quest</span>
+                <strong id="ownQuestTxt">0 đang chạy</strong>
+                <div style="font-size:0.74rem;color:var(--gold);margin-top:3px;" id="ownQuestSub">0 tài khoản lưu 24/7</div>
+              </div>
+              <div class="kpi-ico">🎯</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <span>🎮 Hoạt Động &amp; Ví Hệ Thống</span>
+                <strong id="ownWalletsTxt">0 ví</strong>
+                <div style="font-size:0.74rem;color:var(--muted);margin-top:3px;" id="ownGamesSub">0 CK • 0 TX • 0 GA</div>
+              </div>
+              <div class="kpi-ico">🏦</div>
+            </div>
+          </div>
+
+          <!-- POWER CONTROLS, MAINTENANCE, HOT RELOAD & QUEST CONTROL -->
           <div class="two-col">
-            <div class="panel-card" style="margin-bottom:0;">
-              <h3><span>💰 Cộng / Trừ Tiền Ví (/nhantien)</span></h3>
-              <div style="display:flex;flex-direction:column;gap:8px;">
-                <input id="ownMoneyUid" class="input" placeholder="Nhập User ID nhận tiền..." />
-                <div style="display:flex;gap:8px;">
-                  <input id="ownMoneyAmt" class="input" placeholder="Số tiền (VD: 500k, 10tr, -100k)" />
-                  <button class="btn btn-gold btn-rect" onclick="ownerAddMoney()">Thực hiện</button>
-                </div>
+            <div class="panel-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
+              <h3>
+                <span>🔧 Chế Độ Bảo Trì Hệ Thống (/offbot • /onbot)</span>
+                <span id="ownBotOffBadge" class="badge-ok">ĐANG MỞ</span>
+              </h3>
+              <input id="ownOffTitle" class="input" placeholder="Tiêu đề bảng bảo trì (VD: 🔧 BOT ĐANG NÂNG CẤP)" />
+              <textarea id="ownOffMsg" class="input" rows="2" placeholder="Nội dung hiển thị khi member gõ lệnh trong lúc bảo trì..."></textarea>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-red btn-rect" onclick="ownerTriggerOffBot()">🔴 Bật Bảo Trì (/offbot)</button>
+                <button class="btn btn-green btn-rect" onclick="execCmd('onbot', false)">🟢 Mở Lại Toàn Hệ Thống (/onbot)</button>
               </div>
             </div>
-            <div class="panel-card" style="margin-bottom:0;">
-              <h3><span>🎮 Đổi Trạng Thái Bot (Presence)</span></h3>
+
+            <div class="panel-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
+              <h3>
+                <span>♻️ Hot Reload Module (/reload) &amp; Bảo Trì Auto Quest</span>
+                <span id="ownQuestMaintBadge" class="badge-ok">QUEST MỞ</span>
+              </h3>
               <div style="display:flex;gap:8px;">
-                <input id="ownStatusTxt" class="input" placeholder="VD: 🟢 Bảo vệ 24/7 | /danhsachlenh" />
-                <button class="btn btn-gold btn-rect" onclick="ownerSetStatus()">Cập nhật</button>
+                <select id="ownReloadCogSel" class="input" style="flex:1;">
+                  <option value="all">🌟 Tất cả Modules (All Cogs)</option>
+                  <option value="admin">cogs.admin (Welcome, Kỷ luật, CapRole)</option>
+                  <option value="community_pro">cogs.community_pro (Ticket, AutoMod, AR)</option>
+                  <option value="autoquest">cogs.autoquest (Auto Quest 24/7)</option>
+                  <option value="badgespoofer">cogs.badgespoofer (Huy Hiệu Vàng)</option>
+                  <option value="minigames">cogs.minigames (Tài Xỉu, Chứng Khoán)</option>
+                  <option value="utility">cogs.utility (Top PNG, Profile, GA)</option>
+                  <option value="owner">cogs.owner (Lệnh Chủ Bot)</option>
+                </select>
+                <button class="btn btn-gold btn-rect" onclick="ownerReloadCogWeb()">♻️ Reload Ngay</button>
+              </div>
+              <input id="ownQuestReason" class="input" placeholder="Lý do bảo trì Auto Quest (hiển thị cho member)..." />
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-dark btn-rect" onclick="ownerToggleQuestMaint()">🛠️ Bật / Tắt Bảo Trì Quest</button>
+                <button class="btn btn-red btn-rect" onclick="execCmd('owner_stop_all_quests', false)">🛑 Dừng Mọi Phiên Quest</button>
               </div>
             </div>
           </div>
-          <div class="panel-card">
-            <h3><span>📢 Phát Loa Thông Báo Toàn Bộ Server</span></h3>
-            <textarea id="bcBody" class="input" rows="3" placeholder="Nhập nội dung phát loa tới mọi máy chủ bot đang tham gia..."></textarea>
-            <button class="btn btn-red btn-rect" style="margin-top:10px;" onclick="sendBroadcast()">📢 Phát Loa Tất Cả Server</button>
+
+          <!-- ECONOMY CENTRAL BANK & PRESENCE STUDIO -->
+          <div class="two-col" style="margin-top:16px;">
+            <div class="panel-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
+              <h3><span>🏦 Ngân Hàng Trung Ương (/nhantien • Tra Cứu &amp; Chỉnh Ví)</span></h3>
+              <div style="display:flex;gap:8px;">
+                <input id="ownMoneyUid" class="input" placeholder="Nhập User ID người chơi..." />
+                <button class="btn btn-dark btn-rect" onclick="ownerInspectWalletWeb()">🔍 Tra cứu</button>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <input id="ownMoneyAmt" class="input" placeholder="VD: 500k (cộng), -200k (trừ), =0 (reset ví), =50ty (đặt số dư)" />
+                <button class="btn btn-gold btn-rect" onclick="ownerAddMoney()">💰 Thực hiện</button>
+              </div>
+              <div id="ownWalletInspectBox" style="font-size:0.8rem;color:var(--gold);min-height:18px;"></div>
+            </div>
+
+            <div class="panel-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px;">
+              <h3><span>🎮 Presence &amp; Activity Studio (Trạng Thái Bot)</span></h3>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <select id="ownStatusType" class="input">
+                  <option value="online">🟢 Trực tuyến (Online)</option>
+                  <option value="idle">🌙 Nhàn rỗi (Idle)</option>
+                  <option value="dnd">⛔ Không làm phiền (DND)</option>
+                  <option value="invisible">👻 Ẩn danh (Invisible)</option>
+                </select>
+                <select id="ownActivityType" class="input">
+                  <option value="playing">🎮 Đang chơi (Playing)</option>
+                  <option value="watching">📺 Đang xem (Watching)</option>
+                  <option value="listening">🎧 Đang nghe (Listening)</option>
+                  <option value="competing">🏆 Đang thi đấu (Competing)</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <input id="ownStatusTxt" class="input" placeholder="VD: Bảo vệ 24/7 | kietcackieu.github.io" />
+                <button class="btn btn-gold btn-rect" onclick="ownerSetStatus()">✨ Cập nhật</button>
+              </div>
+            </div>
           </div>
+
+          <!-- GLOBAL BROADCAST -->
+          <div class="panel-card" style="margin-top:16px;">
+            <h3><span>📢 Phát Loa Liên Server Thông Minh (/thongbaoserver)</span></h3>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <input id="bcTitle" class="input" placeholder="Tiêu đề phát loa (Mặc định: 📢 THÔNG BÁO CHÍNH THỨC TỪ BAN QUẢN TRỊ BOT)" />
+              <textarea id="bcBody" class="input" rows="3" placeholder="Nhập nội dung phát loa tới kênh chat chính của mọi máy chủ (tự động gửi DM Chủ Server nếu server khóa quyền chat)..."></textarea>
+              <div><button class="btn btn-red btn-rect" onclick="sendBroadcast()">📢 Phát Loa Toàn Bộ Hệ Thống</button></div>
+            </div>
+          </div>
+
+          <!-- GLOBAL SERVER EXPLORER (THAY THẾ HOÀN TOÀN /DANHSACHADMINSERVER) -->
           <div class="panel-card">
-            <h3><span>Danh Sách Toàn Bộ Server Bot Đang Tham Gia</span></h3>
-            <table>
-              <thead><tr><th>Tên Server</th><th>ID</th><th>Thành viên</th><th>Anti-Nuke</th><th>Backup</th></tr></thead>
-              <tbody id="ownerGuildsTbody"></tbody>
-            </table>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+              <div>
+                <h3 style="margin-bottom:2px;">🌐 Quản Lý Toàn Bộ Máy Chủ Đang Tham Gia (<span id="ownSrvCountLbl">0</span> Server)</h3>
+                <div style="font-size:0.78rem;color:var(--muted);">Xem Chủ Server, lấy Link mời <code>discord.gg</code> trực tiếp, nhảy vào Quản lý hoặc cho Bot rời Server.</div>
+              </div>
+              <input id="ownGuildSearch" class="input" style="max-width:300px;" placeholder="🔍 Tìm tên Server, ID, Chủ Server..." oninput="renderOwnerGuildsTable()" />
+            </div>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Máy Chủ</th>
+                    <th>Chủ Server</th>
+                    <th>Quân Số</th>
+                    <th>Bảo Vệ &amp; Backup</th>
+                    <th>Thao Tác Tối Cao</th>
+                  </tr>
+                </thead>
+                <tbody id="ownerGuildsTbody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -1778,35 +2055,33 @@
         { sub: "Tiện Ích Hàng Ngày", name: "/afk", alias: ",afk", role: "Thành viên", cls: "cb-mem", desc: "Bật trạng thái treo máy AFK, tự động nhắn lại lý do khi có người tag bạn.", usage: "/afk [lido]", ex: "/afk Đang đi ăn cơm" },
         { sub: "Tiện Ích Hàng Ngày", name: "/clear", alias: "/clear <số>", role: "Thành viên", cls: "cb-mem", desc: "Tự xóa nhanh tin nhắn của chính bạn (Admin có thể xóa cả kênh hoặc theo thành viên).", usage: "/clear <số_lượng> [member]", ex: "/clear 20" },
         { sub: "Tiện Ích Hàng Ngày", name: "/poll", alias: ",poll", role: "Thành viên", cls: "cb-mem", desc: "Tạo bảng thăm dò ý kiến (Bình chọn) nhanh gọn trên kênh.", usage: "/poll <cau_hoi>", ex: "/poll Tối nay chơi game gì?" },
-        { sub: "Tiện Ích Hàng Ngày", name: "/autoresponder list", alias: "/autoresponder", role: "Thành viên", cls: "cb-mem", desc: "Xem danh sách các từ khóa trả lời tự động kiểu Mimu đang bật trong Server.", usage: "/autoresponder list", ex: "/autoresponder list" },
+        { sub: "Tiện Ích Hàng Ngày", name: "/autoresponder", alias: "Studio / Danh sách", role: "Thành viên", cls: "cb-mem", desc: "Xem danh sách các từ khóa trả lời tự động kiểu Mimu đang bật trong Server.", usage: "/autoresponder", ex: "/autoresponder" },
         { sub: "Tiện Ích Hàng Ngày", name: "/danhsachlenh", alias: ",danhsachlenh", role: "Thành viên", cls: "cb-mem", desc: "Hiển thị bảng danh sách lệnh công khai đã tinh gọn ngay trên Discord.", usage: "/danhsachlenh", ex: "/danhsachlenh" },
         { sub: "Tiện Ích Hàng Ngày", name: "/thembot", alias: ",thembot", role: "Thành viên", cls: "cb-mem", desc: "Lấy đường link mời Bot vào máy chủ Discord của bạn.", usage: "/thembot", ex: "/thembot" },
         { sub: "Tiện Ích Hàng Ngày", name: "/help", alias: ",help", role: "Thành viên", cls: "cb-mem", desc: "Gửi báo lỗi, góp ý tính năng hoặc liên hệ hỗ trợ.", usage: "/help <noidung>", ex: "/help Góp ý thêm game mới" }
       ],
       admin: [
-        { sub: "Studio Cộng Đồng (Bot 1)", name: "/welcome", alias: "Welcome & Leave Studio", role: "Admin", cls: "cb-adm", desc: "Menu Studio gộp trọn bộ Welcome & Leave: chọn kênh, mẫu Mimu, Auto-Role, DM, chỉnh chữ/màu/banner, Test & Bật/Tắt.", usage: "/welcome", ex: "/welcome" },
+        { sub: "Studio Cộng Đồng (Bot 1)", name: "/welcome", alias: "Aurora Card Studio", role: "Admin", cls: "cb-adm", desc: "Menu Studio gộp trọn bộ Welcome & Leave: vẽ Aurora Card PNG, mẫu Mimu, Auto-Role, DM, nút Chào tag đôi & Test.", usage: "/welcome", ex: "/welcome" },
         { sub: "Studio Cộng Đồng (Bot 1)", name: "/automod setup", alias: "/automod setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio cấu hình AutoMod tương tác: bật/tắt chống spam, link, scam, ghost ping & từ cấm.", usage: "/automod setup", ex: "/automod setup" },
-        { sub: "Studio Cộng Đồng (Bot 1)", name: "/ticket setup", alias: "/ticket setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio thiết lập Ticket: chọn kênh gửi, danh mục, role Staff, tùy chỉnh tiêu đề, màu sắc & ảnh bìa.", usage: "/ticket setup", ex: "/ticket setup" },
+        { sub: "Studio Cộng Đồng (Bot 1)", name: "/ticket setup", alias: "Đa Role & Custom Nút", role: "Admin", cls: "cb-adm", desc: "Studio Ticket Pro: chọn nhiều Role Support cùng lúc, tự do Thêm/Sửa/Xóa nút bấm (1–5 nút), màu sắc & xuất Transcript.", usage: "/ticket setup", ex: "/ticket setup" },
         { sub: "Studio Cộng Đồng (Bot 1)", name: "/tempvoice setup", alias: "/tempvoice setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio Temp Voice: chọn danh mục, tên phòng, lời chào hài hước & bảng điều khiển 8 nút Pro.", usage: "/tempvoice setup", ex: "/tempvoice setup" },
-        { sub: "Studio Cộng Đồng (Bot 1)", name: "/autoresponder add", alias: "/autoresponder remove", role: "Admin", cls: "cb-adm", desc: "Thêm hoặc xóa từ khóa tự động trả lời kiểu Mimu (hỗ trợ {user}, {mention}, {server}).", usage: "/autoresponder add <từ_khóa> <nội_dung>", ex: "/autoresponder add ip play.server.vn" },
+        { sub: "Studio Cộng Đồng (Bot 1)", name: "/autoresponder", alias: "Studio Gộp 1 Lệnh", role: "Admin", cls: "cb-adm", desc: "Studio quản lý trọn bộ Auto-Responder trong 1 lệnh duy nhất: xem danh sách, thêm/sửa hoặc xóa nhanh từ khóa.", usage: "/autoresponder", ex: "/autoresponder" },
 
-        { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/antinuke", alias: ",antinuke", role: "Chủ Server", cls: "cb-own", desc: "Mở bảng Dashboard ảnh PNG 20 lớp bảo vệ, bật/tắt module, Lockdown & Quét Lỗ Hổng.", usage: "/antinuke", ex: "/antinuke" },
+        { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/antinuke", alias: ",antinuke", role: "Chủ Server", cls: "cb-own", desc: "Mở bảng Dashboard ảnh PNG 20 lớp bảo vệ, bật/tắt module, Lockdown, Quarantine & Quét Lỗ Hổng.", usage: "/antinuke", ex: "/antinuke" },
         { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/backup", alias: ",backup", role: "Chủ Server", cls: "cb-own", desc: "Chụp Update Backup (0 API Call), kiểm tra Checksum SHA-256, xuất JSON hoặc Smart Restore.", usage: "/backup <thao_tac>", ex: "/backup update" },
         { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/rollback", alias: "/verify", role: "Chủ Server", cls: "cb-own", desc: "Lùi về 1 trong 3 bản Snapshot lịch sử (/rollback) hoặc tạo cổng xác minh Anti-Raid (/verify).", usage: "/rollback", ex: "/rollback" },
         { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/whitelist", alias: ",whitelist", role: "Chủ Server", cls: "cb-own", desc: "Quản lý Whitelist 3 tầng (mod/admin/owner) cho cả thành viên, bot và Role miễn trừ.", usage: "/whitelist <them|xoa|xem> [member|role]", ex: "/whitelist them @BotTinCay" },
         { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/antinuke_audit", alias: ",audit", role: "Chủ Server", cls: "cb-own", desc: "Quét lỗ hổng bảo mật toàn Server, chấm điểm 0–100 và chỉ ra bot/role nguy hiểm.", usage: "/antinuke_audit", ex: "/antinuke_audit" },
         { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/gocachly", alias: "Unquarantine", role: "Chủ Server", cls: "cb-own", desc: "Gỡ trạng thái Cách Ly (Quarantine) và khôi phục lại toàn bộ Role cũ cho thành viên.", usage: "/gocachly <thanh_vien>", ex: "/gocachly @User" },
 
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/caprole", alias: "Temp Role", role: "Admin", cls: "cb-adm", desc: "Cấp Role có thời hạn cho thành viên (tự động thu hồi khi hết giờ, hỗ trợ 30m, 2h, 7d).", usage: "/caprole <thanh_vien> <vai_tro> <thoi_gian>", ex: "/caprole @Ban @VIP 7d" },
-
+        { sub: "Kỷ Luật & Dọn Dẹp", name: "/caprole", alias: "Cấp Role Thời Hạn", role: "Admin", cls: "cb-adm", desc: "Cấp Role có thời hạn cho thành viên (tự động thu hồi khi hết giờ: 30m, 2h, 7d, 1w).", usage: "/caprole <thanh_vien> <vai_tro> <thoi_gian>", ex: "/caprole @Ban @VIP 7d" },
         { sub: "Kỷ Luật & Dọn Dẹp", name: "/warn", alias: "/warn add|list|clear", role: "Admin", cls: "cb-adm", desc: "Cảnh cáo thành viên vi phạm, xem lịch sử cảnh cáo hoặc xóa cảnh cáo.", usage: "/warn add <member> <lý_do>", ex: "/warn add @User Spam" },
         { sub: "Kỷ Luật & Dọn Dẹp", name: "/kick", alias: "/ban /unban", role: "Admin", cls: "cb-adm", desc: "Đuổi (Kick), cấm vĩnh viễn (Ban) hoặc gỡ cấm (Unban) thành viên vi phạm.", usage: "/ban <member> [lý_do]", ex: "/ban @Spammer Phá rối" },
         { sub: "Kỷ Luật & Dọn Dẹp", name: "/mute", alias: "/unmute", role: "Admin", cls: "cb-adm", desc: "Cấm ngôn (Timeout) thành viên theo thời gian hoặc gỡ cấm ngôn.", usage: "/mute <member> <phút>", ex: "/mute @User 10" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/lock", alias: "/unlock", role: "Admin", cls: "cb-adm", desc: "Khóa hoặc mở khóa kênh chat hiện tại.", usage: "/lock", ex: "/lock" },
+        { sub: "Kỷ Luật & Dọn Dẹp", name: "/lock", alias: "/unlock /slowmode", role: "Admin", cls: "cb-adm", desc: "Khóa, mở khóa hoặc chỉnh tốc độ chat (/slowmode) cho kênh hiện tại.", usage: "/slowmode <giây>", ex: "/slowmode 5" },
         { sub: "Kỷ Luật & Dọn Dẹp", name: "/clear", alias: "/clear <số> [member]", role: "Admin", cls: "cb-adm", desc: "Xóa hàng loạt tin nhắn trong kênh hoặc lọc xóa riêng theo một thành viên.", usage: "/clear <số_lượng> [member]", ex: "/clear 50" },
 
         { sub: "Cấu Hình & Sự Kiện", name: "/nhatky", alias: "/kenhbay", role: "Admin", cls: "cb-adm", desc: "Bật/tắt Nhật Ký Server (/nhatky) hoặc Kênh Bẫy chống bot spam (/kenhbay).", usage: "/nhatky bat #log", ex: "/nhatky bat #server-log" },
-        { sub: "Cấu Hình & Sự Kiện", name: "/botadmin", alias: "/botadmin add|remove|list", role: "Chủ Server", cls: "cb-own", desc: "Cấp quyền, thu hồi hoặc xem danh sách Ban Quản Trị Bot trong Server.", usage: "/botadmin list", ex: "/botadmin list" },
         { sub: "Cấu Hình & Sự Kiện", name: "/inviterole", alias: "/inviterole set|remove|list", role: "Admin", cls: "cb-adm", desc: "Cài đặt, xóa hoặc xem các mốc thưởng Role tự động theo lượt mời.", usage: "/inviterole set <số> <role>", ex: "/inviterole set 5 @VIP" },
         { sub: "Cấu Hình & Sự Kiện", name: "/pickrole", alias: "/pickrole tao|xoa", role: "Admin", cls: "cb-adm", desc: "Tạo hoặc gỡ bảng Pick Role UI hiện đại cho thành viên tự nhận Role.", usage: "/pickrole tao", ex: "/pickrole tao" },
         { sub: "Cấu Hình & Sự Kiện", name: "/componentsv2", alias: "/camlenh /thongkeserver", role: "Admin", cls: "cb-adm", desc: "Tạo thông báo Components V2, khóa/mở lệnh (/camlenh), thống kê kênh voice (/thongkeserver).", usage: "/componentsv2", ex: "/componentsv2" },
@@ -2342,6 +2617,115 @@
       if (selectedId) el.value = selectedId;
     }
 
+    // Draft states for Ticket Studio & Pick Role Studio
+    let tkDraftGuildId = "";
+    let tkDraftRoles = [];
+    let tkDraftButtons = [];
+    let prDraftItems = [];
+
+    const DEFAULT_TK_BTNS = [
+      { id: "hotro", label: "Hỗ Trợ Chung", emoji: "💬", style: "primary" },
+      { id: "baocao", label: "Báo Cáo Vi Phạm", emoji: "🚨", style: "danger" },
+      { id: "nhanquat", label: "Nhận Quà Giveaway", emoji: "🎁", style: "success" },
+    ];
+
+    function fmtUptime(sec) {
+      const s = Math.max(0, Number(sec || 0));
+      const d = Math.floor(s / 86400);
+      const h = Math.floor((s % 86400) / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      if (d > 0) return `${d}d ${h}h ${m}m`;
+      if (h > 0) return `${h}h ${m}m`;
+      return `${m}m`;
+    }
+
+    function renderOwnerConsole() {
+      if (!session.user || !session.user.isBotOwner) return;
+      const tel = stateData.telemetry || {};
+      const pub = stateData.public || {};
+      if ($("ownRamTxt")) $("ownRamTxt").textContent = tel.ram_limit_mb ? `${tel.ram_used_mb} / ${tel.ram_limit_mb} MB (${tel.ram_pct}%)` : "-- MB";
+      if ($("ownRamSub")) $("ownRamSub").textContent = `Tiến trình Bot: ${tel.ram_rss_mb ?? "--"} MB • Snipe cache: ${tel.snipe_cached_msgs ?? 0} tin`;
+      if ($("ownDbTxt")) $("ownDbTxt").textContent = tel.db_kb != null ? `${tel.db_kb} KB` : "-- KB";
+      if ($("ownUptimeTxt")) $("ownUptimeTxt").textContent = `Uptime: ${fmtUptime(tel.uptime_sec)}`;
+      if ($("ownQuestTxt")) $("ownQuestTxt").textContent = `${tel.active_quests ?? 0} phiên chạy`;
+      if ($("ownQuestSub")) $("ownQuestSub").textContent = `${tel.saved_247_tokens ?? 0} tài khoản lưu 24/7`;
+      if ($("ownWalletsTxt")) $("ownWalletsTxt").textContent = `${(tel.total_wallets ?? 0).toLocaleString("vi-VN")} ví`;
+      if ($("ownGamesSub")) $("ownGamesSub").textContent = `${tel.active_stocks ?? 0} CK • ${tel.active_taixiu ?? 0} TX • ${tel.active_baucua ?? 0} BC • ${tel.active_giveaways ?? 0} GA`;
+
+      const isOff = !!pub.bot_off;
+      const offB = $("ownBotOffBadge");
+      if (offB) {
+        offB.textContent = isOff ? "🔴 ĐANG TẠM TẮT" : "🟢 ĐANG MỞ";
+        offB.style.background = isOff ? "rgba(239,68,68,0.16)" : "rgba(34,197,94,0.14)";
+        offB.style.color = isOff ? "#fca5a5" : "#86efac";
+      }
+      if ($("ownOffTitle") && !$("ownOffTitle").value && tel.off_title) $("ownOffTitle").value = tel.off_title;
+      if ($("ownOffMsg") && !$("ownOffMsg").value && tel.off_message) $("ownOffMsg").value = tel.off_message;
+
+      const qMaint = !!pub.quest_maintenance;
+      const qB = $("ownQuestMaintBadge");
+      if (qB) {
+        qB.textContent = qMaint ? "🔴 BẢO TRÌ QUEST" : "🟢 QUEST MỞ";
+        qB.style.background = qMaint ? "rgba(239,68,68,0.16)" : "rgba(34,197,94,0.14)";
+        qB.style.color = qMaint ? "#fca5a5" : "#86efac";
+      }
+      if ($("ownQuestReason") && !$("ownQuestReason").value && tel.quest_maintenance_reason) $("ownQuestReason").value = tel.quest_maintenance_reason;
+      renderOwnerGuildsTable();
+    }
+
+    function renderOwnerGuildsTable() {
+      const tb = $("ownerGuildsTbody");
+      if (!tb) return;
+      const all = stateData.guilds || [];
+      if ($("ownSrvCountLbl")) $("ownSrvCountLbl").textContent = all.length;
+      const q = ($("ownGuildSearch")?.value || "").trim().toLowerCase();
+      const filtered = all.filter((g) => {
+        if (!q) return true;
+        return (
+          cleanFancyTxt(g.name).toLowerCase().includes(q) ||
+          (g.name || "").toLowerCase().includes(q) ||
+          String(g.id).includes(q) ||
+          String(g.owner_name || "").toLowerCase().includes(q) ||
+          String(g.owner_id || "").includes(q)
+        );
+      });
+
+      tb.innerHTML = filtered.map((g, idx) => {
+        const sName = cleanFancyTxt(g.name);
+        const ico = g.icon_url ? `<img src="${g.icon_url}" style="width:30px;height:30px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px;" alt="">` : "";
+        const anHtml = g.antinuke_enabled ? '<span class="badge-ok">🛡️ ON</span>' : '<span style="color:var(--muted);font-size:0.76rem;">OFF</span>';
+        const invBtn = g.invite_url
+          ? `<a href="${g.invite_url}" target="_blank" class="btn btn-green btn-rect" style="padding:4px 9px;font-size:0.74rem;">🔗 Mở Link ↗</a>`
+          : `<button class="btn btn-dark btn-rect" style="padding:4px 9px;font-size:0.74rem;" onclick="ownerFetchInvite('${g.id}')">🔗 Lấy Link</button>`;
+        return `<tr>
+          <td style="color:var(--muted);font-family:'JetBrains Mono',monospace;">#${String(idx + 1).padStart(2, "0")}</td>
+          <td>
+            <div style="display:flex;align-items:center;">
+              ${ico}
+              <div>
+                <strong>${sName}</strong>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:0.73rem;color:var(--muted);">${g.id}</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div style="font-weight:600;">${g.owner_name || "Unknown"}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);">${g.owner_id || ""}</div>
+          </td>
+          <td><strong>${(g.member_count || 0).toLocaleString("vi-VN")}</strong> TV</td>
+          <td>${anHtml} <span style="font-size:0.76rem;color:var(--muted);">• ${g.backup_channels || 0}K/${g.backup_roles || 0}R</span></td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-gold btn-rect" style="padding:4px 9px;font-size:0.74rem;" onclick="selectServerAndOpen('${g.id}'); const b=document.querySelector('.side-item[data-tab=\\'overview\\']'); if(b) switchTab('overview', b);">🎛️ Quản Lý</button>
+              ${invBtn}
+              <button class="btn btn-dark btn-rect" style="padding:4px 9px;font-size:0.74rem;" onclick="execCmd('owner_sync_guild', false, {target_guild_id:'${g.id}'})" title="Đồng bộ Slash tức thì cho Server này">⚡ Sync</button>
+              <button class="btn btn-red btn-rect" style="padding:4px 9px;font-size:0.74rem;" onclick="ownerLeaveGuildWeb('${g.id}', '${sName.replace(/'/g, "\\'")}')">🚪 Rời</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:18px;">Không tìm thấy máy chủ phù hợp.</td></tr>`;
+    }
+
     function renderDashboard() {
       const guilds = getAccessibleGuilds();
       const sel = $("guildSelect");
@@ -2350,35 +2734,47 @@
       }
       onGuildSelect();
       if (!$("serverSelectView").classList.contains("hidden")) renderServerGrid();
+      renderOwnerConsole();
+    }
 
-      // Top Wallets
-      const tw = stateData.top_wallets || [];
-      $("topWalletsTbody").innerHTML = tw.map((w, i) => `
-        <tr>
-          <td><strong>#${i + 1}</strong></td>
-          <td><strong>${w.name}</strong></td>
-          <td style="font-family:'JetBrains Mono',monospace;">${w.id}</td>
-          <td style="color:var(--gold);font-weight:700;">${Number(w.balance).toLocaleString("vi-VN")} đ</td>
-        </tr>
-      `).join("") || `<tr><td colspan="4" style="color:var(--muted);">Chưa có dữ liệu Top Đại Gia.</td></tr>`;
-
-      if (session.user && session.user.isBotOwner) {
-        $("ownerGuildsTbody").innerHTML = (stateData.guilds || []).map((g) => `
-          <tr>
-            <td><strong>${cleanFancyTxt(g.name)}</strong></td>
-            <td style="font-family:'JetBrains Mono',monospace;">${g.id}</td>
-            <td>${g.member_count}</td>
-            <td>${g.antinuke_enabled ? '<span class="badge-ok">ĐANG BẬT</span>' : '<span style="color:var(--red);">TẮT</span>'}</td>
-            <td>${g.backup_channels} kênh / ${g.backup_roles} roles</td>
-          </tr>
-        `).join("") || `<tr><td colspan="5">Chưa có server.</td></tr>`;
+    function renderTicketDraftUI(g) {
+      const roleMap = new Map((g.roles || []).map((r) => [String(r.id), r.name]));
+      if ($("tkSupportRolesChips")) {
+        $("tkSupportRolesChips").innerHTML = tkDraftRoles.length
+          ? tkDraftRoles.map((rid) => `<span class="tag-chip">🛡️ @${roleMap.get(String(rid)) || rid} <button onclick="removeTicketRoleDraft('${rid}')">✕</button></span>`).join("")
+          : `<span style="font-size:0.78rem;color:var(--muted);">Chỉ Admin (Chưa gắn thêm Role Support).</span>`;
       }
+      const stLbl = { primary: "🟦", success: "🟩", danger: "🟥", secondary: "⬜" };
+      if ($("tkBtnCountBadge")) $("tkBtnCountBadge").textContent = `${tkDraftButtons.length}/5 nút`;
+      if ($("tkButtonsChips")) {
+        $("tkButtonsChips").innerHTML = tkDraftButtons.map((b, idx) => `
+          <span class="tag-chip">${stLbl[b.style] || "🟦"} ${b.emoji ? b.emoji + " " : ""}<strong>${b.label}</strong>
+            <button onclick="removeTicketButtonDraft(${idx})" title="Xóa nút">✕</button>
+          </span>
+        `).join("");
+      }
+    }
+
+    function renderPickRoleDraftUI(g) {
+      const roleMap = new Map((g.roles || []).map((r) => [String(r.id), r.name]));
+      if ($("prDraftChips")) {
+        $("prDraftChips").innerHTML = prDraftItems.length
+          ? prDraftItems.map((it, idx) => `<span class="tag-chip">${it.emoji} → <strong>@${roleMap.get(String(it.role_id)) || it.role_id}</strong> <button onclick="prDraftItems.splice(${idx},1);renderPickRoleDraftUI(getCurrentGuildObj())">✕</button></span>`).join("")
+          : `<span style="font-size:0.78rem;color:var(--muted);">Chưa thêm cặp Emoji - Role nào.</span>`;
+      }
+    }
+
+    function getCurrentGuildObj() {
+      const gid = $("guildSelect").value;
+      return (stateData.guilds || []).find((x) => x.id === gid) || { roles: [], channels: [] };
     }
 
     function onGuildSelect() {
       const gid = $("guildSelect").value;
       const g = (stateData.guilds || []).find((x) => x.id === gid);
       if (!g) return;
+      const isEditingInput = document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName) && !$("dashView").classList.contains("hidden") && dirtySection;
+
       $("bcServer").textContent = cleanFancyTxt(g.name);
       const canSec = canEditGuildSecurity(g);
       $("readOnlyBanner").classList.toggle("hidden", canSec);
@@ -2446,14 +2842,12 @@
         </div>`;
       }).join("");
 
-      // Whitelist lists
       $("wlUsersList").innerHTML = (g.whitelist || []).map((u) => {
         const t = (u.tier || "owner").toLowerCase();
         const tCls = t === "mod" ? "tier-mod" : (t === "admin" ? "tier-admin" : "tier-owner");
         return `<span class="tag-chip"><span class="tier-badge ${tCls}">${t}</span> ${u.name} <button onclick="execCmd('antinuke_whitelist_remove', true, {target_id:'${u.id}'})">✕</button></span>`;
       }).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa có User/Bot nào trong Whitelist.</span>`;
 
-      // Backup 3-snapshot history
       if ($("bpHistoryList")) {
         const hist = g.backup_history || [];
         $("bpHistoryList").innerHTML = hist.length ? hist.map((h, i) => `
@@ -2464,64 +2858,146 @@
         `).join("") : `<span>Chưa có mốc lịch sử nào (sẽ tự lưu khi Backup thay đổi).</span>`;
       }
 
-      // Community Pro sync
-      const am = g.automod || {};
-      if ($("amEnabled")) {
-        $("amEnabled").checked = !!am.enabled;
-        $("amInvite").checked = am.anti_invite !== false;
-        $("amScam").checked = am.anti_scam !== false;
-        $("amSpam").checked = am.anti_spam !== false;
-        $("amMention").checked = am.anti_mass_mention !== false;
-        $("amGhost").checked = am.anti_ghost_ping !== false;
-        $("amBadWords").value = (am.bad_words || []).join(", ");
-      }
       if ($("btnToggleLeveling")) $("btnToggleLeveling").textContent = g.leveling_enabled !== false ? "Leveling / XP: ON" : "Leveling / XP: OFF";
       if ($("btnToggleQuestTools")) $("btnToggleQuestTools").textContent = g.allow_quest_tools !== false ? "Quest & Badge: ON" : "Quest & Badge: OFF";
-      if ($("tvStatusTxt")) $("tvStatusTxt").textContent = g.tempvoice_hub_id ? `Đang bật (ID kênh gốc: ${g.tempvoice_hub_id})` : "Tự tạo phòng thoại riêng khi member vào kênh gốc và tự xóa khi trống.";
 
       $("wlRolesList").innerHTML = (g.whitelist_roles || []).map((r) => `
         <span class="tag-chip">🎭 ${r.name} <button onclick="execCmd('antinuke_wlrole_remove', true, {role_id:'${r.id}'})">✕</button></span>
       `).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa có Role nào trong Whitelist.</span>`;
 
-      $("wlRoleSelect").innerHTML = (g.roles || []).map((r) => `<option value="${r.id}">@${r.name}</option>`).join("") || `<option value="">Không có Role</option>`;
-
-      // Channel & Role dropdowns
-      fillChannelSelect("channelSelect", g.channels);
-      fillChannelSelect("pollChannelSelect", g.channels);
-      fillChannelSelect("gaChannelSelect", g.channels);
-      fillChannelSelect("modChannelSelect", g.channels);
-      fillChannelSelect("setLogCh", g.channels, g.log_channel, true);
-      fillChannelSelect("setWelcomeCh", g.channels, g.welcome_channel, true);
-      fillChannelSelect("setLeaveCh", g.channels, g.leave_channel, true);
-      fillChannelSelect("setTrapCh", g.channels, g.trap_channel, true);
-      fillChannelSelect("verifyChSelect", g.channels);
-      fillChannelSelect("ticketChSelect", g.channels);
-
       const roleOpts = (g.roles || []).map((r) => `<option value="${r.id}">@${r.name}</option>`).join("");
-      $("wlcAutoRole").innerHTML = `<option value="">-- Không tự động cấp Role --</option>` + roleOpts;
-      $("wlcAutoRole").value = g.welcome_auto_role_id || "";
-      $("invRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
-      if ($("verifyRoleSelect")) $("verifyRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
+      const catOpts = `<option value="">-- Theo kênh hiện tại --</option>` + (g.categories || []).map((c) => `<option value="${c.id}">📁 ${c.name}</option>`).join("");
+      const vcOpts = `<option value="">-- Chưa chọn --</option>` + (g.voice_channels || []).map((v) => `<option value="${v.id}">🔊 ${v.name}</option>`).join("");
 
-      // Welcome & Leave form sync
-      $("wlcEnabled").checked = !!g.welcome_enabled;
-      $("wlcTitle").value = g.welcome_title || "";
-      $("wlcMsg").value = g.welcome_message || "";
-      $("wlcColor").value = (g.welcome_color && g.welcome_color.startsWith("#")) ? g.welcome_color : "#2ecc71";
-      $("wlcBanner").value = g.welcome_banner_url || "";
-      $("wlcDmEnabled").checked = !!g.welcome_dm_enabled;
-      $("wlcDmMsg").value = g.welcome_dm_message || "";
-      if ($("wlcCardEnabled")) $("wlcCardEnabled").checked = g.welcome_card_enabled !== false;
-      if ($("wlcDeleteAfter")) $("wlcDeleteAfter").value = g.welcome_delete_after || 0;
+      if (!isEditingInput) {
+        $("wlRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
+        fillChannelSelect("channelSelect", g.channels);
+        fillChannelSelect("pollChannelSelect", g.channels);
+        fillChannelSelect("gaChannelSelect", g.channels);
+        fillChannelSelect("modChannelSelect", g.channels);
+        fillChannelSelect("setLogCh", g.channels, g.log_channel, true);
+        fillChannelSelect("setWelcomeCh", g.channels, g.welcome_channel, true);
+        fillChannelSelect("setLeaveCh", g.channels, g.leave_channel, true);
+        fillChannelSelect("setTrapCh", g.channels, g.trap_channel, true);
+        fillChannelSelect("verifyChSelect", g.channels);
+        fillChannelSelect("prChSelect", g.channels);
 
-      $("leaveEnabled").checked = !!g.leave_enabled;
-      $("leaveTitle").value = g.leave_title || "";
-      $("leaveMsg").value = g.leave_message || "";
-      $("leaveColor").value = (g.leave_color && g.leave_color.startsWith("#")) ? g.leave_color : "#ef4444";
-      $("leaveBanner").value = g.leave_banner_url || "";
-      if ($("leaveCardEnabled")) $("leaveCardEnabled").checked = g.leave_card_enabled !== false;
-      if ($("leaveDeleteAfter")) $("leaveDeleteAfter").value = g.leave_delete_after || 0;
-      updateWlcLeavePreview();
+        $("wlcAutoRole").innerHTML = `<option value="">-- Không tự động cấp Role --</option>` + roleOpts;
+        $("wlcAutoRole").value = g.welcome_auto_role_id || "";
+        $("invRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
+        if ($("verifyRoleSelect")) $("verifyRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
+        if ($("tkSupportRolePicker")) $("tkSupportRolePicker").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
+        if ($("prRoleSelect")) $("prRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
+        if ($("trRoleSelect")) $("trRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
+
+        // AutoMod
+        const am = g.automod || {};
+        if ($("amEnabled")) {
+          $("amEnabled").checked = !!am.enabled;
+          $("amInvite").checked = am.anti_invite !== false;
+          $("amScam").checked = am.anti_scam !== false;
+          $("amSpam").checked = am.anti_spam !== false;
+          $("amMention").checked = am.anti_mass_mention !== false;
+          $("amGhost").checked = am.anti_ghost_ping !== false;
+          $("amBadWords").value = (am.bad_words || []).join(", ");
+        }
+
+        // Ticket Studio sync
+        const tcfg = g.ticket_cfg || {};
+        fillChannelSelect("ticketChSelect", g.channels, tcfg.channel_id || "");
+        if ($("ticketCatSelect")) { $("ticketCatSelect").innerHTML = catOpts; $("ticketCatSelect").value = tcfg.category_id || ""; }
+        if ($("tkTitleInput")) $("tkTitleInput").value = tcfg.title || "🎫 TRUNG TÂM HỖ TRỢ & TICKET";
+        if ($("tkDescInput")) $("tkDescInput").value = tcfg.description || "";
+        if ($("tkColorInput")) $("tkColorInput").value = (tcfg.color && tcfg.color.startsWith("#")) ? tcfg.color : "#5865f2";
+        if ($("tkBannerInput")) $("tkBannerInput").value = tcfg.banner_url || "";
+        if (tkDraftGuildId !== g.id) {
+          tkDraftGuildId = g.id;
+          tkDraftRoles = [...(tcfg.support_role_ids || [])];
+          tkDraftButtons = (tcfg.buttons && tcfg.buttons.length) ? tcfg.buttons.map((b) => ({ ...b })) : DEFAULT_TK_BTNS.map((b) => ({ ...b }));
+          prDraftItems = [];
+        } else {
+          tkDraftRoles = [...(tcfg.support_role_ids || tkDraftRoles)];
+          if (tcfg.buttons && tcfg.buttons.length) tkDraftButtons = tcfg.buttons.map((b) => ({ ...b }));
+        }
+        renderTicketDraftUI(g);
+        renderPickRoleDraftUI(g);
+
+        // Temp Voice sync
+        const tvcfg = g.tempvoice_cfg || {};
+        const hubId = tvcfg.hub_id || g.tempvoice_hub_id || "";
+        if ($("tvStatusTxt")) $("tvStatusTxt").textContent = hubId ? `🟢 Đang bật (Kênh gốc ID: ${hubId})` : "⚪ Đang tắt — Chọn kênh gốc hoặc bấm Tự Tạo Kênh Gốc để bật.";
+        if ($("tvHubSelect")) { $("tvHubSelect").innerHTML = vcOpts; $("tvHubSelect").value = hubId; }
+        if ($("tvCatSelect")) { $("tvCatSelect").innerHTML = catOpts; $("tvCatSelect").value = tvcfg.category_id || ""; }
+        if ($("tvNameTplInput")) $("tvNameTplInput").value = tvcfg.name_template || "💖・Phòng Của {user}";
+        if ($("tvLimitInput")) $("tvLimitInput").value = tvcfg.default_limit ?? 0;
+        if ($("tvFunMsgChk")) $("tvFunMsgChk").checked = tvcfg.fun_messages !== false;
+
+        // Welcome & Leave form sync
+        $("wlcEnabled").checked = !!g.welcome_enabled;
+        $("wlcTitle").value = g.welcome_title || "";
+        $("wlcMsg").value = g.welcome_message || "";
+        $("wlcColor").value = (g.welcome_color && g.welcome_color.startsWith("#")) ? g.welcome_color : "#2ecc71";
+        $("wlcBanner").value = g.welcome_banner_url || "";
+        $("wlcDmEnabled").checked = !!g.welcome_dm_enabled;
+        $("wlcDmMsg").value = g.welcome_dm_message || "";
+        if ($("wlcCardEnabled")) $("wlcCardEnabled").checked = g.welcome_card_enabled !== false;
+        if ($("wlcDeleteAfter")) $("wlcDeleteAfter").value = g.welcome_delete_after || 0;
+
+        $("leaveEnabled").checked = !!g.leave_enabled;
+        $("leaveTitle").value = g.leave_title || "";
+        $("leaveMsg").value = g.leave_message || "";
+        $("leaveColor").value = (g.leave_color && g.leave_color.startsWith("#")) ? g.leave_color : "#ef4444";
+        $("leaveBanner").value = g.leave_banner_url || "";
+        if ($("leaveCardEnabled")) $("leaveCardEnabled").checked = g.leave_card_enabled !== false;
+        if ($("leaveDeleteAfter")) $("leaveDeleteAfter").value = g.leave_delete_after || 0;
+        updateWlcLeavePreview();
+      }
+
+      // Auto-Responder list
+      const ars = g.autoresponders || [];
+      if ($("arCountBadge")) $("arCountBadge").textContent = `${ars.length}/40`;
+      if ($("arListBox")) {
+        $("arListBox").innerHTML = ars.length ? ars.map((a) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;background:#0c0e14;border:1px solid var(--border);font-size:0.8rem;">
+            <div style="min-width:0;flex:1;">
+              <strong style="color:var(--gold);">${a.trigger}</strong>
+              <span style="font-size:0.7rem;color:var(--muted);"> (${a.mode === "contains" ? "chứa từ" : "chính xác"})</span>
+              <div style="color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.reply}</div>
+            </div>
+            <div style="display:flex;gap:5px;flex-shrink:0;">
+              <button class="btn btn-dark btn-rect" style="padding:3px 8px;font-size:0.72rem;" onclick="$('arTriggerInput').value='${a.trigger.replace(/'/g,"\\'")}';$('arModeSelect').value='${a.mode}';$('arReplyInput').value='${a.reply.replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/\n/g,"\\n")}'">✏️</button>
+              <button class="btn btn-red btn-rect" style="padding:3px 8px;font-size:0.72rem;" onclick="execCmd('ar_delete', true, {trigger:'${a.trigger.replace(/'/g,"\\'")}'})">✕</button>
+            </div>
+          </div>
+        `).join("") : `<div style="font-size:0.8rem;color:var(--muted);">Chưa có từ khóa Auto-Responder nào.</div>`;
+      }
+
+      // Active Temp Roles (/caprole)
+      const trs = g.temp_roles || [];
+      if ($("tempRolesActiveList")) {
+        $("tempRolesActiveList").innerHTML = trs.length ? trs.map((tr) => {
+          const remMin = Math.max(1, Math.round((tr.expires_at * 1000 - Date.now()) / 60000));
+          const remLbl = remMin >= 1440 ? `${Math.floor(remMin / 1440)}d ${Math.floor((remMin % 1440) / 60)}h` : (remMin >= 60 ? `${Math.floor(remMin / 60)}h ${remMin % 60}m` : `${remMin}m`);
+          return `<span class="tag-chip">⏱️ <strong>${tr.user_name}</strong> → <span style="color:var(--gold);">@${tr.role_name}</span> <span style="color:var(--muted);">(còn ${remLbl})</span> <button onclick="execCmd('temp_role_revoke', true, {user_id:'${tr.user_id}', role_id:'${tr.role_id}'})" title="Thu hồi ngay">✕</button></span>`;
+        }).join("") : `<span style="font-size:0.8rem;color:var(--muted);">Hiện không có Role tạm thời nào đang chạy trong Server.</span>`;
+      }
+
+      // Active Giveaways
+      const gws = g.active_giveaways || [];
+      if ($("activeGiveawaysBox")) {
+        $("activeGiveawaysBox").innerHTML = gws.length ? gws.map((gw) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:9px 12px;border-radius:10px;background:#0c0e14;border:1px solid var(--border);font-size:0.82rem;">
+            <div>
+              <strong>🎁 ${gw.prize}</strong> • <code>${gw.winners_count} giải</code> • 👥 <strong>${gw.participants}</strong> người tham gia •
+              <span style="color:${gw.ended ? "var(--muted)" : "var(--green)"};">${gw.ended ? "Đã kết thúc" : "Đang diễn ra"}</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              ${!gw.ended ? `<button class="btn btn-green btn-rect" style="padding:4px 10px;font-size:0.74rem;" onclick="execCmd('end_giveaway', true, {message_id:'${gw.message_id}'})">🏁 Kết thúc &amp; Quay</button>` : ""}
+              <button class="btn btn-dark btn-rect" style="padding:4px 10px;font-size:0.74rem;" onclick="execCmd('reroll_giveaway', true, {message_id:'${gw.message_id}'})">🔄 Reroll</button>
+            </div>
+          </div>
+        `).join("") : `<div style="font-size:0.8rem;color:var(--muted);">Chưa có sự kiện Giveaway nào gần đây.</div>`;
+      }
 
       // Extra setup sync
       $("statsStatusLbl").textContent = g.stats_configured ? "🟢 Đang hoạt động" : "Chưa tạo";
@@ -2530,23 +3006,17 @@
       $("btnAutoUpdateBp").className = g.auto_update_backup ? "btn btn-green btn-rect" : "btn btn-dark btn-rect";
       $("btnAutoRestore").textContent = g.auto_restore ? "♻️ Auto Restore: BẬT" : "♻️ Auto Restore: TẮT";
       $("btnAutoRestore").className = g.auto_restore ? "btn btn-green btn-rect" : "btn btn-dark btn-rect";
-      $("raidMinAgeInput").value = g.raid_min_account_age_days ?? 7;
+      if (!isEditingInput) $("raidMinAgeInput").value = g.raid_min_account_age_days ?? 7;
 
       $("inviteRolesList").innerHTML = (g.invite_roles || []).map((ir) => `
         <span class="tag-chip">💌 ${ir.invites} mời → @${ir.role_name} <button onclick="execCmd('invite_role_remove', true, {role_id:'${ir.role_id}'})">✕</button></span>
       `).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa cài mốc thưởng Role mời nào.</span>`;
 
-      $("botAdminsList").innerHTML = (g.admin_users || []).map((a) => `
-        <span class="tag-chip">🤖 ${a.name} <button onclick="execCmd('bot_admin_remove', true, {user_id:'${a.id}'})">✕</button></span>
-      `).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa thêm Admin Bot nội bộ nào.</span>`;
-
-      // Disabled commands
       $("disabledCmdsList").innerHTML = (g.disabled_commands || []).map((c) => `
         <span class="tag-chip">🚫 /${c} <button onclick="execCmd('toggle_disabled_cmd', true, {command_name:'${c}'})">✕</button></span>
       `).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa cấm lệnh nào trong server này.</span>`;
 
-      // Logs
-      const logs = (stateData.logs || []).filter((l) => l.guild_id === g.id || l.guild_id === "global").slice(0, 8);
+      const logs = (stateData.logs || []).filter((l) => String(l.guild_id) === String(g.id) || l.guild_id === "global" || l.guild_id === 0).slice(0, 10);
       $("logsTbody").innerHTML = logs.map((l) => `
         <tr><td><strong>${l.actor}</strong></td><td>${l.action}</td><td style="color:var(--muted);">${l.detail}</td><td><span class="badge-ok">Thành công</span></td></tr>
       `).join("") || `<tr><td colspan="4" style="color:var(--muted);">Chưa có thao tác nào gần đây.</td></tr>`;
@@ -2554,30 +3024,31 @@
 
     function switchTab(tab, btn) {
       document.querySelectorAll(".side-item").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      ["overview", "antinuke", "backup", "community", "welcome", "settings", "moderation", "messages", "leaderboard", "docs", "owner"].forEach((t) => {
+      if (btn) btn.classList.add("active");
+      ["overview", "antinuke", "backup", "community", "welcome", "settings", "moderation", "messages", "docs", "owner"].forEach((t) => {
         const el = $(`tab-${t}`);
         if (el) el.classList.toggle("hidden", t !== tab);
       });
-      $("bcTab").textContent = btn.textContent.replace("👑", "").trim();
+      if (btn) $("bcTab").textContent = btn.textContent.replace("👑", "").trim();
+      if (tab === "owner") renderOwnerConsole();
     }
 
-    async function execCmd(action, needsGuild, extra = {}) {
+    async function execCmd(action, needsGuild, extra = {}, onSuccess = null) {
       const gid = $("guildSelect").value;
       if (needsGuild && !gid) return toast("Vui lòng chọn Server trước!", true);
       const activeBtn = document.activeElement && document.activeElement.tagName === "BUTTON" ? document.activeElement : null;
       const prevTxt = activeBtn ? activeBtn.textContent : "";
       if (activeBtn) { activeBtn.disabled = true; activeBtn.style.opacity = "0.65"; }
       const cmdId = `cmd_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-      const bridgeBase = action.startsWith("antinuke_") ? `${FIREBASE_BASE}/web_bridge_anti` : `${FIREBASE_BASE}/web_bridge`;
+      const bridgeBase = (action.startsWith("antinuke_") && action !== "antinuke_toggle_extra") ? `${FIREBASE_BASE}/web_bridge_anti` : `${FIREBASE_BASE}/web_bridge`;
       const payload = { action, guild_id: gid || null, oauth_token: session.oauthToken || "", ...extra };
-      toast(`⏳ Đang gửi lệnh ${action}...`);
+      toast(`⏳ Đang thực thi ${action}...`);
       try {
         await fetch(`${bridgeBase}/queue/${cmdId}.json`, {
           method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
         });
-        for (let i = 0; i < 16; i++) {
-          await new Promise((r) => setTimeout(r, 650));
+        for (let i = 0; i < 18; i++) {
+          await new Promise((r) => setTimeout(r, 600));
           const res = await fetch(`${bridgeBase}/results/${cmdId}.json`);
           const data = await res.json();
           if (data) {
@@ -2591,8 +3062,9 @@
                 (data.issues.length ? data.issues.map((x) => `<div>${x}</div>`).join("") : "<div style='color:var(--green);'>✅ Không phát hiện lỗ hổng!</div>") +
                 (data.goods || []).map((x) => `<div>${x}</div>`).join("");
             }
+            if (typeof onSuccess === "function") onSuccess(data);
             await syncState();
-            return;
+            return data;
           }
         }
         toast("Bot chưa phản hồi — hãy kiểm tra bot đã chạy bản mới nhất chưa!", true);
@@ -2624,7 +3096,100 @@
         bad_words: $("amBadWords").value || "",
       });
     }
-    function sendTicketPanel() { execCmd("send_ticket_panel", true, { channel_id: $("ticketChSelect").value }); }
+
+    // Ticket Studio Pro Handlers
+    function addTicketRoleDraft() {
+      const rid = $("tkSupportRolePicker")?.value;
+      if (!rid) return;
+      if (!tkDraftRoles.includes(String(rid))) tkDraftRoles.push(String(rid));
+      renderTicketDraftUI(getCurrentGuildObj());
+    }
+    function removeTicketRoleDraft(rid) {
+      tkDraftRoles = tkDraftRoles.filter((x) => String(x) !== String(rid));
+      renderTicketDraftUI(getCurrentGuildObj());
+    }
+    function addTicketButtonDraft() {
+      const lbl = ($("tkNewBtnLabel")?.value || "").trim();
+      const emj = ($("tkNewBtnEmoji")?.value || "").trim();
+      const st = $("tkNewBtnStyle")?.value || "primary";
+      if (!lbl) return toast("Nhập tên nút Ticket!", true);
+      const slug = lbl.normalize("NFKD").replace(/[^\w]/g, "").toLowerCase().slice(0, 18) || `btn${Date.now() % 1000}`;
+      const existIdx = tkDraftButtons.findIndex((b) => b.id === slug || b.label.toLowerCase() === lbl.toLowerCase());
+      if (existIdx >= 0) {
+        tkDraftButtons[existIdx] = { id: slug, label: lbl, emoji: emj, style: st };
+      } else {
+        if (tkDraftButtons.length >= 5) return toast("Tối đa 5 nút trên 1 bảng Ticket!", true);
+        tkDraftButtons.push({ id: slug, label: lbl, emoji: emj, style: st });
+      }
+      $("tkNewBtnLabel").value = "";
+      $("tkNewBtnEmoji").value = "";
+      renderTicketDraftUI(getCurrentGuildObj());
+    }
+    function removeTicketButtonDraft(idx) {
+      if (tkDraftButtons.length <= 1) return toast("Bảng Ticket phải có ít nhất 1 nút!", true);
+      tkDraftButtons.splice(idx, 1);
+      renderTicketDraftUI(getCurrentGuildObj());
+    }
+    function resetTicketButtonsDraft() {
+      tkDraftButtons = DEFAULT_TK_BTNS.map((b) => ({ ...b }));
+      renderTicketDraftUI(getCurrentGuildObj());
+    }
+    function saveTicketStudio(publishNow) {
+      execCmd("save_ticket_config", true, {
+        channel_id: $("ticketChSelect")?.value || "",
+        category_id: $("ticketCatSelect")?.value || "",
+        support_role_ids: tkDraftRoles,
+        title: $("tkTitleInput")?.value || "🎫 TRUNG TÂM HỖ TRỢ & TICKET",
+        description: $("tkDescInput")?.value || "",
+        color: $("tkColorInput")?.value || "#5865f2",
+        banner_url: $("tkBannerInput")?.value || "",
+        buttons: tkDraftButtons,
+        publish: !!publishNow,
+      });
+    }
+
+    // Auto-Responder & TempVoice & PickRole Web Handlers
+    function saveAutoResponderWeb() {
+      const trig = ($("arTriggerInput")?.value || "").trim();
+      const rep = ($("arReplyInput")?.value || "").trim();
+      const mode = $("arModeSelect")?.value || "exact";
+      if (!trig || !rep) return toast("Nhập đủ Từ khóa và Nội dung trả lời!", true);
+      execCmd("ar_save", true, { trigger: trig, reply: rep, mode });
+      $("arTriggerInput").value = "";
+      $("arReplyInput").value = "";
+    }
+    function clearAllAutoRespondersWeb() {
+      if (!confirm("Xóa toàn bộ từ khóa Auto-Responder của Server này?")) return;
+      execCmd("ar_delete", true, { clear_all: true });
+    }
+    function saveTempVoiceWeb(createHub) {
+      execCmd("save_tempvoice_config", true, {
+        hub_id: $("tvHubSelect")?.value || "",
+        category_id: $("tvCatSelect")?.value || "",
+        name_template: $("tvNameTplInput")?.value || "💖・Phòng Của {user}",
+        default_limit: Number($("tvLimitInput")?.value || 0),
+        fun_messages: !!$("tvFunMsgChk")?.checked,
+        create_hub: !!createHub,
+      });
+    }
+    function addPickRoleDraft() {
+      const em = ($("prEmojiInput")?.value || "").trim();
+      const rid = $("prRoleSelect")?.value || "";
+      if (!em || !rid) return toast("Nhập Emoji và chọn Role!", true);
+      if (prDraftItems.length >= 20) return toast("Tối đa 20 Role mỗi bảng!", true);
+      prDraftItems.push({ emoji: em, role_id: rid });
+      $("prEmojiInput").value = "";
+      renderPickRoleDraftUI(getCurrentGuildObj());
+    }
+    function publishPickRoleWeb() {
+      if (!prDraftItems.length) return toast("Hãy bấm '+ Thêm Cặp Emoji-Role' ít nhất 1 dòng trước!", true);
+      execCmd("publish_pickrole", true, {
+        channel_id: $("prChSelect")?.value || "",
+        title: ($("prTitleInput")?.value || "").trim() || "✨ HÃY CHỌN ROLE CỦA BẠN",
+        subtitle: ($("prSubInput")?.value || "").trim() || "Thả biểu tượng cảm xúc tương ứng bên dưới để nhận hoặc gỡ Role:",
+        items: prDraftItems,
+      }, () => { prDraftItems = []; renderPickRoleDraftUI(getCurrentGuildObj()); });
+    }
 
     let dirtySection = null;
     function markDirty(sec) { dirtySection = sec; $("floatingSaveBar")?.classList.add("show"); }
@@ -2641,12 +3206,11 @@
       { id: "overview", label: "Tổng Quan Server", desc: "Thống kê & biểu đồ" },
       { id: "antinuke", label: "Anti-Nuke & Whitelist", desc: "20 lớp bảo vệ, Whitelist 3 tầng, Verify Gate" },
       { id: "backup", label: "Backup & An Ninh", desc: "Smart Backup, Rollback 3 mốc, Audit" },
-      { id: "community", label: "Cộng Đồng Pro", desc: "AutoMod, Ticket, Temp Voice, Auto-Responder" },
-      { id: "welcome", label: "Welcome & Leave", desc: "Chào mừng kiểu Mimu & Auto-Role" },
-      { id: "settings", label: "Cài Đặt Server", desc: "Kênh log, stats, admin, cấm lệnh" },
-      { id: "moderation", label: "Quản Trị & Kỷ Luật", desc: "Kick, Ban, Mute, Purge" },
-      { id: "messages", label: "Tin Nhắn, Poll & Giveaway", desc: "Gửi thông báo & tạo Giveaway" },
-      { id: "leaderboard", label: "Top Đại Gia", desc: "Bảng xếp hạng Economy" },
+      { id: "community", label: "Cộng Đồng Pro", desc: "AutoMod, Ticket Đa Role, Auto-Responder, Pick Role" },
+      { id: "welcome", label: "Welcome & Leave", desc: "Aurora Card PNG & Nút Chào tag đôi" },
+      { id: "settings", label: "Cài Đặt Server", desc: "Kênh log, stats, mốc mời role, cấm lệnh" },
+      { id: "moderation", label: "Quản Trị, Kỷ Luật & CapRole", desc: "Slowmode, Nuke, Kick/Ban/Unmute, /caprole" },
+      { id: "messages", label: "Thông Báo V2, Poll & Giveaway", desc: "Components V2, Poll & Quản lý Giveaway" },
       { id: "docs", label: "Hướng Dẫn & FAQ", desc: "Kiến trúc 2 Bot & xử lý lỗi" },
     ];
     function openCmdPalette() {
@@ -2659,7 +3223,8 @@
       const q = ($("cmdkInput")?.value || "").trim().toLowerCase();
       const box = $("cmdkList");
       if (!box) return;
-      const items = CMDK_TABS.filter((x) => !q || x.label.toLowerCase().includes(q) || x.desc.toLowerCase().includes(q));
+      const baseTabs = session.user?.isBotOwner ? [...CMDK_TABS, { id: "owner", label: "👑 Điều Khiển Bot (Owner)", desc: "RAM, Reload Cog, Danh sách Server, Phát loa" }] : CMDK_TABS;
+      const items = baseTabs.filter((x) => !q || x.label.toLowerCase().includes(q) || x.desc.toLowerCase().includes(q));
       box.innerHTML = items.map((x) => `
         <button class="cmdk-item" onclick="closeCmdPalette(); const b=document.querySelector('.side-item[data-tab=\'${x.id}\']'); if(b) switchTab('${x.id}', b);">
           <span><strong>${x.label}</strong></span>
@@ -2708,26 +3273,38 @@
       $("wlcColor").value = p.wColor; $("wlcTitle").value = p.wTitle; $("wlcMsg").value = p.wMsg;
       $("leaveColor").value = p.lColor; $("leaveTitle").value = p.lTitle; $("leaveMsg").value = p.lMsg;
       updateWlcLeavePreview();
-      toast("✨ Đã nạp mẫu giao diện! Bấm 💾 Lưu Welcome / Leave để áp dụng.");
+      markDirty("welcome");
+      toast("✨ Đã nạp mẫu Aurora! Bấm 💾 Lưu Welcome / Leave để áp dụng.");
     }
     function updateWlcLeavePreview() {
-      const sName = $("sideSrvName")?.textContent || "Server";
-      const fmt = (s) => (s || "").replace(/\{user\}/g, "@ThànhViên").replace(/\{username\}/g, "ThànhViên").replace(/\{server\}/g, sName).replace(/\{member_count\}/g, "128").replace(/\{joined_at\}/g, "2 tháng trước").replace(/\{inviter\}/g, "@NgườiMời").replace(/\{invites\}/g, "12");
+      const sName = cleanFancyTxt($("sideSrvName")?.textContent || "Server");
+      const fmt = (s) => (s || "").replace(/\{user\}/g, "@ThànhViên").replace(/\{username\}/g, "ThànhViên").replace(/\{server\}/g, sName).replace(/\{member_count\}/g, "195").replace(/\{joined_at\}/g, "2 tháng trước").replace(/\{inviter\}/g, "@NgườiMời").replace(/\{invites\}/g, "12");
       const wc = $("wlcColor").value || "#f472b6";
       $("wlcLiveBox").style.borderLeftColor = wc;
       if ($("wlcPrevCardMock")) $("wlcPrevCardMock").style.borderColor = wc;
       if ($("wlcPrevAvaRing")) $("wlcPrevAvaRing").style.borderColor = wc;
-      if ($("wlcPrevCardBadge")) { $("wlcPrevCardBadge").style.color = wc; $("wlcPrevCardBadge").textContent = `WELCOME TO ${sName.toUpperCase()}`; }
+      if ($("wlcPrevPill1")) $("wlcPrevPill1").style.background = wc;
+      if ($("wlcPrevCardBadge")) {
+        $("wlcPrevCardBadge").style.color = wc;
+        $("wlcPrevCardBadge").style.borderColor = wc;
+        $("wlcPrevCardBadge").textContent = `CHÀO MỪNG ĐẾN VỚI ${sName.toUpperCase()}`;
+      }
       $("wlcPrevTitle").textContent = fmt($("wlcTitle").value);
       $("wlcPrevMsg").textContent = fmt($("wlcMsg").value);
       const wb = ($("wlcBanner").value || "").trim();
       $("wlcPrevImg").classList.toggle("hidden", !wb.startsWith("http"));
       if (wb.startsWith("http")) $("wlcPrevImg").src = wb;
+
       const lc = $("leaveColor").value || "#fb7185";
       $("leaveLiveBox").style.borderLeftColor = lc;
       if ($("leavePrevCardMock")) $("leavePrevCardMock").style.borderColor = lc;
       if ($("leavePrevAvaRing")) $("leavePrevAvaRing").style.borderColor = lc;
-      if ($("leavePrevCardBadge")) { $("leavePrevCardBadge").style.color = lc; $("leavePrevCardBadge").textContent = `GOODBYE FROM ${sName.toUpperCase()}`; }
+      if ($("leavePrevPill1")) $("leavePrevPill1").style.background = lc;
+      if ($("leavePrevCardBadge")) {
+        $("leavePrevCardBadge").style.color = lc;
+        $("leavePrevCardBadge").style.borderColor = lc;
+        $("leavePrevCardBadge").textContent = `TẠM BIỆT KHỎI ${sName.toUpperCase()}`;
+      }
       $("leavePrevTitle").textContent = fmt($("leaveTitle").value);
       $("leavePrevMsg").textContent = fmt($("leaveMsg").value);
       const lb = ($("leaveBanner").value || "").trim();
@@ -2747,7 +3324,7 @@
         dm_enabled: $("wlcDmEnabled").checked,
         dm_message: $("wlcDmMsg").value,
         card_enabled: $("wlcCardEnabled") ? $("wlcCardEnabled").checked : true,
-        delete_after: $("wlcDeleteAfter") ? Number($("wlcDeleteAfter").value || 0) : 0,
+        delete_after: Number($("wlcDeleteAfter")?.value || 0),
       });
     }
     function saveLeaveCfg() {
@@ -2760,7 +3337,7 @@
         color: $("leaveColor").value,
         banner_url: $("leaveBanner").value,
         card_enabled: $("leaveCardEnabled") ? $("leaveCardEnabled").checked : true,
-        delete_after: $("leaveDeleteAfter") ? Number($("leaveDeleteAfter").value || 0) : 0,
+        delete_after: Number($("leaveDeleteAfter")?.value || 0),
       });
     }
     function addInviteRole() {
@@ -2768,12 +3345,6 @@
       if (!cnt || !rid) return toast("Nhập số lượt mời và chọn Role!", true);
       execCmd("invite_role_add", true, { invites: cnt, role_id: rid });
       $("invRoleCount").value = "";
-    }
-    function addBotAdmin() {
-      const uid = ($("botAdminIdInput").value || "").trim();
-      if (!uid) return toast("Nhập User ID!", true);
-      execCmd("bot_admin_add", true, { user_id: uid });
-      $("botAdminIdInput").value = "";
     }
     function launchGiveaway() {
       const cid = $("gaChannelSelect").value, prize = ($("gaPrize").value || "").trim();
@@ -2784,16 +3355,54 @@
     }
     function toggleDisableCmd() { const v = ($("disableCmdInput").value || "").trim(); if (!v) return toast("Nhập tên lệnh!", true); execCmd("toggle_disabled_cmd", true, { command_name: v }); $("disableCmdInput").value = ""; }
     function modChannelAction(act) { execCmd(act, true, { channel_id: $("modChannelSelect").value }); }
+    function setSlowmodeWeb() {
+      execCmd("channel_slowmode", true, { channel_id: $("modChannelSelect").value, seconds: Number($("modSlowmodeSec")?.value || 0) });
+    }
+    function nukeChannelWeb() {
+      if (!confirm("⚠️ CẢNH BÁO: Thao tác này sẽ nhân bản kênh và XÓA SẠCH 100% lịch sử tin nhắn cũ của kênh đã chọn. Tiếp tục?")) return;
+      execCmd("channel_nuke", true, { channel_id: $("modChannelSelect").value });
+    }
     function purgeChannel(amt) { execCmd("channel_purge", true, { channel_id: $("modChannelSelect").value, amount: amt }); }
     function modUserAction(act) {
       const uid = ($("modUserId").value || "").trim();
       if (!uid) return toast("Nhập User ID thành viên!", true);
       execCmd(act, true, { user_id: uid, reason: ($("modReason").value || "").trim(), minutes: Number($("modMuteMin").value || 10) });
     }
+    function inspectWarningsWeb() {
+      const uid = ($("modUserId").value || "").trim();
+      if (!uid) return toast("Nhập User ID cần xem cảnh cáo!", true);
+      execCmd("mod_warnings_get", true, { user_id: uid }, (data) => {
+        const box = $("modWarnPreviewBox");
+        if (!box) return;
+        const ws = data.warnings || [];
+        box.classList.remove("hidden");
+        box.innerHTML = ws.length
+          ? `<strong>📋 Lịch sử cảnh cáo (${ws.length} lần):</strong><br>` + ws.map((w, i) => `#${i + 1} • ${w.reason} <span style="color:var(--muted);">(bởi ${w.by})</span>`).join("<br>")
+          : `✅ Thành viên ID <code>${uid}</code> chưa có cảnh cáo nào.`;
+      });
+    }
+    function grantTempRoleWeb() {
+      const uid = ($("trUserId")?.value || "").trim();
+      const rid = $("trRoleSelect")?.value || "";
+      const dur = ($("trDuration")?.value || "").trim();
+      const reason = ($("trReason")?.value || "").trim();
+      if (!uid || !rid || !dur) return toast("Nhập User ID, chọn Role và thời hạn (VD: 30m, 2h, 7d)!", true);
+      execCmd("temp_role_grant", true, { user_id: uid, role_id: rid, duration: dur, reason });
+      $("trUserId").value = "";
+    }
     async function sendChannelMsg() {
       const cid = $("channelSelect").value, message = ($("msgBody").value || "").trim(), title = ($("msgTitle").value || "").trim();
       if (!cid || !message) return toast("Chọn kênh và nhập nội dung!", true);
-      await execCmd("send_message", true, { channel_id: cid, title, message, as_embed: true });
+      await execCmd("send_message", true, {
+        channel_id: cid,
+        title,
+        message,
+        mode: $("msgModeSelect")?.value || "v2",
+        color: $("msgColorInput")?.value || "#facc15",
+        image_url: ($("msgImgUrl")?.value || "").trim(),
+        btn_label: ($("msgBtnLabel")?.value || "").trim(),
+        btn_url: ($("msgBtnUrl")?.value || "").trim(),
+      });
       $("msgBody").value = "";
     }
     async function sendPoll() {
@@ -2802,22 +3411,74 @@
       await execCmd("send_poll", true, { channel_id: cid, question });
       $("pollQuestion").value = "";
     }
-    async function sendBroadcast() {
-      const message = ($("bcBody").value || "").trim();
-      if (!message) return toast("Nhập nội dung phát loa!", true);
-      await execCmd("broadcast", false, { message });
-      $("bcBody").value = "";
+
+    // Supreme Owner Console Actions
+    function ownerTriggerOffBot() {
+      execCmd("offbot", false, {
+        title: ($("ownOffTitle")?.value || "").trim() || "🔧 BOT ĐANG TẠM BẢO TRÌ",
+        message: ($("ownOffMsg")?.value || "").trim() || "Hệ thống đang tạm ngưng để nâng cấp tính năng mới.",
+      });
+    }
+    function ownerReloadCogWeb() {
+      const cog = $("ownReloadCogSel")?.value || "all";
+      execCmd("owner_reload_cog", false, { cog, sync_after: false });
+    }
+    function ownerToggleQuestMaint() {
+      execCmd("toggle_quest_maintenance", false, { reason: ($("ownQuestReason")?.value || "").trim() });
+    }
+    function ownerInspectWalletWeb() {
+      const uid = ($("ownMoneyUid")?.value || "").trim();
+      if (!uid) return toast("Nhập User ID cần tra cứu!", true);
+      execCmd("owner_inspect_wallet", false, { user_id: uid }, (data) => {
+        if ($("ownWalletInspectBox")) $("ownWalletInspectBox").textContent = `👛 ${data.username} (${uid}): ${Number(data.balance || 0).toLocaleString("vi-VN")} đ`;
+      });
     }
     function ownerAddMoney() {
       const uid = ($("ownMoneyUid").value || "").trim(), amt = ($("ownMoneyAmt").value || "").trim();
-      if (!uid || !amt) return toast("Nhập đủ User ID và số tiền!", true);
-      execCmd("owner_add_money", false, { user_id: uid, amount: amt });
+      if (!uid || !amt) return toast("Nhập đủ User ID và số tiền (VD: 500k, -100k, =0)!", true);
+      execCmd("owner_add_money", false, { user_id: uid, amount: amt }, (data) => {
+        if ($("ownWalletInspectBox") && data.balance != null) $("ownWalletInspectBox").textContent = `👛 Số dư mới của ${uid}: ${Number(data.balance).toLocaleString("vi-VN")} đ`;
+      });
     }
     function ownerSetStatus() {
       const txt = ($("ownStatusTxt").value || "").trim();
       if (!txt) return toast("Nhập dòng trạng thái mới!", true);
-      execCmd("owner_set_status", false, { status_text: txt });
+      execCmd("owner_set_status", false, {
+        status_text: txt,
+        status_type: $("ownStatusType")?.value || "online",
+        activity_type: $("ownActivityType")?.value || "playing",
+      });
     }
+    async function sendBroadcast() {
+      const message = ($("bcBody").value || "").trim();
+      const title = ($("bcTitle")?.value || "").trim();
+      if (!message) return toast("Nhập nội dung phát loa!", true);
+      if (!confirm("Phát loa thông báo này tới toàn bộ máy chủ Bot đang tham gia?")) return;
+      await execCmd("broadcast", false, { title, message });
+      $("bcBody").value = "";
+    }
+    function ownerFetchInvite(gid) {
+      execCmd("owner_get_guild_invite", false, { target_guild_id: gid }, (data) => {
+        if (data.invite_url) {
+          navigator.clipboard?.writeText(data.invite_url).catch(() => {});
+          window.open(data.invite_url, "_blank");
+        }
+      });
+    }
+    function ownerLeaveGuildWeb(gid, gname) {
+      if (!confirm(`⚠️ Bạn có chắc chắn muốn cho Bot RỜI KHỎI máy chủ "${gname}" (${gid}) không?`)) return;
+      execCmd("owner_leave_guild", false, { target_guild_id: gid });
+    }
+
+    // Tự động đồng bộ nền nhẹ nhàng mỗi 12s khi đang mở Dashboard
+    setInterval(() => {
+      if (session.user && !$("dashView").classList.contains("hidden")) {
+        const tag = document.activeElement?.tagName;
+        if (!["INPUT", "TEXTAREA", "SELECT"].includes(tag) && !dirtySection) {
+          syncState();
+        }
+      }
+    }, 12000);
 
     function applyRouteFromHash() {
       const h = window.location.hash || "#/";
