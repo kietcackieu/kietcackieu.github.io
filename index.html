@@ -1295,7 +1295,7 @@
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">🎉 Thiết Lập Welcome &amp; Leave (Kiểu Mimu • Setup 1 Chạm)</h2>
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">
             Chọn nhanh mẫu giao diện đẹp bên dưới hoặc tự chỉnh chữ, màu, ảnh Banner &amp; Auto-Role. Hỗ trợ:
-            <code>{user}</code>, <code>{username}</code>, <code>{server}</code>, <code>{member_count}</code>, <code>{joined_at}</code>.
+            <code>{user}</code>, <code>{username}</code>, <code>{server}</code>, <code>{member_count}</code>, <code>{joined_at}</code>, <code>{inviter}</code>, <code>{invites}</code>.
           </p>
           <div class="panel-card" style="padding:14px 16px;margin-bottom:16px;">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
@@ -1310,15 +1310,35 @@
           </div>
           <div class="two-col" style="margin-bottom:16px;">
             <div style="background:#2b2d31;border-radius:10px;padding:12px;border-left:4px solid #f472b6;" id="wlcLiveBox">
-              <div style="font-size:0.7rem;color:#949ba4;margin-bottom:6px;">XEM TRƯỚC THẺ WELCOME</div>
+              <div style="font-size:0.7rem;color:#949ba4;margin-bottom:6px;">XEM TRƯỚC THẺ WELCOME (CARD PNG + COMPONENTS V2)</div>
               <div style="font-weight:800;font-size:0.9rem;color:#fff;margin-bottom:4px;" id="wlcPrevTitle">✧･ﾟ CHÀO MỪNG ･ﾟ✧</div>
               <div style="font-size:0.8rem;color:#dbdee1;white-space:pre-line;line-height:1.5;" id="wlcPrevMsg"></div>
+              <div id="wlcPrevCardMock" style="margin-top:8px;background:linear-gradient(135deg,#0f121b,#191e2e);border:1.5px solid #f472b6;border-radius:10px;padding:12px;display:flex;align-items:center;gap:12px;">
+                <div id="wlcPrevAvaRing" style="width:52px;height:52px;border-radius:50%;background:#1e293b;border:2.5px solid #f472b6;display:grid;place-items:center;font-weight:900;font-size:1.1rem;flex-shrink:0;">👤</div>
+                <div style="min-width:0;">
+                  <div id="wlcPrevCardBadge" style="font-size:0.65rem;font-weight:800;color:#f472b6;text-transform:uppercase;">WELCOME TO SERVER</div>
+                  <div style="font-weight:800;font-size:0.92rem;color:#fff;">@ThànhViên</div>
+                  <div style="font-size:0.72rem;color:#94a3b8;">Thành viên thứ #128</div>
+                </div>
+              </div>
               <img id="wlcPrevImg" class="hidden" style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;margin-top:8px;" alt="" />
+              <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+                <span style="background:#248046;color:#fff;font-size:0.7rem;font-weight:700;padding:4px 9px;border-radius:5px;">👋 Chào Bạn Mới</span>
+                <span style="background:#4e5058;color:#fff;font-size:0.7rem;font-weight:700;padding:4px 9px;border-radius:5px;">📜 Thông Tin Server</span>
+              </div>
             </div>
             <div style="background:#2b2d31;border-radius:10px;padding:12px;border-left:4px solid #fb7185;" id="leaveLiveBox">
-              <div style="font-size:0.7rem;color:#949ba4;margin-bottom:6px;">XEM TRƯỚC THẺ LEAVE</div>
+              <div style="font-size:0.7rem;color:#949ba4;margin-bottom:6px;">XEM TRƯỚC THẺ LEAVE (CARD PNG)</div>
               <div style="font-weight:800;font-size:0.9rem;color:#fff;margin-bottom:4px;" id="leavePrevTitle">✧･ﾟ TẠM BIỆT ･ﾟ✧</div>
               <div style="font-size:0.8rem;color:#dbdee1;white-space:pre-line;line-height:1.5;" id="leavePrevMsg"></div>
+              <div id="leavePrevCardMock" style="margin-top:8px;background:linear-gradient(135deg,#0f121b,#191e2e);border:1.5px solid #fb7185;border-radius:10px;padding:12px;display:flex;align-items:center;gap:12px;">
+                <div id="leavePrevAvaRing" style="width:52px;height:52px;border-radius:50%;background:#1e293b;border:2.5px solid #fb7185;display:grid;place-items:center;font-weight:900;font-size:1.1rem;flex-shrink:0;">👤</div>
+                <div style="min-width:0;">
+                  <div id="leavePrevCardBadge" style="font-size:0.65rem;font-weight:800;color:#fb7185;text-transform:uppercase;">GOODBYE FROM SERVER</div>
+                  <div style="font-weight:800;font-size:0.92rem;color:#fff;">@ThànhViên</div>
+                  <div style="font-size:0.72rem;color:#94a3b8;">Còn lại 128 thành viên</div>
+                </div>
+              </div>
               <img id="leavePrevImg" class="hidden" style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;margin-top:8px;" alt="" />
             </div>
           </div>
@@ -1353,6 +1373,13 @@
               <div>
                 <label style="font-size:0.78rem;color:var(--muted);">Tự động cấp Role khi vào Server (Auto-Role)</label>
                 <select id="wlcAutoRole" class="input" style="margin-top:4px;"></select>
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="wlcCardEnabled" checked onchange="markDirty('welcome')" /> 🖼️ Tự động vẽ Card PNG (Avatar + Tên + Thứ tự thành viên)
+              </label>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <label style="font-size:0.78rem;color:var(--muted);white-space:nowrap;">⏱️ Tự xóa sau (giây, 0 = giữ):</label>
+                <input id="wlcDeleteAfter" type="number" min="0" max="86400" class="input" style="max-width:100px;" value="0" oninput="markDirty('welcome')" />
               </div>
               <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
                 <input type="checkbox" id="wlcDmEnabled" /> Gửi thêm tin nhắn chào mừng riêng qua DM
@@ -1390,6 +1417,13 @@
               <div>
                 <label style="font-size:0.78rem;color:var(--muted);">Link Ảnh / GIF Banner (tùy chọn)</label>
                 <input id="leaveBanner" oninput="updateWlcLeavePreview()" class="input" style="margin-top:4px;" placeholder="https://..." />
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="leaveCardEnabled" checked onchange="markDirty('leave')" /> 🖼️ Tự động vẽ Leave Card PNG
+              </label>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <label style="font-size:0.78rem;color:var(--muted);white-space:nowrap;">⏱️ Tự xóa sau (giây, 0 = giữ):</label>
+                <input id="leaveDeleteAfter" type="number" min="0" max="86400" class="input" style="max-width:100px;" value="0" oninput="markDirty('leave')" />
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;">
                 <button class="btn btn-gold btn-rect" onclick="saveLeaveCfg()">💾 Lưu Leave</button>
@@ -1761,6 +1795,9 @@
         { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/rollback", alias: "/verify", role: "Chủ Server", cls: "cb-own", desc: "Lùi về 1 trong 3 bản Snapshot lịch sử (/rollback) hoặc tạo cổng xác minh Anti-Raid (/verify).", usage: "/rollback", ex: "/rollback" },
         { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/whitelist", alias: ",whitelist", role: "Chủ Server", cls: "cb-own", desc: "Quản lý Whitelist 3 tầng (mod/admin/owner) cho cả thành viên, bot và Role miễn trừ.", usage: "/whitelist <them|xoa|xem> [member|role]", ex: "/whitelist them @BotTinCay" },
         { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/antinuke_audit", alias: ",audit", role: "Chủ Server", cls: "cb-own", desc: "Quét lỗ hổng bảo mật toàn Server, chấm điểm 0–100 và chỉ ra bot/role nguy hiểm.", usage: "/antinuke_audit", ex: "/antinuke_audit" },
+        { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/gocachly", alias: "Unquarantine", role: "Chủ Server", cls: "cb-own", desc: "Gỡ trạng thái Cách Ly (Quarantine) và khôi phục lại toàn bộ Role cũ cho thành viên.", usage: "/gocachly <thanh_vien>", ex: "/gocachly @User" },
+
+        { sub: "Kỷ Luật & Dọn Dẹp", name: "/caprole", alias: "Temp Role", role: "Admin", cls: "cb-adm", desc: "Cấp Role có thời hạn cho thành viên (tự động thu hồi khi hết giờ, hỗ trợ 30m, 2h, 7d).", usage: "/caprole <thanh_vien> <vai_tro> <thoi_gian>", ex: "/caprole @Ban @VIP 7d" },
 
         { sub: "Kỷ Luật & Dọn Dẹp", name: "/warn", alias: "/warn add|list|clear", role: "Admin", cls: "cb-adm", desc: "Cảnh cáo thành viên vi phạm, xem lịch sử cảnh cáo hoặc xóa cảnh cáo.", usage: "/warn add <member> <lý_do>", ex: "/warn add @User Spam" },
         { sub: "Kỷ Luật & Dọn Dẹp", name: "/kick", alias: "/ban /unban", role: "Admin", cls: "cb-adm", desc: "Đuổi (Kick), cấm vĩnh viễn (Ban) hoặc gỡ cấm (Unban) thành viên vi phạm.", usage: "/ban <member> [lý_do]", ex: "/ban @Spammer Phá rối" },
@@ -2474,12 +2511,16 @@
       $("wlcBanner").value = g.welcome_banner_url || "";
       $("wlcDmEnabled").checked = !!g.welcome_dm_enabled;
       $("wlcDmMsg").value = g.welcome_dm_message || "";
+      if ($("wlcCardEnabled")) $("wlcCardEnabled").checked = g.welcome_card_enabled !== false;
+      if ($("wlcDeleteAfter")) $("wlcDeleteAfter").value = g.welcome_delete_after || 0;
 
       $("leaveEnabled").checked = !!g.leave_enabled;
       $("leaveTitle").value = g.leave_title || "";
       $("leaveMsg").value = g.leave_message || "";
       $("leaveColor").value = (g.leave_color && g.leave_color.startsWith("#")) ? g.leave_color : "#ef4444";
       $("leaveBanner").value = g.leave_banner_url || "";
+      if ($("leaveCardEnabled")) $("leaveCardEnabled").checked = g.leave_card_enabled !== false;
+      if ($("leaveDeleteAfter")) $("leaveDeleteAfter").value = g.leave_delete_after || 0;
       updateWlcLeavePreview();
 
       // Extra setup sync
@@ -2514,7 +2555,7 @@
     function switchTab(tab, btn) {
       document.querySelectorAll(".side-item").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      ["overview", "antinuke", "backup", "welcome", "settings", "moderation", "messages", "leaderboard", "owner"].forEach((t) => {
+      ["overview", "antinuke", "backup", "community", "welcome", "settings", "moderation", "messages", "leaderboard", "docs", "owner"].forEach((t) => {
         const el = $(`tab-${t}`);
         if (el) el.classList.toggle("hidden", t !== tab);
       });
@@ -2591,6 +2632,8 @@
     function resetDirty() { clearDirty(); renderDashboard(); toast("Đã khôi phục giá trị cũ!"); }
     function commitDirtySave() {
       if (dirtySection === "community") return saveAutomodConfig();
+      if (dirtySection === "welcome") return saveWelcomeCfg();
+      if (dirtySection === "leave") return saveLeaveCfg();
       clearDirty();
     }
 
@@ -2669,14 +2712,22 @@
     }
     function updateWlcLeavePreview() {
       const sName = $("sideSrvName")?.textContent || "Server";
-      const fmt = (s) => (s || "").replace(/\{user\}/g, "@ThànhViên").replace(/\{username\}/g, "ThànhViên").replace(/\{server\}/g, sName).replace(/\{member_count\}/g, "128").replace(/\{joined_at\}/g, "2 tháng trước");
-      $("wlcLiveBox").style.borderLeftColor = $("wlcColor").value || "#f472b6";
+      const fmt = (s) => (s || "").replace(/\{user\}/g, "@ThànhViên").replace(/\{username\}/g, "ThànhViên").replace(/\{server\}/g, sName).replace(/\{member_count\}/g, "128").replace(/\{joined_at\}/g, "2 tháng trước").replace(/\{inviter\}/g, "@NgườiMời").replace(/\{invites\}/g, "12");
+      const wc = $("wlcColor").value || "#f472b6";
+      $("wlcLiveBox").style.borderLeftColor = wc;
+      if ($("wlcPrevCardMock")) $("wlcPrevCardMock").style.borderColor = wc;
+      if ($("wlcPrevAvaRing")) $("wlcPrevAvaRing").style.borderColor = wc;
+      if ($("wlcPrevCardBadge")) { $("wlcPrevCardBadge").style.color = wc; $("wlcPrevCardBadge").textContent = `WELCOME TO ${sName.toUpperCase()}`; }
       $("wlcPrevTitle").textContent = fmt($("wlcTitle").value);
       $("wlcPrevMsg").textContent = fmt($("wlcMsg").value);
       const wb = ($("wlcBanner").value || "").trim();
       $("wlcPrevImg").classList.toggle("hidden", !wb.startsWith("http"));
       if (wb.startsWith("http")) $("wlcPrevImg").src = wb;
-      $("leaveLiveBox").style.borderLeftColor = $("leaveColor").value || "#fb7185";
+      const lc = $("leaveColor").value || "#fb7185";
+      $("leaveLiveBox").style.borderLeftColor = lc;
+      if ($("leavePrevCardMock")) $("leavePrevCardMock").style.borderColor = lc;
+      if ($("leavePrevAvaRing")) $("leavePrevAvaRing").style.borderColor = lc;
+      if ($("leavePrevCardBadge")) { $("leavePrevCardBadge").style.color = lc; $("leavePrevCardBadge").textContent = `GOODBYE FROM ${sName.toUpperCase()}`; }
       $("leavePrevTitle").textContent = fmt($("leaveTitle").value);
       $("leavePrevMsg").textContent = fmt($("leaveMsg").value);
       const lb = ($("leaveBanner").value || "").trim();
@@ -2684,6 +2735,7 @@
       if (lb.startsWith("http")) $("leavePrevImg").src = lb;
     }
     function saveWelcomeCfg() {
+      clearDirty();
       execCmd("save_welcome_config", true, {
         enabled: $("wlcEnabled").checked,
         channel_id: $("setWelcomeCh").value,
@@ -2694,9 +2746,12 @@
         auto_role_id: $("wlcAutoRole").value,
         dm_enabled: $("wlcDmEnabled").checked,
         dm_message: $("wlcDmMsg").value,
+        card_enabled: $("wlcCardEnabled") ? $("wlcCardEnabled").checked : true,
+        delete_after: $("wlcDeleteAfter") ? Number($("wlcDeleteAfter").value || 0) : 0,
       });
     }
     function saveLeaveCfg() {
+      clearDirty();
       execCmd("save_leave_config", true, {
         enabled: $("leaveEnabled").checked,
         channel_id: $("setLeaveCh").value,
@@ -2704,6 +2759,8 @@
         message: $("leaveMsg").value,
         color: $("leaveColor").value,
         banner_url: $("leaveBanner").value,
+        card_enabled: $("leaveCardEnabled") ? $("leaveCardEnabled").checked : true,
+        delete_after: $("leaveDeleteAfter") ? Number($("leaveDeleteAfter").value || 0) : 0,
       });
     }
     function addInviteRole() {
