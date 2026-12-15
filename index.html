@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bot Pro Max | Hệ Thống Bảo Vệ, Minigames &amp; Tiện Ích Discord</title>
-  <meta name="description" content="Bot Discord toàn diện với Anti-Nuke Ultra <1ms, Smart Backup, Auto Quest 24/7, Cày Huy Hiệu Vàng, Minigames và Web Dashboard đồng bộ." />
+  <title>Bot Pro Max | Hệ Thống Bảo Vệ, Nhạc, AI &amp; Tiện Ích Discord</title>
+  <meta name="description" content="Bot Discord toàn diện với Anti-Nuke Ultra <1ms, Smart Backup, Nhạc & Radio 24/7, Trợ Lý AI Linh, Minigames và Web Dashboard đồng bộ." />
   <meta name="theme-color" content="#facc15" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kietcackieu.github.io/" />
-  <meta property="og:title" content="Bot Pro Max — Anti-Nuke Ultra, Auto Quest &amp; Web Dashboard" />
-  <meta property="og:description" content="Bảo vệ máy chủ Discord dưới 1ms, tự động cày Quest 24/7, Huy Hiệu Vàng Pro Max, Minigames &amp; Web Control trực quan." />
+  <meta property="og:title" content="Bot Pro Max — Anti-Nuke Ultra, AI Linh, Nhạc &amp; Web Dashboard" />
+  <meta property="og:description" content="Bảo vệ máy chủ Discord dưới 1ms, Trợ lý AI Linh thực thi lệnh, Nhạc đa nền tảng, Minigames &amp; Web Control trực quan." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070709'/%3E%3Cpath d='M32 10L50 18V31C50 42.5 42.3 52.3 32 55C21.7 52.3 14 42.5 14 31V18L32 10Z' fill='%23facc15'/%3E%3Cpath d='M26 32L30 36L39 27' stroke='%23070709' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -380,10 +380,6 @@
       from { opacity: 0; transform: scale(0.95) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    @keyframes shimmerGold {
-      0% { background-position: -200% center; }
-      100% { background-position: 200% center; }
-    }
     .nav-wrap .pill-nav { animation: navDropIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .hero > div:first-child > * {
       opacity: 0;
@@ -442,6 +438,8 @@
     .reveal.in .showcase-card:nth-child(4) { transition-delay: 0.30s; }
     .reveal.in .showcase-card:nth-child(5) { transition-delay: 0.38s; }
     .reveal.in .showcase-card:nth-child(6) { transition-delay: 0.46s; }
+    .reveal.in .showcase-card:nth-child(7) { transition-delay: 0.54s; }
+    .reveal.in .showcase-card:nth-child(8) { transition-delay: 0.62s; }
     .strip-tabs, .strip-detail {
       opacity: 0;
       animation: fadeSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
@@ -484,7 +482,6 @@
     .cta-banner p { color: var(--muted); max-width: 560px; margin: 0 auto 22px; font-size: 0.95rem; }
 
     @media (max-width: 980px) { .showcase-grid { grid-template-columns: 1fr; } }
-
     @media (max-width: 980px) { .srv-grid { grid-template-columns: 1fr; } }
 
     @media (max-width: 980px) {
@@ -640,11 +637,11 @@
     <main class="container" id="homeMainContent">
       <section class="hero">
         <div>
-          <div class="eyebrow">⚡ Bot Đa Năng: Bảo Vệ • Minigames • Auto Quest • Tiện Ích</div>
+          <div class="eyebrow">⚡ Bot Đa Năng: Bảo Vệ • Nhạc • AI Linh • Minigames</div>
           <h1>Bot Discord duy nhất <span>mà Server của bạn</span> nên có</h1>
           <p>
-            Bảo vệ server bằng Anti-Nuke Ultra &lt;1ms &amp; Smart Backup, giải trí cùng Tài Xỉu, Bầu Cua,
-            Chứng Khoán, tự động làm Discord Quests và quản trị toàn diện ngay trên Web Dashboard.
+            Bảo vệ server bằng Anti-Nuke Ultra &lt;1ms &amp; Smart Backup, phát nhạc đa nền tảng &amp; Radio 24/7,
+            Trợ Lý AI Linh biết tự chạy lệnh, giải trí Tài Xỉu, Chứng Khoán và Web Dashboard đồng bộ.
           </p>
           <div class="hero-ctas">
             <button class="btn btn-gold" onclick="openInviteModal()">➕ Mời Bot Vào Server</button>
@@ -665,7 +662,7 @@
           </div>
         </div>
 
-        <!-- MÔ PHỎNG 100% GIAO DIỆN /ANTINUKE THẬT TRONG DISCORD -->
+        <!-- MÔ PHỎNG 100% GIAO DIỆN DISCORD -->
         <div class="dc-msg-wrap">
           <div class="dc-author-row">
             <div class="dc-author">
@@ -727,7 +724,6 @@
             <div class="dc-ephemeral hidden" id="simReply"></div>
           </div>
 
-          <!-- AUTO QUEST DISCORD UI PREVIEW -->
           <div class="dc-v2-container hidden" id="simPaneQuest" style="border-left-color:#5865f2;">
             <div class="png-sim">
               <div class="png-top-accent" style="background:linear-gradient(90deg,#5865f2,#22c55e);"></div>
@@ -736,9 +732,7 @@
                   <div class="png-title">🎯 AUTO QUEST DISCORD 24/7</div>
                   <div class="png-sub">Tự động nhận &amp; hoàn thành mọi Quest nhận Orb / Vật phẩm</div>
                 </div>
-                <div class="png-pills">
-                  <div class="png-pill-on">HOẠT ĐỘNG 24/7</div>
-                </div>
+                <div class="png-pills"><div class="png-pill-on">HOẠT ĐỘNG 24/7</div></div>
               </div>
               <div class="png-4cards">
                 <div class="png-mini-card"><span>🎬 Video Quest</span><strong style="color:#86efac;">Tự tua &amp; hoàn thành</strong></div>
@@ -760,7 +754,6 @@
             </div>
           </div>
 
-          <!-- BADGE SPOOFER (HUY HIỆU VÀNG) DISCORD UI PREVIEW -->
           <div class="dc-v2-container hidden" id="simPaneBadge" style="border-left-color:#facc15;">
             <div class="png-sim">
               <div class="png-top-accent" style="background:linear-gradient(90deg,#facc15,#f97316);"></div>
@@ -769,9 +762,7 @@
                   <div class="png-title" style="color:#facc15;">⚔️ CÀY HUY HIỆU VÀNG PRO MAX</div>
                   <div class="png-sub">Nạp lịch sử Game Time &amp; Game Variety chính thức từ Discord</div>
                 </div>
-                <div class="png-pills">
-                  <div class="png-pill-score">MAX TIER GOLD</div>
-                </div>
+                <div class="png-pills"><div class="png-pill-score">MAX TIER GOLD</div></div>
               </div>
               <div class="png-4cards">
                 <div class="png-mini-card"><span>⚔️ Game Time</span><strong style="color:#facc15;">200,000+ giờ</strong></div>
@@ -799,9 +790,9 @@
       <section>
         <div class="strip-tabs">
           <div class="strip-item active" onclick="selectStripTab(0, this)"><div>⚡</div>Chặn Nuke &lt;1ms</div>
-          <div class="strip-item" onclick="selectStripTab(1, this)"><div>💾</div>Smart Backup</div>
-          <div class="strip-item" onclick="selectStripTab(2, this)"><div>🎮</div>Minigames &amp; Ví</div>
-          <div class="strip-item" onclick="selectStripTab(3, this)"><div>🎯</div>Auto Quest 24/7</div>
+          <div class="strip-item" onclick="selectStripTab(1, this)"><div>🎵</div>Nhạc &amp; Radio 24/7</div>
+          <div class="strip-item" onclick="selectStripTab(2, this)"><div>🌸</div>Trợ Lý AI Linh</div>
+          <div class="strip-item" onclick="selectStripTab(3, this)"><div>🎮</div>Minigames &amp; Ví</div>
           <div class="strip-item" onclick="selectStripTab(4, this)"><div>🛠️</div>Tiện Ích Server</div>
           <div class="strip-item" onclick="selectStripTab(5, this)"><div>🎛️</div>Web Dashboard</div>
         </div>
@@ -814,11 +805,11 @@
         </div>
       </section>
 
-      <!-- TÍNH NĂNG TOÀN DIỆN TRÊN TRANG CHỦ (BAO GỒM AUTO QUEST & HUY HIỆU VÀNG) -->
+      <!-- TÍNH NĂNG TOÀN DIỆN -->
       <section class="sec reveal" id="tinh-nang">
         <span class="sec-tag">Hệ Sinh Thái Toàn Diện</span>
         <h2>Mọi công cụ mạnh nhất trong 1 Bot duy nhất</h2>
-        <p class="sec-sub">Từ bảo vệ Anti-Nuke tốc độ cao, Auto Quest &amp; Cày Huy Hiệu Vàng đến sòng Minigames và Web Dashboard đồng bộ.</p>
+        <p class="sec-sub">Từ bảo vệ Anti-Nuke tốc độ cao, Âm nhạc đa nền tảng, Trợ Lý AI Linh đến Minigames và Web Dashboard đồng bộ.</p>
 
         <div class="showcase-grid">
           <div class="showcase-card">
@@ -830,19 +821,27 @@
           </div>
 
           <div class="showcase-card gold-highlight">
-            <div class="sc-ico">🎯</div>
-            <span class="sc-badge">Tự Động 24/7</span>
-            <div class="sc-title">Auto Quest Discord</div>
-            <p class="sc-desc">Tự động nhận &amp; hoàn thành mọi loại Quest (Xem Video, Treo Game, Play Activity), hỗ trợ 3 tốc độ và chạy nền 24/7 báo tiến độ qua DM.</p>
-            <div class="sc-tags"><span class="sc-tag">/autoquest</span><span class="sc-tag">Video &amp; Game</span><span class="sc-tag">Auto 24/7</span></div>
+            <div class="sc-ico">🎵</div>
+            <span class="sc-badge">Âm Nhạc &amp; Radio</span>
+            <div class="sc-title">Music Pro Max &amp; Auto 24/7</div>
+            <p class="sc-desc">Phát nhạc đa nền tảng, 10 hiệu ứng âm thanh (Karaoke, Nightcore, 8D, Lofi, Bassboost), lời bài hát và Radio 24/7 theo thể loại.</p>
+            <div class="sc-tags"><span class="sc-tag">/play</span><span class="sc-tag">/effect</span><span class="sc-tag">/auto247</span></div>
           </div>
 
           <div class="showcase-card gold-highlight">
-            <div class="sc-ico">⚔️</div>
-            <span class="sc-badge">Huy Hiệu Vàng</span>
-            <div class="sc-title">Cày Huy Hiệu Pro Max</div>
-            <p class="sc-desc">Tăng chỉ số Game Time &amp; Game Variety từ kho 10,000+ game chính thức của Discord, tự lọc bỏ game cũ để chạy tiếp nhiều lần không trùng.</p>
-            <div class="sc-tags"><span class="sc-tag">/badgespoofer</span><span class="sc-tag">Game Time</span><span class="sc-tag">Game Variety</span></div>
+            <div class="sc-ico">🌸</div>
+            <span class="sc-badge">AI Thực Thi Lệnh</span>
+            <div class="sc-title">Trợ Lý AI Linh</div>
+            <p class="sc-desc">Tag @Linh để trò chuyện hoặc nhờ chạy lệnh trực tiếp (bật nhạc, treo AFK, xóa tin nhắn, tạo Poll, kỷ luật). Tùy chỉnh 6 tính cách ngay trên Web.</p>
+            <div class="sc-tags"><span class="sc-tag">@Linh</span><span class="sc-tag">/ai tinhcach</span><span class="sc-tag">6 Tính Cách</span></div>
+          </div>
+
+          <div class="showcase-card">
+            <div class="sc-ico">🎯</div>
+            <span class="sc-badge">Tự Động 24/7</span>
+            <div class="sc-title">Auto Quest &amp; Huy Hiệu</div>
+            <p class="sc-desc">Tự động nhận &amp; hoàn thành mọi loại Quest, tăng chỉ số Game Time &amp; Game Variety từ kho 10,000+ game chính thức của Discord.</p>
+            <div class="sc-tags"><span class="sc-tag">/autoquest</span><span class="sc-tag">/badgespoofer</span></div>
           </div>
 
           <div class="showcase-card">
@@ -855,18 +854,10 @@
 
           <div class="showcase-card">
             <div class="sc-ico">🛠️</div>
-            <span class="sc-badge">Tiện Ích Cộng Đồng</span>
-            <div class="sc-title">Giveaway, Snipe &amp; Nhật Ký</div>
-            <p class="sc-desc">Tổ chức Giveaway bốc thăm tự động, khôi phục tin nhắn vừa xóa (/phuchoi), AFK, Pick Role, Kênh bẫy Spam và Nhật ký Server chi tiết.</p>
-            <div class="sc-tags"><span class="sc-tag">/giveaway</span><span class="sc-tag">/phuchoi</span><span class="sc-tag">/setnhatky</span></div>
-          </div>
-
-          <div class="showcase-card">
-            <div class="sc-ico">🎛️</div>
-            <span class="sc-badge">Web Control</span>
-            <div class="sc-title">Dashboard Trực Quan</div>
-            <p class="sc-desc">Đăng nhập bằng Discord để quản lý danh sách Server dạng lưới, bật/tắt 20 lớp Anti-Nuke, Whitelist, Kỷ luật và gửi tin nhắn ngay trên web.</p>
-            <div class="sc-tags"><span class="sc-tag">OAuth2</span><span class="sc-tag">Realtime</span><span class="sc-tag">24/7</span></div>
+            <span class="sc-badge">Cộng Đồng &amp; Quản Trị</span>
+            <div class="sc-title">Ticket, Temp Voice &amp; Web Control</div>
+            <p class="sc-desc">AutoMod chống scam, Ticket có transcript, Temp Voice 8 nút, Giveaway, Snipe (/phuchoi), Welcome kiểu Mimu và Web Dashboard realtime.</p>
+            <div class="sc-tags"><span class="sc-tag">/ticket setup</span><span class="sc-tag">/tempvoice</span><span class="sc-tag">OAuth2</span></div>
           </div>
         </div>
       </section>
@@ -889,7 +880,7 @@
           <div class="step-card">
             <span class="step-num">BƯỚC 03</span>
             <h3>Điều Khiển Từ Xa 24/7</h3>
-            <p>Đăng nhập bằng Discord để theo dõi trạng thái từng máy chủ, quản lý Whitelist, kỷ luật thành viên và nhận cảnh báo riêng qua DM.</p>
+            <p>Đăng nhập bằng Discord để theo dõi trạng thái từng máy chủ, chỉnh AI Linh, Whitelist, kỷ luật thành viên và nhận cảnh báo riêng qua DM.</p>
           </div>
         </div>
       </section>
@@ -916,14 +907,14 @@
             <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
               <span>Bot hỗ trợ những lệnh nào?</span><span>⌄</span>
             </button>
-            <div class="faq-a">Bot hỗ trợ song song cả <code>/</code> (Slash) và <code>,</code> / <code>!</code> (Prefix). Bấm vào mục <strong>Commands</strong> trên thanh menu để xem chi tiết từng lệnh kèm cú pháp và ví dụ.</div>
+            <div class="faq-a">Bot hỗ trợ song song cả <code>/</code> (Slash), <code>,</code> / <code>!</code> (Prefix) và gọi trực tiếp bằng ngôn ngữ tự nhiên qua <strong>@Linh</strong>. Bấm vào mục <strong>Commands</strong> trên thanh menu để xem chi tiết từng lệnh.</div>
           </div>
         </div>
       </section>
 
       <section class="cta-banner reveal">
         <h2>Sẵn sàng bảo vệ &amp; nâng tầm Server của bạn?</h2>
-        <p>Thêm Bot Pro Max vào máy chủ chỉ với một cú nhấp chuột, mở khóa toàn bộ Anti-Nuke Ultra, Auto Quest, Huy Hiệu Vàng và Web Dashboard.</p>
+        <p>Thêm Bot Pro Max vào máy chủ chỉ với một cú nhấp chuột, mở khóa toàn bộ Anti-Nuke Ultra, Nhạc 24/7, AI Linh và Web Dashboard.</p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
           <button class="btn btn-gold" onclick="openInviteModal()">➕ Mời Bot Ngay</button>
           <button class="btn btn-dark" onclick="showCommandsPage(event)">📖 Xem Bảng Lệnh</button>
@@ -946,7 +937,7 @@
       </footer>
     </main>
 
-    <!-- ==================== COMMANDS PAGE (CHỈ HIỆN DANHSACHLENH + LENHADMIN, GIẤU OWNER) ==================== -->
+    <!-- ==================== COMMANDS PAGE ==================== -->
     <main class="container hidden" id="commandsPage" style="padding-top:42px;padding-bottom:64px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:26px;">
         <div>
@@ -955,7 +946,7 @@
           <p style="color:var(--muted);margin-top:6px;">Toàn bộ lệnh đều dùng được bằng <code>/lenh</code> hoặc prefix <code>,lenh</code> / <code>!lenh</code>.</p>
         </div>
         <div style="min-width:280px;flex:0 1 340px;">
-          <input id="cmdSearchInput" class="input" placeholder="🔍 Tìm lệnh... (VD: taixiu, ban, phuchoi, backup)" oninput="renderCommandsPage()" />
+          <input id="cmdSearchInput" class="input" placeholder="🔍 Tìm lệnh... (VD: play, taixiu, ban, phuchoi)" oninput="renderCommandsPage()" />
         </div>
       </div>
 
@@ -1031,6 +1022,7 @@
         <button class="side-item" data-tab="antinuke" onclick="switchTab('antinuke', this)"><span class="side-item-inner"><i data-lucide="shield-alert" class="lucide-ic"></i> Anti-Nuke &amp; Whitelist</span></button>
         <button class="side-item" data-tab="backup" onclick="switchTab('backup', this)"><span class="side-item-inner"><i data-lucide="database-backup" class="lucide-ic"></i> Backup &amp; An Ninh</span></button>
         <button class="side-item" data-tab="community" onclick="switchTab('community', this)"><span class="side-item-inner"><i data-lucide="sparkles" class="lucide-ic"></i> Cộng Đồng Pro</span></button>
+        <button class="side-item" data-tab="ai" onclick="switchTab('ai', this)"><span class="side-item-inner"><i data-lucide="bot" class="lucide-ic"></i> Trợ Lý AI Linh</span></button>
         <button class="side-item" data-tab="welcome" onclick="switchTab('welcome', this)"><span class="side-item-inner"><i data-lucide="party-popper" class="lucide-ic"></i> Welcome &amp; Leave</span></button>
         <button class="side-item" data-tab="settings" onclick="switchTab('settings', this)"><span class="side-item-inner"><i data-lucide="sliders-horizontal" class="lucide-ic"></i> Cài Đặt Server</span></button>
         <button class="side-item" data-tab="moderation" onclick="switchTab('moderation', this)"><span class="side-item-inner"><i data-lucide="gavel" class="lucide-ic"></i> Quản Trị &amp; Kỷ Luật</span></button>
@@ -1084,6 +1076,7 @@
             👁️ <strong>Chế độ Chỉ Xem (Read-Only):</strong> Bạn có thể xem toàn bộ trạng thái Server, nhưng chỉ <strong>Chủ Server</strong> hoặc người trong <strong>Whitelist</strong> mới được chỉnh sửa.
           </div>
         </div>
+
         <!-- TAB 1: OVERVIEW -->
         <div id="tab-overview">
           <h2 style="font-size:1.55rem;font-weight:800;">Dashboard</h2>
@@ -1218,12 +1211,12 @@
           </div>
         </div>
 
-        <!-- TAB 3.2: CỘNG ĐỒNG PRO (AUTOMOD, TICKET, TEMP VOICE, AUTO-RESPONDER) -->
+        <!-- TAB 4: CỘNG ĐỒNG PRO -->
         <div id="tab-community" class="hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
             <div>
-              <h2 style="font-size:1.5rem;font-weight:800;">Cộng Đồng Pro Max</h2>
-              <p style="color:var(--muted);font-size:0.88rem;">AutoMod cấp thành viên, Ticket System, Temp Voice 8 nút Pro &amp; Auto-Responder kiểu Mimu.</p>
+              <h2 style="font-size:1.5rem;font-weight:800;">✨ Cộng Đồng Pro Max</h2>
+              <p style="color:var(--muted);font-size:0.88rem;">AutoMod cấp thành viên, Ticket System, Temp Voice 8 nút Pro &amp; các công cụ cộng đồng.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button id="btnToggleLeveling" class="btn btn-dark btn-rect" onclick="execCmd('toggle_leveling', true)">Leveling / XP: ON</button>
@@ -1265,32 +1258,83 @@
               </div>
             </div>
           </div>
-
         </div>
 
-        <!-- TAB DOCS & FAQ -->
-        <div id="tab-docs" class="hidden">
-          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">Hướng Dẫn Nhanh &amp; FAQ</h2>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Checklist 30 giây giúp hệ thống 2 Bot vận hành ổn định 100%.</p>
-          <div class="panel-card">
-            <h3><span>1. Kiến trúc 2 Bot độc lập (Dual-Bot)</span></h3>
-            <p style="font-size:0.86rem;color:var(--muted);line-height:1.7;">
-              • <strong>Bot 1 (Cộng Đồng):</strong> Chạy Welcome/Leave Studio, AutoMod, Ticket, Temp Voice 8 nút, Auto-Responder, BXH ảnh PNG, Minigames, Giveaway.<br>
-              • <strong>Bot 2 (Anti-Nuke Riêng):</strong> Tách riêng host để đạt tốc độ phản xạ ban &lt;1ms nội bộ, không bị ảnh hưởng khi member chơi game hay chạy Quest.<br>
-              • Bạn có thể cài <strong>chỉ Bot 1</strong>, <strong>chỉ Bot 2</strong> hoặc <strong>cả 2 Bot</strong> — Web Dashboard tự động hợp nhất dữ liệu theo thời gian thực.
-            </p>
+        <!-- TAB 5: TRỢ LÝ AI LINH (TAB RIÊNG BIỆT) -->
+        <div id="tab-ai" class="hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div>
+              <h2 style="font-size:1.5rem;font-weight:800;">🌸 Trợ Lý AI Linh — Cấu Hình Server</h2>
+              <p style="color:var(--muted);font-size:0.88rem;">Tùy chỉnh tính cách, chế độ trả lời, kênh hoạt động và quản lý trí nhớ hội thoại của Linh.</p>
+            </div>
+            <span class="badge-ok" style="font-size:0.78rem;">🛡️ Chống Bypass 3 Lớp: ĐANG BẬT</span>
           </div>
+
+          <div class="panel-card" style="border-color:rgba(192,132,252,0.35);">
+            <h3><span>⚙️ Thiết Lập Trợ Lý Linh (Chỉ Chủ Server)</span></h3>
+            <div class="two-col" style="margin-bottom:12px;">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;cursor:pointer;">
+                  <input id="aiGuildEnabled" type="checkbox" checked />
+                  <strong>Bật AI Linh trong máy chủ này</strong>
+                </label>
+                <div>
+                  <label style="font-size:0.8rem;color:var(--muted);">Chế độ trả lời của Linh</label>
+                  <select id="aiGuildMode" class="input" style="margin-top:4px;">
+                    <option value="mention_anywhere">🌐 Mọi kênh (chỉ rep khi @tag hoặc reply Linh)</option>
+                    <option value="hybrid">✨ Kênh AI tự rep + Mọi kênh khi @tag/reply Linh</option>
+                    <option value="channel_only">💬 Chỉ trả lời trong 1 kênh AI chỉ định</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size:0.8rem;color:var(--muted);">Kênh AI riêng (dùng cho chế độ Kênh AI / Kết hợp)</label>
+                  <select id="aiGuildCh" class="input" style="margin-top:4px;"></select>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div>
+                  <label style="font-size:0.8rem;color:var(--muted);">Chọn nhanh tính cách mẫu của Linh</label>
+                  <select id="aiGuildPreset" class="input" style="margin-top:4px;">
+                    <option value="default">🌸 Mặc định — Linh trợ lý dễ thương, Gen Z</option>
+                    <option value="coc_tinh">😤 Linh Cọc Tính (Tsundere, ngoài gắt trong ấm)</option>
+                    <option value="nhong_nheo">🥺 Linh Nhõng Nhẽo (dễ thương, hay làm nũng)</option>
+                    <option value="hai_huoc">😜 Linh Hài Hước / Cà Khịa (lầy lội, vui vẻ)</option>
+                    <option value="lanh_lung">🧊 Linh Lạnh Lùng (ngầu, ngắn gọn)</option>
+                    <option value="war">🔥 Linh War (Test — Phản đòn gắt, châm biếm dập war)</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size:0.8rem;color:var(--muted);">Mô tả tính cách tùy chỉnh cho Linh (tối đa 600 ký tự)</label>
+                  <textarea id="aiGuildCustomPersona" class="input" rows="3" maxlength="600" style="margin-top:4px;" placeholder="VD: Linh là 1 người cọc tính, hay càm ràm nhưng vẫn giúp mọi người nhiệt tình..."></textarea>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-gold btn-rect" onclick="saveGuildAI()">💾 Lưu Cài Đặt AI Linh</button>
+              <button class="btn btn-dark btn-rect" onclick="execCmd('ai_guild_clear_memory', true)">🧹 Xóa Trí Nhớ Hội Thoại Linh</button>
+            </div>
+          </div>
+
           <div class="panel-card">
-            <h3><span>2. Câu hỏi thường gặp (Troubleshooting)</span></h3>
-            <div style="font-size:0.86rem;color:var(--muted);line-height:1.8;">
-              <div>• <strong>Tại sao Bot Anti-Nuke không ban được kẻ phá hoại?</strong> → Vào <em>Cài đặt Server → Vai trò</em> và kéo Role của Bot 2 lên <strong>vị trí Top 1</strong>.</div>
-              <div>• <strong>Tại sao Level Reward / Welcome Auto-Role không cấp được Role?</strong> → Role của Bot 1 phải nằm <strong>cao hơn</strong> Role thưởng cần cấp.</div>
-              <div>• <strong>Làm sao mở bảng điều khiển nhanh trên Web?</strong> → Nhấn <code>Ctrl + K</code> ở bất kỳ đâu trong Dashboard để nhảy nhanh giữa các mục.</div>
+            <h3><span>⚡ Khả Năng Thực Thi Lệnh Trực Tiếp Của Linh</span></h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;font-size:0.84rem;color:var(--muted);">
+              <div style="background:#13151d;border:1px solid var(--border);border-radius:10px;padding:12px;">
+                <strong style="color:var(--gold);display:block;margin-bottom:4px;">🎵 Nhạc &amp; Âm Thanh</strong>
+                Nhờ trực tiếp: "Linh bật bài...", "đổi hiệu ứng karaoke", "bật radio 24/7 lofi", "skip bài".
+              </div>
+              <div style="background:#13151d;border:1px solid var(--border);border-radius:10px;padding:12px;">
+                <strong style="color:var(--gold);display:block;margin-bottom:4px;">🎮 Tiện Ích &amp; Minigames</strong>
+                Mở Tài Xỉu, Bầu Cua, Chứng Khoán, tạo Poll bình chọn, đổi tên, bật AFK, xóa tin nhắn bản thân.
+              </div>
+              <div style="background:#13151d;border:1px solid var(--border);border-radius:10px;padding:12px;">
+                <strong style="color:var(--gold);display:block;margin-bottom:4px;">🛡️ Quản Trị (Admin/Owner)</strong>
+                Chỉ thực thi lệnh Admin (kick, ban, mute, warn, lock, clear...) khi người nhắn có đúng quyền hạn.
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- TAB 3.5: WELCOME & LEAVE STUDIO -->
+        <!-- TAB 6: WELCOME & LEAVE STUDIO -->
         <div id="tab-welcome" class="hidden">
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">🎉 Thiết Lập Welcome &amp; Leave (Kiểu Mimu • Setup 1 Chạm)</h2>
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">
@@ -1399,10 +1443,10 @@
           </div>
         </div>
 
-        <!-- TAB 4: SERVER SETTINGS (TOÀN BỘ LỆNH SETUP) -->
+        <!-- TAB 7: SERVER SETTINGS -->
         <div id="tab-settings" class="hidden">
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">⚙️ Cài Đặt Server Toàn Diện</h2>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Điều khiển toàn bộ lệnh setup của Bot: Kênh hệ thống, Kênh thống kê, Mốc mời Role, Admin Bot, Anti-Nuke nâng cao &amp; Cấm lệnh.</p>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Điều khiển kênh hệ thống, kênh thống kê, mốc mời Role, Admin Bot, Anti-Nuke nâng cao &amp; Cấm lệnh.</p>
           <div class="panel-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
             <div>
               <strong style="font-size:0.95rem;">🔐 Quyền Admin Server dùng Web Dashboard</strong>
@@ -1417,14 +1461,14 @@
               <h3><span>📢 Kênh Hệ Thống &amp; Thống Kê</span></h3>
               <div style="display:flex;flex-direction:column;gap:12px;">
                 <div>
-                  <label style="font-size:0.8rem;color:var(--muted);">Kênh Nhật Ký Server (/setnhatky)</label>
+                  <label style="font-size:0.8rem;color:var(--muted);">Kênh Nhật Ký Server (/nhatky)</label>
                   <div style="display:flex;gap:8px;margin-top:4px;">
                     <select id="setLogCh" class="input"></select>
                     <button class="btn btn-gold btn-rect" onclick="saveServerCh('log', 'setLogCh')">Lưu</button>
                   </div>
                 </div>
                 <div>
-                  <label style="font-size:0.8rem;color:var(--muted);">Kênh Bẫy Chống Bot Spam (/setkenhanti)</label>
+                  <label style="font-size:0.8rem;color:var(--muted);">Kênh Bẫy Chống Bot Spam (/kenhbay)</label>
                   <div style="display:flex;gap:8px;margin-top:4px;">
                     <select id="setTrapCh" class="input"></select>
                     <button class="btn btn-gold btn-rect" onclick="saveServerCh('trap', 'setTrapCh')">Lưu</button>
@@ -1466,7 +1510,7 @@
 
           <div class="two-col" style="margin-top:16px;">
             <div class="panel-card" style="margin-bottom:0;">
-              <h3><span>💌 Mốc Thưởng Role Lượt Mời (/setinviterole)</span></h3>
+              <h3><span>💌 Mốc Thưởng Role Lượt Mời (/inviterole)</span></h3>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <input id="invRoleCount" type="number" class="input" style="max-width:110px;" placeholder="Số mời" min="1" />
                 <select id="invRoleSelect" class="input" style="flex:1;"></select>
@@ -1476,7 +1520,7 @@
             </div>
 
             <div class="panel-card" style="margin-bottom:0;">
-              <h3><span>🤖 Quản Trị Viên Nội Bộ Bot (/addadmin)</span></h3>
+              <h3><span>🤖 Quản Trị Viên Nội Bộ Bot (/botadmin)</span></h3>
               <div style="display:flex;gap:8px;">
                 <input id="botAdminIdInput" class="input" placeholder="Nhập User ID cấp quyền Admin Bot..." />
                 <button class="btn btn-gold btn-rect" onclick="addBotAdmin()">➕ Cấp quyền</button>
@@ -1484,60 +1528,9 @@
               <div id="botAdminsList" class="chip-list"></div>
             </div>
           </div>
-          </div>
-
-          <div class="panel-card" style="margin-top:16px;border-color:rgba(192,132,252,0.35);">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-              <h3 style="margin:0;"><span>🌸 Trợ Lý AI Linh — Tính Cách Server (Chỉ Chủ Server)</span></h3>
-              <span class="badge-ok" style="font-size:0.75rem;">🛡️ Chống Bypass 3 Lớp: ĐANG BẬT</span>
-            </div>
-            <p style="font-size:0.82rem;color:var(--muted);margin-bottom:14px;">
-              Mặc định bot tên <strong>Linh</strong> (trợ lý server). Chủ Server có thể chọn kênh AI tự rep và tùy chỉnh tính cách của Linh (VD: <em>Linh cọc tính</em>, <em>Linh nhõng nhẽo</em>...). Mọi lớp chống jailbreak/bypass luôn khóa cứng để không ai dụ bot làm điều xấu.
-            </p>
-            <div class="two-col" style="margin-bottom:12px;">
-              <div style="display:flex;flex-direction:column;gap:10px;">
-                <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;cursor:pointer;">
-                  <input id="aiGuildEnabled" type="checkbox" checked />
-                  <strong>Bật AI Linh trong máy chủ này</strong>
-                </label>
-                <div>
-                  <label style="font-size:0.8rem;color:var(--muted);">Chế độ trả lời của Linh</label>
-                  <select id="aiGuildMode" class="input" style="margin-top:4px;">
-                    <option value="mention_anywhere">🌐 Mọi kênh (chỉ rep khi @tag hoặc reply Linh)</option>
-                    <option value="hybrid">✨ Kênh AI tự rep + Mọi kênh khi @tag/reply Linh</option>
-                    <option value="channel_only">💬 Chỉ trả lời trong 1 kênh AI chỉ định</option>
-                  </select>
-                </div>
-                <div>
-                  <label style="font-size:0.8rem;color:var(--muted);">Kênh AI riêng (dùng cho chế độ Kênh AI / Kết hợp)</label>
-                  <select id="aiGuildCh" class="input" style="margin-top:4px;"></select>
-                </div>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:10px;">
-                <div>
-                  <label style="font-size:0.8rem;color:var(--muted);">Chọn nhanh tính cách mẫu của Linh</label>
-                  <select id="aiGuildPreset" class="input" style="margin-top:4px;">
-                    <option value="default">🌸 Mặc định — Linh trợ lý dễ thương, Gen Z</option>
-                    <option value="coc_tinh">😤 Linh Cọc Tính (Tsundere, ngoài gắt trong ấm)</option>
-                    <option value="nhong_nheo">🥺 Linh Nhõng Nhẽo (dễ thương, hay làm nũng)</option>
-                    <option value="hai_huoc">😜 Linh Hài Hước / Cà Khịa (lầy lội, vui vẻ)</option>
-                    <option value="lanh_lung">🧊 Linh Lạnh Lùng (ngầu, ngắn gọn)</option>
-                  </select>
-                </div>
-                <div>
-                  <label style="font-size:0.8rem;color:var(--muted);">Mô tả tính cách tùy chỉnh cho Linh (tối đa 600 ký tự)</label>
-                  <textarea id="aiGuildCustomPersona" class="input" rows="3" maxlength="600" style="margin-top:4px;" placeholder="VD: Linh là 1 người cọc tính, hay càm ràm nhưng vẫn giúp mọi người nhiệt tình..."></textarea>
-                </div>
-              </div>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="btn btn-gold btn-rect" onclick="saveGuildAI()">💾 Lưu Cài Đặt AI Linh</button>
-              <button class="btn btn-dark btn-rect" onclick="execCmd('ai_guild_clear_memory', true)">🧹 Xóa Trí Nhớ Hội Thoại Linh</button>
-            </div>
-          </div>
         </div>
 
-        <!-- TAB 5: MODERATION & CHANNELS -->
+        <!-- TAB 8: MODERATION & CHANNELS -->
         <div id="tab-moderation" class="hidden">
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">⚖️ Quản Trị Kênh &amp; Kỷ Luật Nhanh</h2>
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Khóa kênh, xóa hàng loạt tin nhắn và xử lý vi phạm ngay trên Web.</p>
@@ -1578,7 +1571,7 @@
           </div>
         </div>
 
-        <!-- TAB 6: MESSAGES & POLL -->
+        <!-- TAB 9: MESSAGES & POLL -->
         <div id="tab-messages" class="hidden">
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">📨 Gửi Tin Nhắn &amp; Tạo Bình Chọn (Poll)</h2>
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Đăng thông báo Embed đẹp mắt hoặc mở Poll bình chọn có sẵn reaction 👍 / 👎.</p>
@@ -1609,7 +1602,7 @@
           </div>
         </div>
 
-        <!-- TAB 7: LEADERBOARD -->
+        <!-- TAB 10: LEADERBOARD -->
         <div id="tab-leaderboard" class="hidden">
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">🏆 Top 10 Đại Gia Liên Server</h2>
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Bảng xếp hạng tài sản đồng bộ trực tiếp từ hệ thống ví tiền Minigames của Bot.</p>
@@ -1621,17 +1614,54 @@
           </div>
         </div>
 
-        <!-- TAB 8: OWNER ADMIN (CHỈ HIỆN KHI ĐÚNG DISCORD ID CHỦ BOT) -->
+        <!-- TAB 11: DOCS & FAQ -->
+        <div id="tab-docs" class="hidden">
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">📖 Hướng Dẫn Nhanh &amp; FAQ</h2>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Checklist 30 giây giúp hệ thống 2 Bot vận hành ổn định 100%.</p>
+          <div class="panel-card">
+            <h3><span>1. Kiến trúc 2 Bot độc lập (Dual-Bot)</span></h3>
+            <p style="font-size:0.86rem;color:var(--muted);line-height:1.7;">
+- <strong>Bot 1 (Cộng Đồng):</strong> Chạy Welcome/Leave Studio, Nhạc &amp; Radio 24/7, Trợ Lý AI Linh, AutoMod, Ticket, Temp Voice 8 nút, Auto-Responder, BXH ảnh PNG, Minigames, Giveaway.<br>
+- <strong>Bot 2 (Anti-Nuke Riêng):</strong> Tách riêng host để đạt tốc độ phản xạ ban &lt;1ms nội bộ, không bị ảnh hưởng khi member chơi game hay nghe nhạc.<br>
+- Bạn có thể cài <strong>chỉ Bot 1</strong>, <strong>chỉ Bot 2</strong> hoặc <strong>cả 2 Bot</strong> — Web Dashboard tự động hợp nhất dữ liệu theo thời gian thực.
+            </p>
+          </div>
+          <div class="panel-card">
+            <h3><span>2. Câu hỏi thường gặp (Troubleshooting)</span></h3>
+            <div style="font-size:0.86rem;color:var(--muted);line-height:1.8;">
+              <div>• <strong>Tại sao Bot Anti-Nuke không ban được kẻ phá hoại?</strong> → Vào <em>Cài đặt Server → Vai trò</em> và kéo Role của Bot 2 lên <strong>vị trí Top 1</strong>.</div>
+              <div>• <strong>Tại sao Level Reward / Welcome Auto-Role không cấp được Role?</strong> → Role của Bot 1 phải nằm <strong>cao hơn</strong> Role thưởng cần cấp.</div>
+              <div>• <strong>Làm sao mở bảng điều khiển nhanh trên Web?</strong> → Nhấn <code>Ctrl + K</code> ở bất kỳ đâu trong Dashboard để nhảy nhanh giữa các mục.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 12: OWNER ADMIN -->
         <div id="tab-owner" class="hidden">
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">👑 Quản Trị Hệ Thống Tối Cao</h2>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Điều khiển toàn bộ hệ thống Bot, kinh tế, trạng thái và phát loa liên server.</p>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px;">Điều khiển toàn bộ hệ thống Bot, kinh tế, trạng thái, reload cog và phát loa liên server.</p>
           <div class="panel-card">
             <h3><span>⚙️ Lệnh Hệ Thống Toàn Cục</span></h3>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
               <button class="btn btn-green btn-rect" onclick="execCmd('onbot', false)">🟢 Mở Lại Bot (/onbot)</button>
               <button class="btn btn-red btn-rect" onclick="execCmd('offbot', false)">🔴 Tạm Tắt Bot (/offbot)</button>
               <button class="btn btn-gold btn-rect" onclick="execCmd('sync', false)">🔄 Đồng Bộ Slash (/sync)</button>
+              <button class="btn btn-dark btn-rect" onclick="execCmd('owner_sync_guild', true)">⚡ Sync Server Đang Chọn</button>
               <button class="btn btn-dark btn-rect" onclick="execCmd('toggle_quest_maintenance', false)">🛠️ Bật/Tắt Bảo Trì Quest</button>
+              <button class="btn btn-red btn-rect" onclick="execCmd('owner_stop_all_quests', false)">⏹️ Dừng Tất Cả Quest</button>
+              <button class="btn btn-dark btn-rect" onclick="execCmd('owner_clear_snipe_cache', false)">🧹 Xóa Cache Snipe</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="ownReloadCogSel" class="input" style="max-width:260px;">
+                <option value="cogs.ai_chat">cogs.ai_chat (AI Linh)</option>
+                <option value="cogs.music">cogs.music (Nhạc &amp; Radio)</option>
+                <option value="cogs.minigames">cogs.minigames (Minigames)</option>
+                <option value="cogs.admin">cogs.admin (Admin)</option>
+                <option value="cogs.utility">cogs.utility (Tiện Ích)</option>
+                <option value="cogs.community_pro">cogs.community_pro (Cộng Đồng)</option>
+                <option value="cogs.owner">cogs.owner (Owner)</option>
+              </select>
+              <button class="btn btn-gold btn-rect" onclick="execCmd('owner_reload_cog', false, {cog: $('ownReloadCogSel').value})">♻️ Reload Cog Ngay</button>
             </div>
           </div>
           <div class="two-col">
@@ -1705,11 +1735,11 @@
       <button class="modal-close" onclick="closeModal('inviteModal')">✕</button>
       <div class="modal-icon">🤖</div>
       <h3 style="font-size:1.25rem;font-weight:800;">Mời Bot Vào Server</h3>
-      <p style="color:var(--muted);font-size:0.86rem;margin-top:6px;">Thêm bot vào máy chủ Discord để kích hoạt Anti-Nuke, Minigames &amp; Tiện Ích.</p>
+      <p style="color:var(--muted);font-size:0.86rem;margin-top:6px;">Thêm bot vào máy chủ Discord để kích hoạt Anti-Nuke, Nhạc, AI Linh &amp; Minigames.</p>
       <div class="modal-row" style="text-align:left;">
         <div>
           <strong style="font-size:0.92rem;">🤖 Bot 1 — Cộng Đồng &amp; Tiện Ích</strong>
-          <div style="font-size:0.78rem;color:var(--muted);">Welcome/Leave Mimu, Minigames, Auto Quest, Badge, Giveaway</div>
+          <div style="font-size:0.78rem;color:var(--muted);">Nhạc &amp; Radio 24/7, AI Linh, Welcome/Leave, Minigames, Giveaway</div>
         </div>
         <a id="modalInviteLink" href="https://discord.com/oauth2/authorize?client_id=1546795479600341022&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-gold" style="padding:8px 14px;font-size:0.82rem;">Mời Bot 1 ↗</a>
       </div>
@@ -1743,7 +1773,6 @@
     </div>
   </div>
 
-  
   <!-- COMMAND PALETTE (CTRL+K) -->
   <div id="cmdkModal" class="cmdk-backdrop hidden" onclick="if(event.target===this) closeCmdPalette()">
     <div class="cmdk-box">
@@ -1794,17 +1823,24 @@
 
     const STRIP_DETAILS = [
       { title: "⚡ Chặn Nuke <1ms qua Gateway Audit Log", desc: "Bắt trực tiếp sự kiện phá hoại từ WebSocket Discord và bắn lệnh Raw HTTP Ban trước khi bot lạ kịp tạo kênh rác." },
-      { title: "💾 Smart Backup & Rollback nguyên vẹn", desc: "Lưu toàn bộ danh mục, kênh, role và phân quyền Overwrites kèm Checksum SHA-256. Tự động dọn kênh rác và dựng lại server." },
+      { title: "🎵 Nhạc Đa Nền Tảng & Radio 24/7", desc: "Phát nhạc từ link hoặc tên bài hát, hỗ trợ 10 hiệu ứng âm thanh (Karaoke, Nightcore, 8D, Lofi, Bassboost) và đài Auto 24/7." },
+      { title: "🌸 Trợ Lý AI Linh Thực Thi Lệnh", desc: "Tag @Linh để chat hoặc nhờ chạy lệnh trực tiếp (bật nhạc, AFK, xóa tin nhắn, Poll, Minigames). Tùy chỉnh 6 tính cách ngay trên Web." },
       { title: "🎮 Hệ thống Minigames & Ví tiền Liên Server", desc: "Chơi Tài Xỉu, Bầu Cua, Sàn Chứng Khoán trực tiếp trên Discord với bảng xếp hạng đại gia và chuyển khoản theo thời gian thực." },
-      { title: "🎯 Auto Quest & Huy Hiệu tự động 24/7", desc: "Hỗ trợ nhận và hoàn thành Discord Quests tự động, thông báo tiến độ qua DM và nhắc nhận thưởng nhanh chóng." },
       { title: "🛠️ Quản Trị & Tiện Ích Server toàn diện", desc: "Đầy đủ Giveaway, Snipe tin nhắn xóa, AFK, Nhật ký Audit log, Cảnh cáo, Khóa kênh và Thống kê hoạt động." },
-      { title: "🎛️ Web Dashboard Đồng Bộ Thời Gian Thực", desc: "Đăng nhập Discord để bật/tắt 20 lớp bảo vệ, quản lý Whitelist, kỷ luật thành viên và cài đặt kênh ngay từ trình duyệt." }
+      { title: "🎛️ Web Dashboard Đồng Bộ Thời Gian Thực", desc: "Đăng nhập Discord để bật/tắt 20 lớp bảo vệ, quản lý Whitelist, AI Linh, kỷ luật thành viên và cài đặt kênh ngay từ trình duyệt." }
     ];
 
-    // DANH SÁCH LỆNH ĐẦY ĐỦ (CHỈ GỒM DANHSACHLENH + LENHADMIN, GIẤU HOÀN TOÀN LỆNH OWNER)
     const COMMANDS_DB = {
       member: [
-        { sub: "Bảng Xếp Hạng PNG (Mới)", name: "/top", alias: "/top <loại>", role: "Thành viên", cls: "cb-mem", desc: "Xuất bảng xếp hạng dạng ảnh PNG đẹp: Online, Tin Nhắn, Tuổi Nick, Invites, Đại Gia Server & Liên Server.", usage: "/top <loại>", ex: "/top tinnhan" },
+        { sub: "Âm Nhạc & Radio 24/7", name: "/play", alias: "/nhac /chonbai", role: "Thành viên", cls: "cb-mem", desc: "Phát nhạc đa nền tảng (Link YouTube/SoundCloud/TikTok hoặc tên bài hát), có menu chọn bài (/chonbai).", usage: "/play <tên_bài_hoặc_link>", ex: "/play Nơi Này Có Anh" },
+        { sub: "Âm Nhạc & Radio 24/7", name: "/effect", alias: "/auto247", role: "Thành viên", cls: "cb-mem", desc: "Đổi hiệu ứng âm thanh (Karaoke, Nightcore, 8D, Lofi, Bassboost...) hoặc bật đài Radio treo 24/7.", usage: "/effect <hiệu_ứng>", ex: "/effect karaoke" },
+        { sub: "Âm Nhạc & Radio 24/7", name: "/skip", alias: "/stop /pause /resume", role: "Thành viên", cls: "cb-mem", desc: "Điều khiển phát nhạc: bỏ qua bài (/skip), dừng (/stop), tạm dừng (/pause), tiếp tục (/resume).", usage: "/skip", ex: "/skip" },
+        { sub: "Âm Nhạc & Radio 24/7", name: "/volume", alias: "/loop /queue /lyrics", role: "Thành viên", cls: "cb-mem", desc: "Chỉnh âm lượng (0–200%), lặp bài/hàng đợi (/loop), xem hàng đợi (/queue) và tìm lời bài hát (/lyrics).", usage: "/volume <0-200>", ex: "/volume 80" },
+        { sub: "Âm Nhạc & Radio 24/7", name: "/join", alias: "/leave /nowplaying /testaudio", role: "Thành viên", cls: "cb-mem", desc: "Gọi bot vào/ra phòng Voice, mở lại bảng điều khiển (/nowplaying) hoặc test tiếng bíp (/testaudio).", usage: "/nowplaying", ex: "/nowplaying" },
+
+        { sub: "Trợ Lý AI Linh", name: "@Linh", alias: "Tag hoặc Reply Bot", role: "Thành viên", cls: "cb-mem", desc: "Trò chuyện hoặc nhờ Linh thực thi lệnh trực tiếp bằng tiếng Việt (VD: '@Linh bật bài...', '@Linh xóa 10 tin của tôi').", usage: "@Linh <nội_dung_hoặc_yêu_cầu>", ex: "@Linh cho anh afk đi ngủ" },
+
+        { sub: "Bảng Xếp Hạng PNG", name: "/top", alias: "/top <loại>", role: "Thành viên", cls: "cb-mem", desc: "Xuất bảng xếp hạng dạng ảnh PNG đẹp: Online, Tin Nhắn, Tuổi Nick, Invites, Đại Gia Server & Liên Server.", usage: "/top <loại>", ex: "/top tinnhan" },
         { sub: "Minigames & Kinh Tế", name: "/taixiu", alias: ",taixiu", role: "Thành viên", cls: "cb-mem", desc: "Mở sòng Tài Xỉu Hoàng Gia (60 giây/phiên) có đặt cược bằng nút bấm.", usage: "/taixiu", ex: "/taixiu" },
         { sub: "Minigames & Kinh Tế", name: "/baucua", alias: ",baucua", role: "Thành viên", cls: "cb-mem", desc: "Mở sòng Bầu Cua Phú Quý 6 cửa trực quan ngay trên kênh chat.", usage: "/baucua", ex: "/baucua" },
         { sub: "Minigames & Kinh Tế", name: "/chungkhoan", alias: ",chungkhoan", role: "Thành viên", cls: "cb-mem", desc: "Mở sàn Chứng Khoán có biểu đồ PNG cập nhật mỗi 6 giây, hỗ trợ Long/Short đòn bẩy.", usage: "/chungkhoan", ex: "/chungkhoan" },
@@ -1830,6 +1866,7 @@
         { sub: "Tiện Ích Hàng Ngày", name: "/help", alias: ",help", role: "Thành viên", cls: "cb-mem", desc: "Gửi báo lỗi, góp ý tính năng hoặc liên hệ hỗ trợ.", usage: "/help <noidung>", ex: "/help Góp ý thêm game mới" }
       ],
       admin: [
+        { sub: "Trợ Lý AI Linh (Admin)", name: "/ai tinhcach", alias: "/ai chedo", role: "Admin", cls: "cb-adm", desc: "Chọn tính cách mẫu của Linh (Mặc định, Cọc tính, Nhõng nhẽo, Hài hước, Lạnh lùng, War) & chế độ kênh trả lời.", usage: "/ai tinhcach <mẫu>", ex: "/ai tinhcach war" },
         { sub: "Studio Cộng Đồng (Bot 1)", name: "/welcome", alias: "Welcome & Leave Studio", role: "Admin", cls: "cb-adm", desc: "Menu Studio gộp trọn bộ Welcome & Leave: chọn kênh, mẫu Mimu, Auto-Role, DM, chỉnh chữ/màu/banner, Test & Bật/Tắt.", usage: "/welcome", ex: "/welcome" },
         { sub: "Studio Cộng Đồng (Bot 1)", name: "/automod setup", alias: "/automod setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio cấu hình AutoMod tương tác: bật/tắt chống spam, link, scam, ghost ping & từ cấm.", usage: "/automod setup", ex: "/automod setup" },
         { sub: "Studio Cộng Đồng (Bot 1)", name: "/ticket setup", alias: "/ticket setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio thiết lập Ticket: chọn kênh gửi, danh mục, role Staff, tùy chỉnh tiêu đề, màu sắc & ảnh bìa.", usage: "/ticket setup", ex: "/ticket setup" },
@@ -1845,10 +1882,11 @@
         { sub: "Kỷ Luật & Dọn Dẹp", name: "/warn", alias: "/warn add|list|clear", role: "Admin", cls: "cb-adm", desc: "Cảnh cáo thành viên vi phạm, xem lịch sử cảnh cáo hoặc xóa cảnh cáo.", usage: "/warn add <member> <lý_do>", ex: "/warn add @User Spam" },
         { sub: "Kỷ Luật & Dọn Dẹp", name: "/kick", alias: "/ban /unban", role: "Admin", cls: "cb-adm", desc: "Đuổi (Kick), cấm vĩnh viễn (Ban) hoặc gỡ cấm (Unban) thành viên vi phạm.", usage: "/ban <member> [lý_do]", ex: "/ban @Spammer Phá rối" },
         { sub: "Kỷ Luật & Dọn Dẹp", name: "/mute", alias: "/unmute", role: "Admin", cls: "cb-adm", desc: "Cấm ngôn (Timeout) thành viên theo thời gian hoặc gỡ cấm ngôn.", usage: "/mute <member> <phút>", ex: "/mute @User 10" },
-        { sub: "Kỷ Luật & Dọn Dẹp", name: "/lock", alias: "/unlock", role: "Admin", cls: "cb-adm", desc: "Khóa hoặc mở khóa kênh chat hiện tại.", usage: "/lock", ex: "/lock" },
+        { sub: "Kỷ Luật & Dọn Dẹp", name: "/lock", alias: "/unlock /slowmode", role: "Admin", cls: "cb-adm", desc: "Khóa/mở khóa kênh chat (/lock, /unlock) hoặc bật chế độ chậm (/slowmode).", usage: "/slowmode <giây>", ex: "/slowmode 5" },
         { sub: "Kỷ Luật & Dọn Dẹp", name: "/clear", alias: "/clear <số> [member]", role: "Admin", cls: "cb-adm", desc: "Xóa hàng loạt tin nhắn trong kênh hoặc lọc xóa riêng theo một thành viên.", usage: "/clear <số_lượng> [member]", ex: "/clear 50" },
+        { sub: "Kỷ Luật & Dọn Dẹp", name: "/caprole", alias: "Temp Role", role: "Admin", cls: "cb-adm", desc: "Cấp Role có thời hạn cho thành viên (tự động thu hồi khi hết giờ).", usage: "/caprole <member> <role> <thời_gian>", ex: "/caprole @User @VIP 7d" },
 
-        { sub: "Cấu Hình & Sự Kiện", name: "/nhatky", alias: "/kenhbay", role: "Admin", cls: "cb-adm", desc: "Bật/tắt Nhật Ký Server (/nhatky) hoặc Kênh Bẫy chống bot spam (/kenhbay).", usage: "/nhatky bat #log", ex: "/nhatky bat #server-log" },
+        { sub: "Cấu Hình & Sự Kiện", name: "/nhatky", alias: "/kenhbay /quyenbot", role: "Admin", cls: "cb-adm", desc: "Bật/tắt Nhật Ký Server (/nhatky), Kênh Bẫy chống bot spam (/kenhbay), kiểm tra quyền Bot (/quyenbot).", usage: "/nhatky bat #log", ex: "/nhatky bat #server-log" },
         { sub: "Cấu Hình & Sự Kiện", name: "/botadmin", alias: "/botadmin add|remove|list", role: "Chủ Server", cls: "cb-own", desc: "Cấp quyền, thu hồi hoặc xem danh sách Ban Quản Trị Bot trong Server.", usage: "/botadmin list", ex: "/botadmin list" },
         { sub: "Cấu Hình & Sự Kiện", name: "/inviterole", alias: "/inviterole set|remove|list", role: "Admin", cls: "cb-adm", desc: "Cài đặt, xóa hoặc xem các mốc thưởng Role tự động theo lượt mời.", usage: "/inviterole set <số> <role>", ex: "/inviterole set 5 @VIP" },
         { sub: "Cấu Hình & Sự Kiện", name: "/pickrole", alias: "/pickrole tao|xoa", role: "Admin", cls: "cb-adm", desc: "Tạo hoặc gỡ bảng Pick Role UI hiện đại cho thành viên tự nhận Role.", usage: "/pickrole tao", ex: "/pickrole tao" },
@@ -1991,9 +2029,9 @@
       $("srvActiveCount").textContent = activeCnt;
       $("srvMissingCount").textContent = merged.length - activeCnt;
 
-      const clientId = (stateData.public && stateData.public.bot_id) || FALLBACK_CLIENT_ID;
       const cardsHtml = filtered.map((g) => {
-        const dispName = cleanFancyTxt(g.name || "Server"); const initials = dispName.replace(/[^A-Za-z0-9À-ỹ ]/g, "").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "SV";
+        const dispName = cleanFancyTxt(g.name || "Server");
+        const initials = dispName.replace(/[^A-Za-z0-9À-ỹ ]/g, "").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "SV";
         const ico = g.icon_url ? `<img src="${g.icon_url}" alt="">` : initials;
         const botBadge = (g.community_active && g.anti_active)
           ? "⚡ 2 Bot Active"
@@ -2074,7 +2112,7 @@
       const q = ($("cmdSearchInput").value || "").trim().toLowerCase();
       const filtered = list.filter((c) => {
         const matchSub = activeCmdSub === "ALL" || c.sub === activeCmdSub;
-        const matchQ = !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.sub.toLowerCase().includes(q);
+        const matchQ = !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.sub.toLowerCase().includes(q) || c.alias.toLowerCase().includes(q);
         return matchSub && matchQ;
       });
       $("cmdCountBadge").textContent = `${filtered.length} lệnh`;
@@ -2192,7 +2230,6 @@
     function cleanFancyTxt(str) {
       if (!str) return "";
       try {
-        // Chuyển các ký tự Unicode kiểu cách (Mathematical Bold/Italic/Script...) về chữ chuẩn để không bị lỗi ô vuông trên điện thoại
         return String(str).normalize("NFKD").normalize("NFC");
       } catch (e) {
         return String(str);
@@ -2238,7 +2275,6 @@
               raid_min_account_age_days: ag.raid_min_account_age_days,
             };
           });
-          // Thêm các server CHỈ cài Bot 2 (Anti-Nuke) mà không cài Bot 1 (Cộng Đồng)
           ((antiData && antiData.guilds) || []).forEach((ag) => {
             if (!seenGids.has(String(ag.id))) {
               mergedGuilds.push({
@@ -2273,7 +2309,7 @@
           }
           if (p.invite_url) $("modalInviteLink").href = p.invite_url;
           $("hGuilds").textContent = p.guilds_display || p.guilds_real || "10+";
-          const calcMembers = p.total_members || (data.guilds || []).reduce((acc, g) => acc + (Number(g.member_count) || 0), 0);
+          const calcMembers = p.total_members || ((data && data.guilds) || []).reduce((acc, g) => acc + (Number(g.member_count) || 0), 0);
           $("hMembers").textContent = calcMembers.toLocaleString("vi-VN") + "+";
           $("hPing").textContent = p.latency_ms != null ? `${p.latency_ms} ms` : "-- ms";
 
@@ -2412,7 +2448,6 @@
       onGuildSelect();
       if (!$("serverSelectView").classList.contains("hidden")) renderServerGrid();
 
-      // Top Wallets
       const tw = stateData.top_wallets || [];
       $("topWalletsTbody").innerHTML = tw.map((w, i) => `
         <tr>
@@ -2507,14 +2542,12 @@
         </div>`;
       }).join("");
 
-      // Whitelist lists
       $("wlUsersList").innerHTML = (g.whitelist || []).map((u) => {
         const t = (u.tier || "owner").toLowerCase();
         const tCls = t === "mod" ? "tier-mod" : (t === "admin" ? "tier-admin" : "tier-owner");
         return `<span class="tag-chip"><span class="tier-badge ${tCls}">${t}</span> ${u.name} <button onclick="execCmd('antinuke_whitelist_remove', true, {target_id:'${u.id}'})">✕</button></span>`;
       }).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa có User/Bot nào trong Whitelist.</span>`;
 
-      // Backup 3-snapshot history
       if ($("bpHistoryList")) {
         const hist = g.backup_history || [];
         $("bpHistoryList").innerHTML = hist.length ? hist.map((h, i) => `
@@ -2525,7 +2558,6 @@
         `).join("") : `<span>Chưa có mốc lịch sử nào (sẽ tự lưu khi Backup thay đổi).</span>`;
       }
 
-      // Community Pro sync
       const am = g.automod || {};
       if ($("amEnabled")) {
         $("amEnabled").checked = !!am.enabled;
@@ -2546,7 +2578,6 @@
 
       $("wlRoleSelect").innerHTML = (g.roles || []).map((r) => `<option value="${r.id}">@${r.name}</option>`).join("") || `<option value="">Không có Role</option>`;
 
-      // Channel & Role dropdowns
       fillChannelSelect("channelSelect", g.channels);
       fillChannelSelect("pollChannelSelect", g.channels);
       fillChannelSelect("gaChannelSelect", g.channels);
@@ -2570,7 +2601,6 @@
       $("invRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
       if ($("verifyRoleSelect")) $("verifyRoleSelect").innerHTML = roleOpts || `<option value="">Không có Role</option>`;
 
-      // Welcome & Leave form sync
       $("wlcEnabled").checked = !!g.welcome_enabled;
       $("wlcTitle").value = g.welcome_title || "";
       $("wlcMsg").value = g.welcome_message || "";
@@ -2586,7 +2616,6 @@
       $("leaveBanner").value = g.leave_banner_url || "";
       updateWlcLeavePreview();
 
-      // Extra setup sync
       $("statsStatusLbl").textContent = g.stats_configured ? "🟢 Đang hoạt động" : "Chưa tạo";
       $("statsStatusLbl").style.color = g.stats_configured ? "var(--green)" : "var(--muted)";
       $("btnAutoUpdateBp").textContent = g.auto_update_backup ? "⚡ Auto Update Backup: BẬT" : "⚡ Auto Update Backup: TẮT";
@@ -2603,12 +2632,10 @@
         <span class="tag-chip">🤖 ${a.name} <button onclick="execCmd('bot_admin_remove', true, {user_id:'${a.id}'})">✕</button></span>
       `).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa thêm Admin Bot nội bộ nào.</span>`;
 
-      // Disabled commands
       $("disabledCmdsList").innerHTML = (g.disabled_commands || []).map((c) => `
         <span class="tag-chip">🚫 /${c} <button onclick="execCmd('toggle_disabled_cmd', true, {command_name:'${c}'})">✕</button></span>
       `).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa cấm lệnh nào trong server này.</span>`;
 
-      // Logs
       const logs = (stateData.logs || []).filter((l) => l.guild_id === g.id || l.guild_id === "global").slice(0, 8);
       $("logsTbody").innerHTML = logs.map((l) => `
         <tr><td><strong>${l.actor}</strong></td><td>${l.action}</td><td style="color:var(--muted);">${l.detail}</td><td><span class="badge-ok">Thành công</span></td></tr>
@@ -2617,12 +2644,12 @@
 
     function switchTab(tab, btn) {
       document.querySelectorAll(".side-item").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      ["overview", "antinuke", "backup", "welcome", "settings", "moderation", "messages", "leaderboard", "owner"].forEach((t) => {
+      if (btn) btn.classList.add("active");
+      ["overview", "antinuke", "backup", "community", "ai", "welcome", "settings", "moderation", "messages", "leaderboard", "docs", "owner"].forEach((t) => {
         const el = $(`tab-${t}`);
         if (el) el.classList.toggle("hidden", t !== tab);
       });
-      $("bcTab").textContent = btn.textContent.replace("👑", "").trim();
+      if (btn) $("bcTab").textContent = btn.textContent.replace("👑", "").trim();
     }
 
     async function execCmd(action, needsGuild, extra = {}) {
@@ -2702,7 +2729,8 @@
       { id: "overview", label: "Tổng Quan Server", desc: "Thống kê & biểu đồ" },
       { id: "antinuke", label: "Anti-Nuke & Whitelist", desc: "20 lớp bảo vệ, Whitelist 3 tầng, Verify Gate" },
       { id: "backup", label: "Backup & An Ninh", desc: "Smart Backup, Rollback 3 mốc, Audit" },
-      { id: "community", label: "Cộng Đồng Pro", desc: "AutoMod, Ticket, Temp Voice, Auto-Responder" },
+      { id: "community", label: "Cộng Đồng Pro", desc: "AutoMod, Ticket, Temp Voice" },
+      { id: "ai", label: "Trợ Lý AI Linh", desc: "Cài đặt kênh, 6 tính cách & trí nhớ của Linh" },
       { id: "welcome", label: "Welcome & Leave", desc: "Chào mừng kiểu Mimu & Auto-Role" },
       { id: "settings", label: "Cài Đặt Server", desc: "Kênh log, stats, admin, cấm lệnh" },
       { id: "moderation", label: "Quản Trị & Kỷ Luật", desc: "Kick, Ban, Mute, Purge" },
@@ -2722,7 +2750,7 @@
       if (!box) return;
       const items = CMDK_TABS.filter((x) => !q || x.label.toLowerCase().includes(q) || x.desc.toLowerCase().includes(q));
       box.innerHTML = items.map((x) => `
-        <button class="cmdk-item" onclick="closeCmdPalette(); const b=document.querySelector('.side-item[data-tab=\'${x.id}\']'); if(b) switchTab('${x.id}', b);">
+        <button class="cmdk-item" onclick="closeCmdPalette(); const b=document.querySelector('.side-item[data-tab=\\'${x.id}\\']'); if(b) switchTab('${x.id}', b);">
           <span><strong>${x.label}</strong></span>
           <span style="font-size:0.76rem;color:var(--muted);">${x.desc}</span>
         </button>
