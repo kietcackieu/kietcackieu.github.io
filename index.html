@@ -1258,6 +1258,38 @@
               </div>
             </div>
           </div>
+          </div>
+
+          <div class="panel-card" style="margin-top:16px;border-color:rgba(192,132,252,0.3);">
+            <h3><span><i data-lucide="sparkles" class="lucide-ic"></i> Giải Trí, Nối Từ, Chữa Lành &amp; Nhúng Video Link</span></h3>
+            <div class="two-col" style="margin-top:10px;">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <strong style="font-size:0.88rem;">🔤 Nối Từ Tiếng Việt (/noitu)</strong>
+                <p style="font-size:0.8rem;color:var(--muted);">Từ điển offline + Wiktionary, thưởng Xu khi thắng ván.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <select id="wcChSelect" class="input" style="flex:1;min-width:140px;"></select>
+                  <input id="wcRewardInput" class="input" type="number" value="100000" min="0" style="width:120px;" placeholder="Thưởng Xu" />
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-green btn-rect" onclick="saveWordChainWeb(false)">Bật Nối Từ</button>
+                  <button class="btn btn-red btn-rect" onclick="saveWordChainWeb(true)">Tắt Nối Từ</button>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <strong style="font-size:0.88rem;">🌿 Kênh Chữa Lành &amp; 🎬 Tự Nhúng Video</strong>
+                <p style="font-size:0.8rem;color:var(--muted);">Chọn 1 kênh tâm sự riêng để bot an ủi, hoặc bật/tắt tự gửi video TikTok/Reels/Shorts.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <select id="healChSelect" class="input" style="flex:1;min-width:140px;"></select>
+                  <button class="btn btn-gold btn-rect" onclick="saveHealingWeb(false)">Đặt Kênh Chữa Lành</button>
+                  <button class="btn btn-dark btn-rect" onclick="saveHealingWeb(true)">Tắt</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                  <button class="btn btn-green btn-rect" onclick="toggleSocialEmbedWeb(true)">🎬 Bật Nhúng Video Link</button>
+                  <button class="btn btn-red btn-rect" onclick="toggleSocialEmbedWeb(false)">🛑 Tắt Nhúng Video</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- TAB 5: TRỢ LÝ AI LINH (TAB RIÊNG BIỆT) -->
@@ -1863,7 +1895,18 @@
         { sub: "Tiện Ích Hàng Ngày", name: "/autoresponder list", alias: "/autoresponder", role: "Thành viên", cls: "cb-mem", desc: "Xem danh sách các từ khóa trả lời tự động kiểu Mimu đang bật trong Server.", usage: "/autoresponder list", ex: "/autoresponder list" },
         { sub: "Tiện Ích Hàng Ngày", name: "/danhsachlenh", alias: ",danhsachlenh", role: "Thành viên", cls: "cb-mem", desc: "Hiển thị bảng danh sách lệnh công khai đã tinh gọn ngay trên Discord.", usage: "/danhsachlenh", ex: "/danhsachlenh" },
         { sub: "Tiện Ích Hàng Ngày", name: "/thembot", alias: ",thembot", role: "Thành viên", cls: "cb-mem", desc: "Lấy đường link mời Bot vào máy chủ Discord của bạn.", usage: "/thembot", ex: "/thembot" },
-        { sub: "Tiện Ích Hàng Ngày", name: "/help", alias: ",help", role: "Thành viên", cls: "cb-mem", desc: "Gửi báo lỗi, góp ý tính năng hoặc liên hệ hỗ trợ.", usage: "/help <noidung>", ex: "/help Góp ý thêm game mới" }
+        { sub: "Tiện Ích Hàng Ngày", name: "/help", alias: ",help", role: "Thành viên", cls: "cb-mem", desc: "Gửi báo lỗi, góp ý tính năng hoặc liên hệ hỗ trợ.", usage: "/help <noidung>", ex: "/help Góp ý thêm game mới" },
+
+        { sub: "Giải Trí & Nối Từ", name: "/noitu bxh", alias: "Nối Từ Tiếng Việt", role: "Thành viên", cls: "cb-mem", desc: "Xem bảng xếp hạng và kỷ lục chuỗi thắng game Nối Từ Tiếng Việt (thắng ván nhận 100.000 Xu).", usage: "/noitu bxh", ex: "/noitu bxh" },
+        { sub: "Giải Trí & Nối Từ", name: "/caro", alias: "TicTacToe 3x3/6x6/9x9", role: "Thành viên", cls: "cb-mem", desc: "Thách đấu Cờ Caro kích thước 3x3, 6x6 hoặc 9x9 với giao diện nút bấm và tùy chọn cược Xu.", usage: "/caro <doi_thu> [kich_thuoc] [cuoc]", ex: "/caro @Ban 6x6 50000" },
+        { sub: "Giải Trí & Nối Từ", name: "/boomboom", alias: "Boom Boom Kiss", role: "Thành viên", cls: "cb-mem", desc: "Mở sảnh game đặt bom ẩn theo phe 1v1, 2v2 hoặc 3v3 có cược Xu.", usage: "/boomboom [che_do] [cuoc]", ex: "/boomboom 2v2 20000" },
+
+        { sub: "Cặp Đôi & Hôn Nhân", name: "/capdoi henho", alias: "/capdoi thongtin", role: "Thành viên", cls: "cb-mem", desc: "Tỏ tình hẹn hò (/capdoi henho), xem hồ sơ & cấp độ thân mật (/capdoi thongtin), chia tay (/capdoi chiatay).", usage: "/capdoi henho <member>", ex: "/capdoi henho @NguoiThuong" },
+        { sub: "Cặp Đôi & Hôn Nhân", name: "/capdoi nhiemvu", alias: "/capdoi tangqua", role: "Thành viên", cls: "cb-mem", desc: "Điểm danh nhiệm vụ cặp đôi hằng ngày (+Thân mật & +Xu) hoặc mở Shop tặng quà cho người thương.", usage: "/capdoi nhiemvu", ex: "/capdoi tangqua" },
+        { sub: "Cặp Đôi & Hôn Nhân", name: "/cauhon", alias: "/lyhon", role: "Thành viên", cls: "cb-mem", desc: "Gửi lời cầu hôn trang trọng (/cauhon @user) để kết hôn, hoặc ly hôn (/lyhon) khi đã kết hôn.", usage: "/cauhon <member>", ex: "/cauhon @NguoiThuong" },
+
+        { sub: "Chữa Lành & Hòm Thư", name: "/chualanh tamtrang", alias: "Kênh Tâm Sự", role: "Thành viên", cls: "cb-mem", desc: "Chọn nhanh tâm trạng hiện tại để nhận lời an ủi nhẹ nhàng và tích cực.", usage: "/chualanh tamtrang", ex: "/chualanh tamtrang" },
+        { sub: "Chữa Lành & Hòm Thư", name: "/guithu", alias: "/hopthu", role: "Thành viên", cls: "cb-mem", desc: "2 Menu riêng biệt: /guithu mở menu soạn thư (có ẩn danh) và /hopthu mở hộp thư đến để đọc/trả lời/xóa.", usage: "/guithu [nguoi_nhan]", ex: "/hopthu" }
       ],
       admin: [
         { sub: "Trợ Lý AI Linh (Admin)", name: "/ai tinhcach", alias: "/ai chedo", role: "Admin", cls: "cb-adm", desc: "Chọn tính cách mẫu của Linh (Mặc định, Cọc tính, Nhõng nhẽo, Hài hước, Lạnh lùng, War) & chế độ kênh trả lời.", usage: "/ai tinhcach <mẫu>", ex: "/ai tinhcach war" },
@@ -1891,7 +1934,10 @@
         { sub: "Cấu Hình & Sự Kiện", name: "/inviterole", alias: "/inviterole set|remove|list", role: "Admin", cls: "cb-adm", desc: "Cài đặt, xóa hoặc xem các mốc thưởng Role tự động theo lượt mời.", usage: "/inviterole set <số> <role>", ex: "/inviterole set 5 @VIP" },
         { sub: "Cấu Hình & Sự Kiện", name: "/pickrole", alias: "/pickrole tao|xoa", role: "Admin", cls: "cb-adm", desc: "Tạo hoặc gỡ bảng Pick Role UI hiện đại cho thành viên tự nhận Role.", usage: "/pickrole tao", ex: "/pickrole tao" },
         { sub: "Cấu Hình & Sự Kiện", name: "/componentsv2", alias: "/camlenh /thongkeserver", role: "Admin", cls: "cb-adm", desc: "Tạo thông báo Components V2, khóa/mở lệnh (/camlenh), thống kê kênh voice (/thongkeserver).", usage: "/componentsv2", ex: "/componentsv2" },
-        { sub: "Cấu Hình & Sự Kiện", name: "/giveaway", alias: "/rerollgiveaway /minichat", role: "Admin", cls: "cb-adm", desc: "Tạo Giveaway bốc thăm trúng thưởng, quay lại giải hoặc mở sự kiện Đua Top Chat.", usage: "/giveaway", ex: "/giveaway" }
+        { sub: "Cấu Hình & Sự Kiện", name: "/giveaway", alias: "/rerollgiveaway /minichat", role: "Admin", cls: "cb-adm", desc: "Tạo Giveaway bốc thăm trúng thưởng, quay lại giải hoặc mở sự kiện Đua Top Chat.", usage: "/giveaway", ex: "/giveaway" },
+        { sub: "Giải Trí & Tiện Ích Mới", name: "/noitu setup", alias: "/noitu themtu | /noitu stop", role: "Admin", cls: "cb-adm", desc: "Cấu hình kênh chơi Nối Từ Tiếng Việt, mức thưởng Xu và thêm từ tiếng Việt mới vào từ điển offline.", usage: "/noitu setup <kenh> [thuong_xu]", ex: "/noitu setup #noi-tu 100000" },
+        { sub: "Giải Trí & Tiện Ích Mới", name: "/chualanh setup", alias: "/chualanh tat", role: "Admin", cls: "cb-adm", desc: "Chỉ định 1 kênh tâm sự riêng để bot tự động nhận diện cảm xúc và gửi lời an ủi.", usage: "/chualanh setup <kenh>", ex: "/chualanh setup #tam-su" },
+        { sub: "Giải Trí & Tiện Ích Mới", name: "/video", alias: "/video bat | /video tat", role: "Admin", cls: "cb-adm", desc: "Bật/tắt chế độ tự động tải và nhúng video kèm stats (kiểu Keto) khi gửi link TikTok, Reels, Shorts, X.", usage: "/video <bat|tat|trangthai>", ex: "/video bat" }
       ]
     };
 
@@ -2594,6 +2640,8 @@
       if ($("aiGuildCustomPersona")) $("aiGuildCustomPersona").value = aiCfg.custom_persona || "";
       fillChannelSelect("verifyChSelect", g.channels);
       fillChannelSelect("ticketChSelect", g.channels);
+      fillChannelSelect("wcChSelect", g.channels);
+      fillChannelSelect("healChSelect", g.channels);
 
       const roleOpts = (g.roles || []).map((r) => `<option value="${r.id}">@${r.name}</option>`).join("");
       $("wlcAutoRole").innerHTML = `<option value="">-- Không tự động cấp Role --</option>` + roleOpts;
@@ -2715,6 +2763,19 @@
       });
     }
     function sendTicketPanel() { execCmd("send_ticket_panel", true, { channel_id: $("ticketChSelect").value }); }
+    function saveWordChainWeb(disable) {
+      execCmd("setup_wordchain", true, {
+        channel_id: $("wcChSelect").value,
+        reward_xu: parseInt($("wcRewardInput").value || "100000", 10),
+        disable: !!disable
+      });
+    }
+    function saveHealingWeb(disable) {
+      execCmd("setup_healing", true, { channel_id: $("healChSelect").value, disable: !!disable });
+    }
+    function toggleSocialEmbedWeb(enabled) {
+      execCmd("toggle_social_embed", true, { enabled: !!enabled });
+    }
 
     let dirtySection = null;
     function markDirty(sec) { dirtySection = sec; $("floatingSaveBar")?.classList.add("show"); }
