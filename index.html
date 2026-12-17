@@ -1258,7 +1258,6 @@
               </div>
             </div>
           </div>
-          </div>
 
           <div class="panel-card" style="margin-top:16px;border-color:rgba(192,132,252,0.3);">
             <h3><span><i data-lucide="sparkles" class="lucide-ic"></i> Giải Trí, Nối Từ, Chữa Lành &amp; Nhúng Video Link</span></h3>
@@ -1277,7 +1276,7 @@
               </div>
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <strong style="font-size:0.88rem;">🌿 Kênh Chữa Lành &amp; 🎬 Tự Nhúng Video</strong>
-                <p style="font-size:0.8rem;color:var(--muted);">Chọn 1 kênh tâm sự riêng để bot an ủi, hoặc bật/tắt tự gửi video TikTok/Reels/Shorts.</p>
+                <p style="font-size:0.8rem;color:var(--muted);">Chọn 1 Kênh Chủ Đề (Forum/Thread) hoặc kênh chat riêng để bot trò chuyện &amp; chữa lành theo từng chủ đề, hoặc bật/tắt tự gửi video TikTok/Reels/Shorts.</p>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <select id="healChSelect" class="input" style="flex:1;min-width:140px;"></select>
                   <button class="btn btn-gold btn-rect" onclick="saveHealingWeb(false)">Đặt Kênh Chữa Lành</button>
@@ -2480,7 +2479,7 @@
       const el = $(selectId);
       if (!el) return;
       let html = includeOff ? `<option value="">-- Tắt / Không đặt --</option>` : "";
-      html += (channels || []).map((c) => `<option value="${c.id}">#${c.name}</option>`).join("");
+      html += (channels || []).map((c) => `<option value="${c.id}">${c.label ? c.label : "#" + c.name}</option>`).join("");
       el.innerHTML = html || `<option value="">Không có kênh</option>`;
       if (selectedId) el.value = selectedId;
     }
@@ -2640,8 +2639,8 @@
       if ($("aiGuildCustomPersona")) $("aiGuildCustomPersona").value = aiCfg.custom_persona || "";
       fillChannelSelect("verifyChSelect", g.channels);
       fillChannelSelect("ticketChSelect", g.channels);
-      fillChannelSelect("wcChSelect", g.channels);
-      fillChannelSelect("healChSelect", g.channels);
+      fillChannelSelect("wcChSelect", g.channels, g.wordchain_channel_id || "");
+      fillChannelSelect("healChSelect", g.healing_channels || g.channels, g.healing_channel_id || "", true);
 
       const roleOpts = (g.roles || []).map((r) => `<option value="${r.id}">@${r.name}</option>`).join("");
       $("wlcAutoRole").innerHTML = `<option value="">-- Không tự động cấp Role --</option>` + roleOpts;
