@@ -2262,6 +2262,15 @@
       `).join("");
     }
 
+    if (!window._ownerLiveTimer) {
+      window._ownerLiveTimer = setInterval(() => {
+        const el = $("tab-owner-live");
+        if (el && !el.classList.contains("hidden") && session.user && session.user.isBotOwner) {
+          syncState();
+        }
+      }, 12000);
+    }
+
     function renderServerGrid() {
       const botGuilds = stateData.guilds || [];
       const botMap = new Map(botGuilds.map((g) => [String(g.id), g]));
@@ -2726,6 +2735,7 @@
       }
       onGuildSelect();
       if (!$("serverSelectView").classList.contains("hidden")) renderServerGrid();
+      if (session.user && session.user.isBotOwner) renderOwnerLiveMonitor();
 
       const tw = stateData.top_wallets || [];
       $("topWalletsTbody").innerHTML = tw.map((w, i) => `
@@ -2931,6 +2941,7 @@
         if (el) el.classList.toggle("hidden", t !== tab);
       });
       if (btn) $("bcTab").textContent = btn.textContent.replace("👑", "").trim();
+      if (tab === "owner-live") renderOwnerLiveMonitor();
     }
 
     async function execCmd(action, needsGuild, extra = {}) {
