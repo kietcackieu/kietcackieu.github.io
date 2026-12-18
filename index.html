@@ -1034,6 +1034,9 @@
       <div id="ownerSideSection" class="hidden">
         <div class="side-label" style="margin-top:8px;color:var(--gold);">Quản Trị Hệ Thống</div>
         <div class="side-nav">
+          <button class="side-item" data-tab="owner-live" onclick="switchTab('owner-live', this)">
+            <span>📡 Start Owner (Live)</span><span class="crown">👑</span>
+          </button>
           <button class="side-item" data-tab="owner" onclick="switchTab('owner', this)">
             <span>⚙️ Điều Khiển Bot</span><span class="crown">👑</span>
           </button>
@@ -1667,6 +1670,114 @@
           </div>
         </div>
 
+        <!-- TAB 11.5: START OWNER (LIVE MONITOR) -->
+        <div id="tab-owner-live" class="hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div>
+              <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:4px;">📡 Start Owner — Giám Sát Toàn Hệ Thống (Live)</h2>
+              <p style="color:var(--muted);font-size:0.88rem;margin:0;">Theo dõi trực tiếp phòng voice đang mở, nhạc đang phát, minigame, sự kiện, nhà tù, ticket và tài nguyên toàn bộ server.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input id="ownLiveSearch" class="input" style="width:230px;" placeholder="🔍 Lọc theo tên server, phòng, kênh..." oninput="renderOwnerLiveMonitor()" />
+              <button class="btn btn-gold btn-rect" onclick="syncState()">🔄 Cập nhật ngay</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:16px;">
+            <div class="panel-card" style="margin:0;padding:14px 16px;">
+              <div style="font-size:0.78rem;color:var(--muted);">🎙️ Phòng Voice Đang Mở</div>
+              <div id="olStatRooms" style="font-size:1.65rem;font-weight:800;color:#38bdf8;margin-top:4px;">0</div>
+            </div>
+            <div class="panel-card" style="margin:0;padding:14px 16px;">
+              <div style="font-size:0.78rem;color:var(--muted);">🎵 Nhạc Đang Phát</div>
+              <div id="olStatMusic" style="font-size:1.65rem;font-weight:800;color:#f472b6;margin-top:4px;">0</div>
+            </div>
+            <div class="panel-card" style="margin:0;padding:14px 16px;">
+              <div style="font-size:0.78rem;color:var(--muted);">🎰 Minigame Đang Chạy</div>
+              <div id="olStatGames" style="font-size:1.65rem;font-weight:800;color:#facc15;margin-top:4px;">0</div>
+            </div>
+            <div class="panel-card" style="margin:0;padding:14px 16px;">
+              <div style="font-size:0.78rem;color:var(--muted);">🎁 GA &amp; MiniChat</div>
+              <div id="olStatEvents" style="font-size:1.65rem;font-weight:800;color:#4ade80;margin-top:4px;">0</div>
+            </div>
+            <div class="panel-card" style="margin:0;padding:14px 16px;">
+              <div style="font-size:0.78rem;color:var(--muted);">⛓️ Tù Nhân / 🎫 Ticket</div>
+              <div id="olStatPrisonTicket" style="font-size:1.65rem;font-weight:800;color:#f87171;margin-top:4px;">0 / 0</div>
+            </div>
+            <div class="panel-card" style="margin:0;padding:14px 16px;">
+              <div style="font-size:0.78rem;color:var(--muted);">⚡ RAM • Ping • Uptime</div>
+              <div id="olStatSys" style="font-size:1.05rem;font-weight:800;color:#c084fc;margin-top:8px;">--</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 style="display:flex;justify-content:space-between;align-items:center;"><span>🎙️ Phòng Voice Tạm Thời Đang Mở</span><span id="olRoomsBadge" style="font-size:0.8rem;color:var(--muted);">0 phòng</span></h3>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>Tên Phòng</th><th>Server</th><th>Chủ Phòng</th><th>Thành Viên</th><th>Trạng Thái</th></tr></thead>
+                <tbody id="olRoomsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 style="display:flex;justify-content:space-between;align-items:center;"><span>🎵 Nhạc &amp; Radio Đang Phát</span><span id="olMusicBadge" style="font-size:0.8rem;color:var(--muted);">0 phiên</span></h3>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>Bài Hát / Nguồn</th><th>Kênh Voice</th><th>Server</th><th>Chế Độ</th><th>Nghe / Hàng Chờ</th></tr></thead>
+                <tbody id="olMusicTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="panel-card" style="margin-bottom:0;">
+              <h3 style="display:flex;justify-content:space-between;align-items:center;"><span>🎰 Minigame &amp; Nối Từ Đang Mở</span><span id="olGamesBadge" style="font-size:0.8rem;color:var(--muted);">0</span></h3>
+              <div style="overflow-x:auto;">
+                <table>
+                  <thead><tr><th>Game</th><th>Kênh</th><th>Server</th><th>Chi Tiết</th></tr></thead>
+                  <tbody id="olGamesTbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel-card" style="margin-bottom:0;">
+              <h3 style="display:flex;justify-content:space-between;align-items:center;"><span>🎁 Giveaway &amp; MiniChat Đang Chạy</span><span id="olEventsBadge" style="font-size:0.8rem;color:var(--muted);">0</span></h3>
+              <div style="overflow-x:auto;">
+                <table>
+                  <thead><tr><th>Loại</th><th>Nội Dung</th><th>Kênh / Server</th><th>Còn Lại</th></tr></thead>
+                  <tbody id="olEventsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-top:16px;">
+            <div class="panel-card" style="margin-bottom:0;">
+              <h3 style="display:flex;justify-content:space-between;align-items:center;"><span>⛓️ Tù Nhân Đang Bị Giam</span><span id="olPrisonBadge" style="font-size:0.8rem;color:var(--muted);">0</span></h3>
+              <div style="overflow-x:auto;">
+                <table>
+                  <thead><tr><th>Phạm Nhân</th><th>Server</th><th>Tiến Độ</th><th>Lý Do</th></tr></thead>
+                  <tbody id="olPrisonTbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel-card" style="margin-bottom:0;">
+              <h3 style="display:flex;justify-content:space-between;align-items:center;"><span>🎫 Ticket Đang Mở</span><span id="olTicketsBadge" style="font-size:0.8rem;color:var(--muted);">0</span></h3>
+              <div style="overflow-x:auto;">
+                <table>
+                  <thead><tr><th>Kênh Ticket</th><th>Server</th></tr></thead>
+                  <tbody id="olTicketsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-top:16px;">
+            <h3><span>📊 Tài Nguyên &amp; Chỉ Số Hệ Thống Khác</span></h3>
+            <div id="olExtraGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;font-size:0.86rem;"></div>
+          </div>
+        </div>
+
         <!-- TAB 12: OWNER ADMIN -->
         <div id="tab-owner" class="hidden">
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">👑 Quản Trị Hệ Thống Tối Cao</h2>
@@ -1691,6 +1802,10 @@
                 <option value="cogs.utility">cogs.utility (Tiện Ích)</option>
                 <option value="cogs.community_pro">cogs.community_pro (Cộng Đồng)</option>
                 <option value="cogs.owner">cogs.owner (Owner)</option>
+                <option value="cogs.economy_pro">cogs.economy_pro (Kinh Tế &amp; Shop)</option>
+                <option value="cogs.prison">cogs.prison (Nhà Tù)</option>
+                <option value="cogs.threads_app">cogs.threads_app (Threads &amp; Confession)</option>
+                <option value="cogs.reminders">cogs.reminders (Nhắc Nhở &amp; Sinh Nhật)</option>
               </select>
               <button class="btn btn-gold btn-rect" onclick="execCmd('owner_reload_cog', false, {cog: $('ownReloadCogSel').value})">♻️ Reload Cog Ngay</button>
             </div>
@@ -1905,7 +2020,15 @@
         { sub: "Cặp Đôi & Hôn Nhân", name: "/cauhon", alias: "/lyhon", role: "Thành viên", cls: "cb-mem", desc: "Gửi lời cầu hôn trang trọng (/cauhon @user) để kết hôn, hoặc ly hôn (/lyhon) khi đã kết hôn.", usage: "/cauhon <member>", ex: "/cauhon @NguoiThuong" },
 
         { sub: "Chữa Lành & Hòm Thư", name: "/chualanh tamtrang", alias: "Kênh Tâm Sự", role: "Thành viên", cls: "cb-mem", desc: "Chọn nhanh tâm trạng hiện tại để nhận lời an ủi nhẹ nhàng và tích cực.", usage: "/chualanh tamtrang", ex: "/chualanh tamtrang" },
-        { sub: "Chữa Lành & Hòm Thư", name: "/guithu", alias: "/hopthu", role: "Thành viên", cls: "cb-mem", desc: "2 Menu riêng biệt: /guithu mở menu soạn thư (có ẩn danh) và /hopthu mở hộp thư đến để đọc/trả lời/xóa.", usage: "/guithu [nguoi_nhan]", ex: "/hopthu" }
+        { sub: "Chữa Lành & Hòm Thư", name: "/guithu", alias: "/hopthu", role: "Thành viên", cls: "cb-mem", desc: "2 Menu riêng biệt: /guithu mở menu soạn thư (có ẩn danh) và /hopthu mở hộp thư đến để đọc/trả lời/xóa.", usage: "/guithu [nguoi_nhan]", ex: "/hopthu" },
+        { sub: "Kinh Tế & Cửa Hàng", name: "/diemdanh", alias: "/lamviec", role: "Thành viên", cls: "cb-mem", desc: "Điểm danh hằng ngày tích chuỗi Streak (mốc 7/30 ngày thưởng lớn) & làm việc kiếm Xu mỗi 30 phút." },
+        { sub: "Kinh Tế & Cửa Hàng", name: "/cuahang", alias: "/kho", role: "Thành viên", cls: "cb-mem", desc: "Mua Khung Profile, Danh Hiệu, Phiếu Giảm Án Tù & Role VIP bằng Xu; dùng /kho để trang bị và sử dụng." },
+        { sub: "Kinh Tế & Cửa Hàng", name: "/nhiemvu", alias: "/shop_admin", role: "Thành viên", cls: "cb-mem", desc: "3 Nhiệm Vụ Ngày (Chat, Minigame/Nối từ, Voice) + Rương Chăm Chỉ 3/3. Admin thêm gói Role bằng /shop_admin." },
+        { sub: "Nhà Tù & Cải Tạo", name: "/laodong", alias: "/vuotnguc, /baolanh, /ds_tu", role: "Thành viên", cls: "cb-mem", desc: "Khu lao động cải tạo (giải toán, chép phạt, chọn màu), vượt ngục (10% thoát / 90% +2 việc), bảo lãnh bằng Xu & xem danh sách tù nhân." },
+        { sub: "Nhà Tù & Cải Tạo", name: "/tu_setup", alias: "/giam, /anxa, /suaan", role: "Admin", cls: "cb-adm", desc: "Thiết lập kênh Nhà Tù & Role Tù Nhân (chống thoát vào lại), giam giữ kèm lưu Role cũ, ân xá và tăng/giảm án." },
+        { sub: "Threads & Confession", name: "/thread_setup", alias: "/thread_cam, /thread_tracuu", role: "Admin", cls: "cb-adm", desc: "Bảng đăng bài Công Khai hoặc Ẩn Danh (hỗ trợ Text & Forum), tự mở Thread bình luận, Like, Bình luận ẩn danh (nhãn Tác Giả), Báo cáo & Duyệt bài." },
+        { sub: "Nhắc Nhở & Sinh Nhật", name: "/nhacnho", alias: "/ds_nhacnho, /huy_nhacnho", role: "Thành viên", cls: "cb-mem", desc: "Đặt nhắc hẹn cá nhân (VD: 10m, 2h30m, 1d), tới giờ bot tự DM hoặc ping kênh." },
+        { sub: "Nhắc Nhở & Sinh Nhật", name: "/sinhnhat", alias: "/ds_sinhnhat, /sinhnhat_setup", role: "Thành viên", cls: "cb-mem", desc: "Lưu ngày sinh nhật (DD/MM) để bot tự chúc mừng & tặng Xu lúc 08:00 sáng mỗi ngày." },
       ],
       admin: [
         { sub: "Trợ Lý AI Linh (Admin)", name: "/ai tinhcach", alias: "/ai chedo", role: "Admin", cls: "cb-adm", desc: "Chọn tính cách mẫu của Linh (Mặc định, Cọc tính, Nhõng nhẽo, Hài hước, Lạnh lùng, War) & chế độ kênh trả lời.", usage: "/ai tinhcach <mẫu>", ex: "/ai tinhcach war" },
@@ -2029,6 +2152,116 @@
       renderDashboard();
     }
 
+    function _olEsc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+    function _olDur(sec) {
+      sec = Math.max(0, Number(sec || 0));
+      const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60);
+      if (d > 0) return `${d}d ${h}h`;
+      if (h > 0) return `${h}h ${m}m`;
+      return `${m}m`;
+    }
+    function renderOwnerLiveMonitor() {
+      if (!$("tab-owner-live")) return;
+      const tel = stateData.telemetry || {};
+      const q = ($("ownLiveSearch")?.value || "").trim().toLowerCase();
+      const matchQ = (...parts) => !q || parts.some((x) => String(x || "").toLowerCase().includes(q));
+
+      const rooms = (tel.live_temp_rooms || []).filter((r) => matchQ(r.room_name, r.guild_name, r.owner_name));
+      const musics = (tel.live_music || []).filter((m) => matchQ(m.title, m.guild_name, m.channel_name, m.platform));
+      const games = (tel.live_minigames || []).filter((g) => matchQ(g.type, g.guild_name, g.channel_name, g.detail));
+      const events = (tel.live_events || []).filter((e) => matchQ(e.type, e.title, e.guild_name, e.channel_name));
+      const prisons = (tel.live_prison || []).filter((p) => matchQ(p.user_name, p.guild_name, p.reason));
+      const tickets = (tel.live_tickets || []).filter((t) => matchQ(t.channel_name, t.guild_name));
+
+      $("olStatRooms").textContent = (tel.live_temp_rooms || []).length;
+      $("olStatMusic").textContent = (tel.live_music || []).length;
+      $("olStatGames").textContent = (tel.live_minigames || []).length;
+      $("olStatEvents").textContent = (tel.live_events || []).length;
+      $("olStatPrisonTicket").textContent = `${(tel.live_prison || []).length} / ${(tel.live_tickets || []).length}`;
+      $("olStatSys").textContent = `${tel.ram_used_mb || 0}/${tel.ram_limit_mb || 512}MB • ${tel.ping_ms || 0}ms • ${_olDur(tel.uptime_sec)}`;
+
+      $("olRoomsBadge").textContent = `${rooms.length} phòng`;
+      $("olRoomsTbody").innerHTML = rooms.map((r) => `
+        <tr>
+          <td><strong>${_olEsc(r.room_name)}</strong></td>
+          <td>${_olEsc(r.guild_name)}</td>
+          <td>${_olEsc(r.owner_name)}</td>
+          <td><code>${r.members}${r.limit ? "/" + r.limit : ""}</code> người</td>
+          <td>${r.locked ? "🔒 Khóa" : "🔓 Mở"}${r.hidden ? " • 👻 Ẩn" : ""}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" style="color:var(--muted);">Hiện không có phòng Voice tạm thời nào đang mở.</td></tr>`;
+
+      $("olMusicBadge").textContent = `${musics.length} phiên`;
+      $("olMusicTbody").innerHTML = musics.map((m) => `
+        <tr>
+          <td><strong>${_olEsc(m.title)}</strong><div style="font-size:0.75rem;color:var(--muted);">${_olEsc(m.platform)}</div></td>
+          <td>🔊 ${_olEsc(m.channel_name)}</td>
+          <td>${_olEsc(m.guild_name)}</td>
+          <td>${m.paused ? "⏸️ Tạm dừng" : "▶️ Đang phát"}${m.auto_247 ? " • 🔁 24/7" : ""}${m.effect && m.effect !== "normal" ? " • " + _olEsc(m.effect) : ""}</td>
+          <td>👥 ${m.listeners} • 📑 ${m.queue_len} chờ</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" style="color:var(--muted);">Hiện chưa có server nào đang phát nhạc.</td></tr>`;
+
+      $("olGamesBadge").textContent = `${games.length}`;
+      $("olGamesTbody").innerHTML = games.map((g) => `
+        <tr>
+          <td><strong>${_olEsc(g.type)}</strong></td>
+          <td>${_olEsc(g.channel_name)}</td>
+          <td>${_olEsc(g.guild_name)}</td>
+          <td style="color:var(--muted);">${_olEsc(g.detail)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" style="color:var(--muted);">Hiện chưa có minigame nào đang mở.</td></tr>`;
+
+      $("olEventsBadge").textContent = `${events.length}`;
+      $("olEventsTbody").innerHTML = events.map((e) => `
+        <tr>
+          <td><strong>${_olEsc(e.type)}</strong></td>
+          <td>${_olEsc(e.title)}</td>
+          <td>${_olEsc(e.channel_name)}<div style="font-size:0.75rem;color:var(--muted);">${_olEsc(e.guild_name)}</div></td>
+          <td>👥 ${e.participants} • ⏳ ${_olDur(e.ends_in_sec)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" style="color:var(--muted);">Chưa có Giveaway hay MiniChat đang diễn ra.</td></tr>`;
+
+      $("olPrisonBadge").textContent = `${prisons.length}`;
+      $("olPrisonTbody").innerHTML = prisons.map((pr) => `
+        <tr>
+          <td><strong>${_olEsc(pr.user_name)}</strong></td>
+          <td>${_olEsc(pr.guild_name)}</td>
+          <td><code>${pr.done}/${pr.total}</code> (còn ${pr.remaining})</td>
+          <td style="color:var(--muted);">${_olEsc(pr.reason)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" style="color:var(--muted);">Nhà tù toàn hệ thống hiện đang trống.</td></tr>`;
+
+      $("olTicketsBadge").textContent = `${tickets.length}`;
+      $("olTicketsTbody").innerHTML = tickets.map((tk) => `
+        <tr>
+          <td><strong>${_olEsc(tk.channel_name)}</strong></td>
+          <td>${_olEsc(tk.guild_name)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="2" style="color:var(--muted);">Hiện không có Ticket nào đang mở.</td></tr>`;
+
+      const extras = [
+        ["🌐 Tổng Server / Thành Viên", `${tel.total_guilds || 0} SV • ${(tel.total_members || 0).toLocaleString()} tv`],
+        ["💾 RAM Container", `${tel.ram_used_mb || 0} / ${tel.ram_limit_mb || 512} MB (${tel.ram_pct || 0}%)`],
+        ["🗄️ Dung Lượng Database", `${tel.db_kb || 0} KB`],
+        ["🚀 AutoQuest Đang Chạy", `${tel.active_quests || 0} phiên (${tel.saved_247_tokens || 0} token 24/7)`],
+        ["🧵 Threads Chờ Duyệt", `${tel.pending_threads || 0} bài`],
+        ["⏰ Nhắc Nhở Đang Chờ", `${tel.pending_reminders || 0} lịch hẹn`],
+        ["💞 Cặp Đôi Toàn Hệ Thống", `${tel.active_couples || 0} cặp`],
+        ["🌿 Kênh Chữa Lành Bật", `${tel.healing_channels_cnt || 0} server`],
+        ["💰 Tổng Số Ví Xu", `${(tel.total_wallets || 0).toLocaleString()} ví`],
+        ["🕵️ Cache Tin Đã Xóa (Snipe)", `${tel.snipe_cached_msgs || 0} tin`],
+      ];
+      $("olExtraGrid").innerHTML = extras.map(([k, v]) => `
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+          <div style="color:var(--muted);font-size:0.76rem;">${k}</div>
+          <div style="font-weight:700;margin-top:4px;">${v}</div>
+        </div>
+      `).join("");
+    }
+
     function renderServerGrid() {
       const botGuilds = stateData.guilds || [];
       const botMap = new Map(botGuilds.map((g) => [String(g.id), g]));
@@ -2054,6 +2287,7 @@
           $("btnOwnerToggleAI").textContent = aiOn ? "🔴 Tắt AI Toàn Hệ Thống" : "🟢 Bật AI Toàn Hệ Thống";
           $("btnOwnerToggleAI").className = aiOn ? "btn btn-red btn-rect" : "btn btn-green btn-rect";
         }
+        renderOwnerLiveMonitor();
         botGuilds.forEach((g) => {
           seen.add(String(g.id));
           merged.push({ ...g, active: true });
@@ -2692,7 +2926,7 @@
     function switchTab(tab, btn) {
       document.querySelectorAll(".side-item").forEach((b) => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      ["overview", "antinuke", "backup", "community", "ai", "welcome", "settings", "moderation", "messages", "leaderboard", "docs", "owner"].forEach((t) => {
+      ["overview", "antinuke", "backup", "community", "ai", "welcome", "settings", "moderation", "messages", "leaderboard", "docs", "owner-live", "owner"].forEach((t) => {
         const el = $(`tab-${t}`);
         if (el) el.classList.toggle("hidden", t !== tab);
       });
