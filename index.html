@@ -1022,6 +1022,7 @@
         <button class="side-item" data-tab="antinuke" onclick="switchTab('antinuke', this)"><span class="side-item-inner"><i data-lucide="shield-alert" class="lucide-ic"></i> Anti-Nuke &amp; Whitelist</span></button>
         <button class="side-item" data-tab="backup" onclick="switchTab('backup', this)"><span class="side-item-inner"><i data-lucide="database-backup" class="lucide-ic"></i> Backup &amp; An Ninh</span></button>
         <button class="side-item" data-tab="community" onclick="switchTab('community', this)"><span class="side-item-inner"><i data-lucide="sparkles" class="lucide-ic"></i> Cộng Đồng Pro</span></button>
+          <button class="side-item" data-tab="fullbot" onclick="switchTab('fullbot', this)"><span class="side-item-inner"><i data-lucide="sliders-horizontal"></i> Quản Lý Full Bot</span></button>
         <button class="side-item" data-tab="ai" onclick="switchTab('ai', this)"><span class="side-item-inner"><i data-lucide="bot" class="lucide-ic"></i> Trợ Lý AI Linh</span></button>
         <button class="side-item" data-tab="welcome" onclick="switchTab('welcome', this)"><span class="side-item-inner"><i data-lucide="party-popper" class="lucide-ic"></i> Welcome &amp; Leave</span></button>
         <button class="side-item" data-tab="settings" onclick="switchTab('settings', this)"><span class="side-item-inner"><i data-lucide="sliders-horizontal" class="lucide-ic"></i> Cài Đặt Server</span></button>
@@ -1295,6 +1296,124 @@
         </div>
 
         <!-- TAB 5: TRỢ LÝ AI LINH (TAB RIÊNG BIỆT) -->
+        <div id="tab-fullbot" class="hidden">
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title">🧩 Quản Lý Toàn Bộ Tính Năng Bot (Full Server Control)</div>
+            <div class="card-sub">Quản lý trực tiếp Điểm Danh Daily, Cửa Hàng Daily (Role / Danh hiệu / Sửa giá), Nhà Tù, Thread &amp; Confession, Sinh Nhật, Nối Từ, Nhúng Video và Biệt Danh Bot ngay trên Web.</div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px;">
+            <!-- Điểm danh -->
+            <div class="card">
+              <div class="card-title">📅 Kênh Điểm Danh Hằng Ngày</div>
+              <div class="card-sub">Qua 00:00 ngày mới bot tự tag <strong>chỉ những người đã điểm danh</strong> trong kênh này (<span id="fbCheckinSubs">0</span> người đã đăng ký).</div>
+              <div class="field"><label>Kênh Điểm Danh</label><select id="fbCheckinCh" class="select"></select></div>
+              <div class="btn-row">
+                <button class="btn btn-gold" onclick="execCmd('set_checkin_channel', true, {channel_id: $('fbCheckinCh').value})">💾 Lưu Kênh Điểm Danh</button>
+                <button class="btn btn-ghost" onclick="execCmd('set_checkin_channel', true, {channel_id: ''})">⚫ Tắt Nhắc</button>
+              </div>
+            </div>
+
+            <!-- Cửa hàng Daily -->
+            <div class="card">
+              <div class="card-title">🛒 Kênh Cửa Hàng Daily (Tự Cập Nhật Mỗi Ngày)</div>
+              <div class="card-sub">Gửi bảng Shop cố định vào kênh chọn (tự giảm giá -15% xoay vòng lúc 00:00 mỗi ngày).</div>
+              <div class="field"><label>Kênh Cửa Hàng Daily</label><select id="fbShopCh" class="select"></select></div>
+              <div class="btn-row">
+                <button class="btn btn-gold" onclick="execCmd('set_shop_channel', true, {channel_id: $('fbShopCh').value})">🚀 Mở / Cập Nhật Bảng Shop</button>
+                <button class="btn btn-ghost" onclick="execCmd('set_shop_channel', true, {channel_id: ''})">⚫ Tắt Kênh Shop</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quản lý Vật phẩm / Danh hiệu / Role / Giá Shop -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title">🏷️ Quản Lý Cửa Hàng — Thêm Role VIP, Danh Hiệu &amp; Sửa Giá</div>
+            <div class="card-sub">Mọi thay đổi tự động cập nhật ngay lên bảng Cửa Hàng Daily trong Discord.</div>
+            <div class="grid-2" style="margin-top:12px;">
+              <div>
+                <div class="field"><label>Loại thao tác</label>
+                  <select id="fbShopMode" class="select">
+                    <option value="add_role">➕ Thêm / Sửa Role VIP</option>
+                    <option value="remove_role">🗑️ Xóa Role VIP</option>
+                    <option value="add_title">🏷️ Thêm / Sửa Danh Hiệu Mới</option>
+                    <option value="remove_title">🗑️ Xóa Danh Hiệu Tùy Chỉnh</option>
+                    <option value="edit_price">💰 Sửa Giá Món Có Sẵn</option>
+                  </select>
+                </div>
+                <div class="field"><label>Role VIP (khi thêm/xóa Role)</label><select id="fbShopRole" class="select"></select></div>
+                <div class="field"><label>Tên Danh Hiệu / Tên Gói / Mã Món (VD: neon_cyber, sakura, galaxy, crimson_fire, royal_gold, reduce_prison, Đại Gia)</label><input id="fbShopName" class="input" placeholder="Nhập tên danh hiệu hoặc mã món..."></div>
+              </div>
+              <div>
+                <div class="field"><label>Giá bán (Xu)</label><input id="fbShopPrice" type="number" class="input" value="150000"></div>
+                <div class="field"><label>Số ngày sử dụng Role (0 = Vĩnh viễn)</label><input id="fbShopDays" type="number" class="input" value="0"></div>
+                <div class="field"><label>Mô tả ngắn (khi thêm Danh Hiệu mới)</label><input id="fbShopDesc" class="input" placeholder="VD: Danh hiệu độc quyền thành viên VIP"></div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-gold" onclick="submitFullShopAdmin()">💾 Áp Dụng Vào Cửa Hàng</button>
+            </div>
+            <div id="fbShopCurrentList" style="margin-top:12px;font-size:0.84rem;color:var(--muted);"></div>
+          </div>
+
+          <!-- Hệ Thống Nhà Tù -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title">⛓️ Hệ Thống Nhà Tù &amp; Cải Tạo</div>
+            <div class="card-sub">Cài đặt kênh Nhà Tù, Role Tù Nhân, phí bảo lãnh và quản lý danh sách tù nhân đang bị giam.</div>
+            <div class="grid-2" style="margin-top:12px;">
+              <div class="field"><label>Kênh Nhà Tù</label><select id="fbPrisonCh" class="select"></select></div>
+              <div class="field"><label>Role Tù Nhân</label><select id="fbPrisonRole" class="select"></select></div>
+              <div class="field"><label>Giá bảo lãnh (Xu / mỗi việc)</label><input id="fbPrisonBail" type="number" class="input" value="50000"></div>
+              <div class="field" style="display:flex;gap:16px;align-items:center;padding-top:22px;">
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="fbPrisonAllowBail" checked> Cho phép bảo lãnh</label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="fbPrisonAllowEscape" checked> Cho phép vượt ngục</label>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-gold" onclick="execCmd('prison_setup_web', true, {channel_id:$('fbPrisonCh').value, role_id:$('fbPrisonRole').value, bail_price:Number($('fbPrisonBail').value||50000), allow_bail:$('fbPrisonAllowBail').checked, allow_escape:$('fbPrisonAllowEscape').checked})">💾 Lưu Cấu Hình Nhà Tù</button>
+            </div>
+            <div id="fbPrisonInmatesBox" style="margin-top:14px;"></div>
+          </div>
+
+          <!-- Các module cộng đồng khác -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">🧵 Thread &amp; Confession • 🎂 Sinh Nhật</div>
+              <div class="field"><label>Kênh Mạng Xã Hội Thread / Confession</label><select id="fbThreadCh" class="select"></select></div>
+              <div class="btn-row" style="margin-bottom:12px;">
+                <button class="btn btn-gold" onclick="execCmd('set_thread_channel', true, {channel_id:$('fbThreadCh').value})">💾 Lưu Kênh Thread</button>
+                <button class="btn btn-ghost" onclick="execCmd('set_thread_channel', true, {channel_id:''})">⚫ Tắt</button>
+              </div>
+              <div class="field"><label>Kênh Chúc Mừng Sinh Nhật (08:00 sáng)</label><select id="fbBdayCh" class="select"></select></div>
+              <div class="btn-row">
+                <button class="btn btn-gold" onclick="execCmd('set_birthday_channel', true, {channel_id:$('fbBdayCh').value})">💾 Lưu Kênh Sinh Nhật</button>
+                <button class="btn btn-ghost" onclick="execCmd('set_birthday_channel', true, {channel_id:''})">⚫ Tắt</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">🔤 Nối Từ • 🎬 Nhúng Video • 🤖 Tên Bot</div>
+              <div class="field"><label>Kênh Game Nối Từ Tiếng Việt</label><select id="fbWcCh" class="select"></select></div>
+              <div class="field"><label>Thưởng thắng ván Nối Từ (Xu)</label><input id="fbWcReward" type="number" class="input" value="100000"></div>
+              <div class="btn-row" style="margin-bottom:12px;">
+                <button class="btn btn-gold" onclick="execCmd('set_wordchain_web', true, {channel_id:$('fbWcCh').value, reward_xu:Number($('fbWcReward').value||100000)})">💾 Lưu Nối Từ</button>
+                <button class="btn btn-ghost" onclick="execCmd('set_wordchain_web', true, {channel_id:''})">⚫ Tắt</button>
+              </div>
+              <div class="field"><label>Tự Động Nhúng Video (TikTok / Reels / Shorts)</label>
+                <div class="btn-row">
+                  <button class="btn btn-gold" onclick="execCmd('set_video_embed', true, {enabled:true})">🟢 Bật Nhúng Video</button>
+                  <button class="btn btn-ghost" onclick="execCmd('set_video_embed', true, {enabled:false})">⚫ Tắt</button>
+                  <span id="fbVideoState" style="font-size:0.82rem;color:var(--muted);align-self:center;"></span>
+                </div>
+              </div>
+              <div class="field" style="margin-top:10px;"><label>Biệt Danh Bot trong Server này</label><input id="fbBotNick" class="input" placeholder="Để trống để về tên gốc của Bot"></div>
+              <div class="btn-row">
+                <button class="btn btn-gold" onclick="execCmd('set_bot_nickname', true, {nickname:$('fbBotNick').value})">🤖 Đổi Tên Bot</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div id="tab-ai" class="hidden">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
             <div>
@@ -1978,11 +2097,8 @@
 
     const COMMANDS_DB = {
       member: [
-        { sub: "Âm Nhạc & Radio 24/7", name: "/play", alias: "/nhac /chonbai", role: "Thành viên", cls: "cb-mem", desc: "Phát nhạc đa nền tảng (Link YouTube/SoundCloud/TikTok hoặc tên bài hát), có menu chọn bài (/chonbai).", usage: "/play <tên_bài_hoặc_link>", ex: "/play Nơi Này Có Anh" },
-        { sub: "Âm Nhạc & Radio 24/7", name: "/effect", alias: "/auto247", role: "Thành viên", cls: "cb-mem", desc: "Đổi hiệu ứng âm thanh (Karaoke, Nightcore, 8D, Lofi, Bassboost...) hoặc bật đài Radio treo 24/7.", usage: "/effect <hiệu_ứng>", ex: "/effect karaoke" },
-        { sub: "Âm Nhạc & Radio 24/7", name: "/skip", alias: "/stop /pause /resume", role: "Thành viên", cls: "cb-mem", desc: "Điều khiển phát nhạc: bỏ qua bài (/skip), dừng (/stop), tạm dừng (/pause), tiếp tục (/resume).", usage: "/skip", ex: "/skip" },
-        { sub: "Âm Nhạc & Radio 24/7", name: "/volume", alias: "/loop /queue /lyrics", role: "Thành viên", cls: "cb-mem", desc: "Chỉnh âm lượng (0–200%), lặp bài/hàng đợi (/loop), xem hàng đợi (/queue) và tìm lời bài hát (/lyrics).", usage: "/volume <0-200>", ex: "/volume 80" },
-        { sub: "Âm Nhạc & Radio 24/7", name: "/join", alias: "/leave /nowplaying /testaudio", role: "Thành viên", cls: "cb-mem", desc: "Gọi bot vào/ra phòng Voice, mở lại bảng điều khiển (/nowplaying) hoặc test tiếng bíp (/testaudio).", usage: "/nowplaying", ex: "/nowplaying" },
+        { sub: "Âm Nhạc & Radio 24/7", name: "/play", alias: "/chonbai", role: "Thành viên", cls: "cb-mem", desc: "Phát nhạc đa nền tảng (YouTube/Spotify/SoundCloud/TikTok...) và điều khiển toàn bộ trên bảng Studio Deck.", usage: "/play <tên_bài_hoặc_link>", ex: "/play Nơi Này Có Anh" },
+        { sub: "Âm Nhạc & Radio 24/7", name: "/join", alias: "/leave /testaudio", role: "Thành viên", cls: "cb-mem", desc: "Gọi bot vào/ra phòng Voice hoặc phát tiếng bíp kiểm tra âm thanh (/testaudio).", usage: "/join", ex: "/join" },
 
         { sub: "Trợ Lý AI Linh", name: "@Linh", alias: "Tag hoặc Reply Bot", role: "Thành viên", cls: "cb-mem", desc: "Trò chuyện hoặc nhờ Linh thực thi lệnh trực tiếp bằng tiếng Việt (VD: '@Linh bật bài...', '@Linh xóa 10 tin của tôi').", usage: "@Linh <nội_dung_hoặc_yêu_cầu>", ex: "@Linh cho anh afk đi ngủ" },
 
@@ -2022,10 +2138,10 @@
         { sub: "Chữa Lành & Hòm Thư", name: "/chualanh tamtrang", alias: "Kênh Tâm Sự", role: "Thành viên", cls: "cb-mem", desc: "Chọn nhanh tâm trạng hiện tại để nhận lời an ủi nhẹ nhàng và tích cực.", usage: "/chualanh tamtrang", ex: "/chualanh tamtrang" },
         { sub: "Chữa Lành & Hòm Thư", name: "/guithu", alias: "/hopthu", role: "Thành viên", cls: "cb-mem", desc: "2 Menu riêng biệt: /guithu mở menu soạn thư (có ẩn danh) và /hopthu mở hộp thư đến để đọc/trả lời/xóa.", usage: "/guithu [nguoi_nhan]", ex: "/hopthu" },
         { sub: "Kinh Tế & Cửa Hàng", name: "/diemdanh", alias: "/lamviec", role: "Thành viên", cls: "cb-mem", desc: "Điểm danh hằng ngày tích chuỗi Streak (mốc 7/30 ngày thưởng lớn) & làm việc kiếm Xu mỗi 30 phút." },
-        { sub: "Kinh Tế & Cửa Hàng", name: "/cuahang mo", alias: "/cuahang kho", role: "Thành viên", cls: "cb-mem", desc: "Mua Khung Profile, Danh Hiệu, Phiếu Giảm Án Tù & Role VIP bằng Xu; dùng /cuahang kho để trang bị và sử dụng." },
+        { sub: "Kinh Tế & Cửa Hàng", name: "/khodo", alias: "/cuahang setup, /cuahang admin", role: "Thành viên", cls: "cb-mem", desc: "Xem kho đồ, trang bị Khung Profile, Danh hiệu & dùng Phiếu Giảm Án Tù. Admin mở kênh Cửa Hàng Daily bằng /cuahang setup và sửa giá/thêm danh hiệu/Role bằng /cuahang admin." },
         { sub: "Kinh Tế & Cửa Hàng", name: "/nhiemvu", alias: "/cuahang admin", role: "Thành viên", cls: "cb-mem", desc: "3 Nhiệm Vụ Ngày (Chat, Minigame/Nối từ, Voice) + Rương Chăm Chỉ 3/3. Admin thêm gói Role bằng /cuahang admin." },
-        { sub: "Nhà Tù & Cải Tạo", name: "/tu laodong", alias: "/tu vuotnguc, /tu baolanh, /tu danhsach", role: "Thành viên", cls: "cb-mem", desc: "Khu lao động cải tạo (giải toán, chép phạt, chọn màu), vượt ngục (10% thoát / 90% +2 việc), bảo lãnh bằng Xu & xem danh sách tù nhân." },
-        { sub: "Nhà Tù & Cải Tạo", name: "/tu setup", alias: "/tu giam, /tu anxa, /tu suaan", role: "Admin", cls: "cb-adm", desc: "Thiết lập kênh Nhà Tù & Role Tù Nhân (chống thoát vào lại), giam giữ kèm lưu Role cũ, ân xá và tăng/giảm án." },
+        { sub: "Nhà Tù & Cải Tạo", name: "/laodong", alias: "/vuotnguc, /baolanh, /danhsachtu", role: "Thành viên", cls: "cb-mem", desc: "Khu lao động cải tạo, vượt ngục (10% thoát / 90% +2 việc), bảo lãnh bằng Xu & xem danh sách tù nhân." },
+        { sub: "Nhà Tù & Cải Tạo", name: "/setupnhatu", alias: "/giam, /anxa, /suaan", role: "Admin", cls: "cb-adm", desc: "Thiết lập kênh Nhà Tù & Role Tù Nhân (ẩn toàn bộ kênh khác + sticky hướng dẫn), giam giữ kèm lưu Role cũ, ân xá và tăng/giảm án." },
         { sub: "Threads & Confession", name: "/thread setup", alias: "/thread cam, /thread mocam, /thread tracuu", role: "Admin", cls: "cb-adm", desc: "Bảng đăng bài Công Khai hoặc Ẩn Danh (hỗ trợ Text & Forum), tự mở Thread bình luận, Like, Bình luận ẩn danh (nhãn Tác Giả), Báo cáo & Duyệt bài." },
         { sub: "Nhắc Nhở & Sinh Nhật", name: "/nhacnho dat", alias: "/nhacnho danhsach, /nhacnho huy", role: "Thành viên", cls: "cb-mem", desc: "Đặt nhắc hẹn cá nhân (VD: 10m, 2h30m, 1d), tới giờ bot tự DM hoặc ping kênh." },
         { sub: "Nhắc Nhở & Sinh Nhật", name: "/sinhnhat luu", alias: "/sinhnhat danhsach, /sinhnhat setup", role: "Thành viên", cls: "cb-mem", desc: "Lưu ngày sinh nhật (DD/MM) để bot tự chúc mừng & tặng Xu lúc 08:00 sáng mỗi ngày." },
@@ -2927,16 +3043,77 @@
         <span class="tag-chip">🚫 /${c} <button onclick="execCmd('toggle_disabled_cmd', true, {command_name:'${c}'})">✕</button></span>
       `).join("") || `<span style="font-size:0.8rem;color:var(--muted);">Chưa cấm lệnh nào trong server này.</span>`;
 
+      renderFullBotTab(g);
+
       const logs = (stateData.logs || []).filter((l) => l.guild_id === g.id || l.guild_id === "global").slice(0, 8);
       $("logsTbody").innerHTML = logs.map((l) => `
         <tr><td><strong>${l.actor}</strong></td><td>${l.action}</td><td style="color:var(--muted);">${l.detail}</td><td><span class="badge-ok">Thành công</span></td></tr>
       `).join("") || `<tr><td colspan="4" style="color:var(--muted);">Chưa có thao tác nào gần đây.</td></tr>`;
     }
 
+
+    function submitFullShopAdmin() {
+      const mode = $("fbShopMode").value;
+      const price = Number($("fbShopPrice").value || 100000);
+      const role_id = $("fbShopRole").value || "";
+      const days = Number($("fbShopDays").value || 0);
+      const name = ($("fbShopName").value || "").trim();
+      const desc = ($("fbShopDesc").value || "").trim();
+      execCmd("shop_admin_save", true, { mode, price, role_id, days, name, desc, item_key: name });
+    }
+
+    function renderFullBotTab(g) {
+      if (!g || !$("fbCheckinCh")) return;
+      const chOpts = `<option value="">-- Chưa chọn / Tắt --</option>` + (g.channels || []).map((c) => `<option value="${c.id}">#${c.name}</option>`).join("");
+      const roleOpts = `<option value="">-- Chọn Role --</option>` + (g.roles || []).map((r) => `<option value="${r.id}">@${r.name}</option>`).join("");
+
+      ["fbCheckinCh", "fbShopCh", "fbPrisonCh", "fbThreadCh", "fbBdayCh", "fbWcCh"].forEach((id) => {
+        if ($(id)) $(id).innerHTML = chOpts;
+      });
+      ["fbShopRole", "fbPrisonRole"].forEach((id) => {
+        if ($(id)) $(id).innerHTML = roleOpts;
+      });
+
+      $("fbCheckinCh").value = g.checkin_channel_id || "";
+      $("fbCheckinSubs").textContent = String(g.checkin_subscribers_cnt || 0);
+      $("fbShopCh").value = g.shop_channel_id || "";
+
+      const pc = g.prison_cfg || {};
+      $("fbPrisonCh").value = pc.channel_id || "";
+      $("fbPrisonRole").value = pc.role_id || "";
+      $("fbPrisonBail").value = pc.bail_price || 50000;
+      $("fbPrisonAllowBail").checked = pc.allow_bail !== false;
+      $("fbPrisonAllowEscape").checked = pc.allow_escape !== false;
+
+      const inmates = pc.inmates || [];
+      $("fbPrisonInmatesBox").innerHTML = inmates.length
+        ? `<div style="font-weight:700;margin-bottom:6px;">🚨 Tù nhân đang bị giam (${inmates.length}):</div>` + inmates.map((m) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;">
+              <div><strong>${m.name}</strong> <span style="color:var(--muted);font-size:0.8rem;">(Còn ${m.remaining}/${m.total} việc • ${m.reason || "Vi phạm"})</span></div>
+              <button class="btn btn-ghost" style="padding:4px 10px;font-size:0.78rem;" onclick="execCmd('prison_release_web', true, {user_id:'${m.user_id}'})">🕊️ Ân Xá</button>
+            </div>`).join("")
+        : `<span style="font-size:0.82rem;color:var(--muted);">Hiện không có tù nhân nào đang bị giam trong server này.</span>`;
+
+      const sr = g.shop_roles || [];
+      const st = Object.entries(g.shop_custom_titles || {});
+      const po = Object.entries(g.shop_price_overrides || {});
+      $("fbShopCurrentList").innerHTML =
+        `<div><strong>Role VIP đang bán (${sr.length}):</strong> ${sr.map((x) => `${x.name} (${Number(x.price||0).toLocaleString()} Xu)`).join(" • ") || "Chưa có"}</div>` +
+        `<div style="margin-top:4px;"><strong>Danh hiệu tùy chỉnh (${st.length}):</strong> ${st.map(([k, v]) => `${k} (${Number(v.price||0).toLocaleString()} Xu)`).join(" • ") || "Chưa có"}</div>` +
+        `<div style="margin-top:4px;"><strong>Giá đã chỉnh (${po.length}):</strong> ${po.map(([k, v]) => `${k}: ${Number(v||0).toLocaleString()} Xu`).join(" • ") || "Mặc định"}</div>`;
+
+      $("fbThreadCh").value = g.thread_channel_id || "";
+      $("fbBdayCh").value = g.birthday_channel_id || "";
+      $("fbWcCh").value = g.wordchain_channel_id || "";
+      $("fbWcReward").value = g.wordchain_reward_xu || 100000;
+      $("fbVideoState").textContent = g.video_embed_enabled ? "🟢 Đang BẬT" : "⚫ Đang TẮT";
+      $("fbBotNick").value = g.bot_nickname || "";
+    }
+
     function switchTab(tab, btn) {
       document.querySelectorAll(".side-item").forEach((b) => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      ["overview", "antinuke", "backup", "community", "ai", "welcome", "settings", "moderation", "messages", "leaderboard", "docs", "owner-live", "owner"].forEach((t) => {
+      ["overview", "antinuke", "backup", "community", "fullbot", "ai", "welcome", "settings", "moderation", "messages", "leaderboard", "docs", "owner-live", "owner"].forEach((t) => {
         const el = $(`tab-${t}`);
         if (el) el.classList.toggle("hidden", t !== tab);
       });
