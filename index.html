@@ -597,6 +597,119 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+  
+    /* === Full Bot Control / Shared Card & Form Controls === */
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      min-width: 0;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover {
+      border-color: var(--border-hi);
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+    .card-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+    .field > label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .field input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .select {
+      width: 100%;
+      background-color: #090b10;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238e95a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      color: var(--text);
+      border: 1px solid var(--border-hi);
+      border-radius: 10px;
+      padding: 10px 36px 10px 12px;
+      font-size: 0.88rem;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .select:hover {
+      border-color: #464e66;
+    }
+    .select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.14);
+    }
+    .select option {
+      background: #0e0f13;
+      color: var(--text);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .btn-ghost {
+      background: #14161d;
+      color: var(--text);
+      border: 1px solid var(--border-hi);
+    }
+    .btn-ghost:hover {
+      background: #1c1f29;
+      border-color: #464e66;
+      transform: translateY(-1px);
+    }
+    #tab-fullbot > .card:first-child {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.08), rgba(14, 15, 19, 0.96) 55%);
+      border-color: rgba(250, 204, 21, 0.24);
+    }
+    #tab-fullbot .card-title {
+      font-size: 1.02rem;
+    }
+    #tab-fullbot .card > .btn-row:last-child {
+      margin-top: 10px;
+    }
+
   </style>
 </head>
 <body>
@@ -675,8 +788,8 @@
           </div>
           <div class="sim-mode-bar">
             <button class="sim-mode-pill active" onclick="switchSimMode('antinuke', this)">🛡️ /antinuke</button>
-            <button class="sim-mode-pill" onclick="switchSimMode('autoquest', this)">🎯 /autoquest</button>
-            <button class="sim-mode-pill" onclick="switchSimMode('badge', this)">⚔️ /badgespoofer</button>
+            <button class="sim-mode-pill" onclick="switchSimMode('pro5', this)">✨ /pro5 VFX</button>
+            <button class="sim-mode-pill" onclick="switchSimMode('cuahang', this)">🛒 /cuahang Daily</button>
           </div>
 
           <div class="dc-v2-container" id="simContainer">
@@ -724,63 +837,57 @@
             <div class="dc-ephemeral hidden" id="simReply"></div>
           </div>
 
-          <div class="dc-v2-container hidden" id="simPaneQuest" style="border-left-color:#5865f2;">
+          <div class="dc-v2-container hidden" id="simPanePro5" style="border-left-color:#38bdf8;">
             <div class="png-sim">
-              <div class="png-top-accent" style="background:linear-gradient(90deg,#5865f2,#22c55e);"></div>
+              <div class="png-top-accent" style="background:linear-gradient(90deg,#38bdf8,#a855f7,#facc15);"></div>
               <div class="png-header">
                 <div>
-                  <div class="png-title">🎯 AUTO QUEST DISCORD 24/7</div>
-                  <div class="png-sub">Tự động nhận &amp; hoàn thành mọi Quest nhận Orb / Vật phẩm</div>
+                  <div class="png-title" style="color:#7dd3fc;">✨ THẺ /PRO5 VFX PRO MAX (1080×628)</div>
+                  <div class="png-sub">Đồng bộ toàn server • 9 ô thống kê chi tiết • Hiệu ứng phát sáng</div>
                 </div>
-                <div class="png-pills"><div class="png-pill-on">HOẠT ĐỘNG 24/7</div></div>
+                <div class="png-pills"><div class="png-pill-on">ĐỒNG BỘ TOÀN SV</div></div>
               </div>
               <div class="png-4cards">
-                <div class="png-mini-card"><span>🎬 Video Quest</span><strong style="color:#86efac;">Tự tua &amp; hoàn thành</strong></div>
-                <div class="png-mini-card"><span>🎮 Desktop Game</span><strong style="color:#93c5fd;">Giả lập Heartbeat</strong></div>
-                <div class="png-mini-card"><span>🕹️ Play Activity</span><strong style="color:#facc15;">Tự động 100%</strong></div>
-                <div class="png-mini-card"><span>🔔 Thông báo</span><strong style="color:#e5e7eb;">Gửi DM riêng</strong></div>
+                <div class="png-mini-card"><span>🖼️ Nền Thẻ VFX</span><strong style="color:#facc15;">34 Mẫu Hiệu Ứng</strong></div>
+                <div class="png-mini-card"><span>✨ Khung Avatar</span><strong style="color:#c084fc;">32 Mẫu Bloom 2 Lớp</strong></div>
+                <div class="png-mini-card"><span>🌈 Hiệu Ứng Tên</span><strong style="color:#38bdf8;">32 Mẫu Chrome/Sét</strong></div>
+                <div class="png-mini-card"><span>📅 Chuỗi Điểm Danh</span><strong style="color:#4ade80;">Đồng bộ toàn server</strong></div>
               </div>
-              <div style="background:#151722;border:1px solid rgba(88,101,242,0.28);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:0.78rem;color:#d1d5db;line-height:1.6;">
+              <div style="background:#151722;border:1px solid rgba(56,189,248,0.32);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:0.78rem;color:#d1d5db;line-height:1.6;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                  <strong>Nhiệm vụ: Discord Quest — 15 phút</strong>
-                  <span style="color:var(--gold);font-weight:800;">90%</span>
+                  <strong>Thẻ mẫu: Đế Vương Thời Không + Vương Miện + Tên Bạch Kim</strong>
+                  <span style="color:#facc15;font-weight:800;">TOP #1 XU</span>
                 </div>
-                <div style="height:7px;background:#232738;border-radius:999px;overflow:hidden;margin-bottom:6px;">
-                  <div style="width:90%;height:100%;background:linear-gradient(90deg,#5865f2,#22c55e);border-radius:999px;"></div>
-                </div>
-                <div style="color:#9ca3af;font-size:0.73rem;">⚡ Hỗ trợ 3 tốc độ • Tự quét Quest mới mỗi 30 phút • Chống kẹt phiên</div>
+                <div style="color:#9ca3af;font-size:0.73rem;">✅ Hiển thị Tài sản, Tin nhắn 7 ngày, Online, Chuỗi điểm danh, Tình trạng, Tuổi nick, Vai trò &amp; Bộ sưu tập</div>
               </div>
-              <div class="png-foot">Lệnh sử dụng: /autoquest • An toàn • Không cần treo máy</div>
+              <div class="png-foot">Lệnh sử dụng: /pro5 • /khodo • /profile (xem banner thật)</div>
             </div>
           </div>
 
-          <div class="dc-v2-container hidden" id="simPaneBadge" style="border-left-color:#facc15;">
+          <div class="dc-v2-container hidden" id="simPaneShop" style="border-left-color:#facc15;">
             <div class="png-sim">
-              <div class="png-top-accent" style="background:linear-gradient(90deg,#facc15,#f97316);"></div>
+              <div class="png-top-accent" style="background:linear-gradient(90deg,#facc15,#f97316,#ec4899);"></div>
               <div class="png-header">
                 <div>
-                  <div class="png-title" style="color:#facc15;">⚔️ CÀY HUY HIỆU VÀNG PRO MAX</div>
-                  <div class="png-sub">Nạp lịch sử Game Time &amp; Game Variety chính thức từ Discord</div>
+                  <div class="png-title" style="color:#facc15;">🛒 CỬA HÀNG DAILY — 133 VẬT PHẨM</div>
+                  <div class="png-sub">Tự động xoay vòng theo 5 bậc độ hiếm &amp; giảm giá -15% lúc 00:00 mỗi ngày</div>
                 </div>
-                <div class="png-pills"><div class="png-pill-score">MAX TIER GOLD</div></div>
+                <div class="png-pills"><div class="png-pill-score">133 MẪU ĐỒ</div></div>
               </div>
               <div class="png-4cards">
-                <div class="png-mini-card"><span>⚔️ Game Time</span><strong style="color:#facc15;">200,000+ giờ</strong></div>
-                <div class="png-mini-card"><span>🎮 Game Variety</span><strong style="color:#86efac;">1,000+ tựa game</strong></div>
-                <div class="png-mini-card"><span>🗂️ Kho Game</span><strong style="color:#93c5fd;">10,000+ Official</strong></div>
-                <div class="png-mini-card"><span>🛡️ Chống Trùng</span><strong style="color:#f6ad55;">Lọc game cũ tự động</strong></div>
+                <div class="png-mini-card"><span>⚪🔵 Phổ Thông / Hiếm</span><strong style="color:#93c5fd;">Từ 5M Xu</strong></div>
+                <div class="png-mini-card"><span>🟣 Sử Thi (Epic)</span><strong style="color:#c084fc;">Tỉ lệ xuất hiện thấp</strong></div>
+                <div class="png-mini-card"><span>🟠 Huyền Thoại</span><strong style="color:#fb923c;">VFX Sấm Sét / Lửa</strong></div>
+                <div class="png-mini-card"><span>🔴 Thần Thoại</span><strong style="color:#f87171;">Siêu Hiếm 3%</strong></div>
               </div>
               <div style="background:#151722;border:1px solid rgba(250,204,21,0.28);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:0.78rem;color:#d1d5db;line-height:1.6;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                  <strong>Tiến trình: Đang nạp Batch Game Variety</strong>
-                  <span style="color:#86efac;font-weight:800;">Hoàn tất 100%</span>
+                  <strong>Kênh Cửa Hàng Daily cố định + Kho Đồ riêng</strong>
+                  <span style="color:#86efac;font-weight:800;">Tự cập nhật 00:00</span>
                 </div>
-                <div style="height:7px;background:#232738;border-radius:999px;overflow:hidden;margin-bottom:6px;">
-                  <div style="width:100%;height:100%;background:linear-gradient(90deg,#eab308,#fde047);border-radius:999px;"></div>
-                </div>
-                <div style="color:#9ca3af;font-size:0.73rem;">✅ Tự động đổi game mới ở các lần chạy 2, 3... không bao giờ lặp lại game cũ</div>
+                <div style="color:#9ca3af;font-size:0.73rem;">💡 Kiếm Xu miễn phí mỗi ngày bằng /diemdanh, /lamviec, /nhiemvu (tính Voice realtime)</div>
               </div>
-              <div class="png-foot">Lệnh sử dụng: /badgespoofer • Cập nhật huy hiệu vàng nhanh chóng</div>
+              <div class="png-foot">Lệnh sử dụng: /cuahang setup • /khodo • /diemdanh • /nhiemvu</div>
             </div>
           </div>
         </div>
@@ -825,7 +932,7 @@
             <span class="sc-badge">Âm Nhạc &amp; Radio</span>
             <div class="sc-title">Music Pro Max &amp; Auto 24/7</div>
             <p class="sc-desc">Phát nhạc đa nền tảng, 10 hiệu ứng âm thanh (Karaoke, Nightcore, 8D, Lofi, Bassboost), lời bài hát và Radio 24/7 theo thể loại.</p>
-            <div class="sc-tags"><span class="sc-tag">/play</span><span class="sc-tag">/effect</span><span class="sc-tag">/auto247</span></div>
+            <div class="sc-tags"><span class="sc-tag">/play</span><span class="sc-tag">/join</span><span class="sc-tag">Studio Deck 24/7</span></div>
           </div>
 
           <div class="showcase-card gold-highlight">
@@ -836,12 +943,12 @@
             <div class="sc-tags"><span class="sc-tag">@Linh</span><span class="sc-tag">/ai tinhcach</span><span class="sc-tag">6 Tính Cách</span></div>
           </div>
 
-          <div class="showcase-card">
-            <div class="sc-ico">🎯</div>
-            <span class="sc-badge">Tự Động 24/7</span>
-            <div class="sc-title">Auto Quest &amp; Huy Hiệu</div>
-            <p class="sc-desc">Tự động nhận &amp; hoàn thành mọi loại Quest, tăng chỉ số Game Time &amp; Game Variety từ kho 10,000+ game chính thức của Discord.</p>
-            <div class="sc-tags"><span class="sc-tag">/autoquest</span><span class="sc-tag">/badgespoofer</span></div>
+          <div class="showcase-card gold-highlight">
+            <div class="sc-ico">✨</div>
+            <span class="sc-badge">133 Mẫu VFX Toàn SV</span>
+            <div class="sc-title">Thẻ /pro5 VFX &amp; Cửa Hàng Daily</div>
+            <p class="sc-desc">Thẻ hồ sơ 1080×628 với 34 nền VFX, 32 khung Avatar, 32 hiệu ứng tên chrome/sét &amp; 34 danh hiệu đồng bộ xuyên server, xoay vòng giảm giá mỗi ngày.</p>
+            <div class="sc-tags"><span class="sc-tag">/pro5</span><span class="sc-tag">/khodo</span><span class="sc-tag">/cuahang</span></div>
           </div>
 
           <div class="showcase-card">
@@ -1909,7 +2016,6 @@
               <button class="btn btn-gold btn-rect" onclick="execCmd('sync', false)">🔄 Đồng Bộ Slash (/sync)</button>
               <button class="btn btn-dark btn-rect" onclick="execCmd('owner_sync_guild', true)">⚡ Sync Server Đang Chọn</button>
               <button class="btn btn-dark btn-rect" onclick="execCmd('toggle_quest_maintenance', false)">🛠️ Bật/Tắt Bảo Trì Quest</button>
-              <button class="btn btn-red btn-rect" onclick="execCmd('owner_stop_all_quests', false)">⏹️ Dừng Tất Cả Quest</button>
               <button class="btn btn-dark btn-rect" onclick="execCmd('owner_clear_snipe_cache', false)">🧹 Xóa Cache Snipe</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -2575,9 +2681,9 @@
       document.querySelectorAll(".sim-mode-pill").forEach((b) => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
       $("simContainer").classList.toggle("hidden", mode !== "antinuke");
-      $("simPaneQuest").classList.toggle("hidden", mode !== "autoquest");
-      $("simPaneBadge").classList.toggle("hidden", mode !== "badge");
-      $("simCmdLabel").textContent = mode === "antinuke" ? "/antinuke" : (mode === "autoquest" ? "/autoquest" : "/badgespoofer");
+      $("simPanePro5").classList.toggle("hidden", mode !== "pro5");
+      $("simPaneShop").classList.toggle("hidden", mode !== "cuahang");
+      $("simCmdLabel").textContent = mode === "antinuke" ? "/antinuke" : (mode === "pro5" ? "/pro5" : "/cuahang");
     }
 
     function toggleMobileMenu(force) {
