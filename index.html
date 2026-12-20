@@ -3556,5 +3556,83 @@
       }
     });
   </script>
+
+  <!-- KAISU STUDIO Copyright & Shortcut Guard -->
+  <style>
+    #kaisu-copyright-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(14, 15, 19, 0.96);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(250, 204, 21, 0.16);
+      color: #f4f4f6;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 999999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #kaisu-copyright-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #kaisu-copyright-toast span.accent {
+      color: #facc15;
+    }
+  </style>
+  <div id="kaisu-copyright-toast" role="alert" aria-live="polite">
+    <span>©️</span>
+    <span>Bản quyền thuộc về <span class="accent">KAISU STUDIO</span></span>
+  </div>
+  <script>
+    (function () {
+      const toast = document.getElementById('kaisu-copyright-toast');
+      let timer = null;
+      function showCopyrightNotice() {
+        if (!toast) return;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      // Chặn menu chuột phải (trừ khi bấm trong ô nhập liệu)
+      document.addEventListener('contextmenu', function (e) {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea') return;
+        e.preventDefault();
+        showCopyrightNotice();
+      });
+
+      // Chặn F12, Ctrl+Shift+I/J/C, Ctrl+U, Ctrl+S (và Cmd+Opt+I/J/C trên macOS)
+      document.addEventListener('keydown', function (e) {
+        const key = (e.key || '').toUpperCase();
+        const ctrl = e.ctrlKey || e.metaKey;
+        const shift = e.shiftKey;
+        const alt = e.altKey;
+
+        const isF12 = (e.key === 'F12' || e.keyCode === 123);
+        const isDevShortcut = ctrl && shift && (key === 'I' || key === 'J' || key === 'C' || key === 'K');
+        const isMacDev = e.metaKey && alt && (key === 'I' || key === 'J' || key === 'C' || key === 'U');
+        const isViewSource = ctrl && !shift && key === 'U';
+        const isSavePage = ctrl && !shift && key === 'S';
+
+        if (isF12 || isDevShortcut || isMacDev || isViewSource || isSavePage) {
+          e.preventDefault();
+          e.stopPropagation();
+          showCopyrightNotice();
+          return false;
+        }
+      }, true);
+    })();
+  </script>
+
 </body>
 </html>
