@@ -1039,9 +1039,82 @@
           <a href="#" onclick="showCommandsPage(event)">Commands</a>
           <a href="#" onclick="openDashboard(event)">Dashboard</a>
           <a href="#" onclick="openInviteModal();return false;">Mời Bot</a>
+          <a href="#/privacy" onclick="showPrivacyPage(event)">Privacy Policy</a>
+          <a href="#/terms" onclick="showTermsPage(event)">Terms of Service</a>
           <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" style="color:var(--gold);font-weight:700;">↑ Lên đầu trang</a>
         </div>
       </footer>
+    </main>
+
+    <!-- ==================== PRIVACY POLICY PAGE ==================== -->
+    <main class="container hidden" id="privacyPage" style="padding-top:42px;padding-bottom:64px;max-width:860px;">
+      <div style="background:rgba(18,22,32,0.88);border:1px solid var(--border);border-radius:16px;padding:32px;line-height:1.7;color:var(--text);">
+        <span class="sec-tag">🔒 Pháp Lý &amp; Quyền Riêng Tư</span>
+        <h1 style="font-size:clamp(1.8rem,3.4vw,2.3rem);font-weight:900;margin:8px 0 6px;color:var(--gold);">Privacy Policy</h1>
+        <div style="color:var(--muted);font-size:0.9rem;margin-bottom:22px;">Application: <strong>bot thừa giờ</strong> (Client ID: 1546795479600341022) • Last updated: December 21, 2026</div>
+        <p>This Privacy Policy explains what information the Discord application <strong>bot thừa giờ</strong> ("the Bot") and its companion web dashboard (kietcackieu.github.io) collect, how it is used, and how you can request deletion of your data.</p>
+        <h2 style="margin-top:24px;font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:6px;">1. Information We Collect</h2>
+        <ul style="padding-left:20px;margin:10px 0;">
+          <li><strong>Discord Identifiers:</strong> User IDs, guild (server) IDs, channel IDs, role IDs, and message IDs required to operate server features and user profiles.</li>
+          <li><strong>Server Configuration &amp; Feature Data:</strong> Welcome/leave settings, moderation logs, economy balances, daily streaks, inventory cosmetics, marriage/couple records, word-chain scores, reminders, birthdays, and anonymous confession metadata stored strictly for server administration.</li>
+          <li><strong>Message Content (Only When Needed):</strong> The Bot processes message content strictly to execute prefix commands (<code>,</code> / <code>!</code>), run the word-chain minigame, auto-responder keywords, snipe/restore deleted messages briefly in volatile memory (10 minutes / limited cache), and respond when users explicitly mention or reply to the AI assistant.</li>
+          <li><strong>Dashboard Authentication:</strong> When signing in to the web dashboard via Discord OAuth2, only your basic profile and manageable guild list are used to verify permissions.</li>
+        </ul>
+        <h2 style="margin-top:24px;font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:6px;">2. How We Use Information</h2>
+        <ul style="padding-left:20px;margin:10px 0;">
+          <li>Provide and maintain Discord bot features (moderation, music, economy, profile cards, minigames, reminders, AI chat, and server dashboard management).</li>
+          <li>Prevent spam, abuse, and unauthorized dashboard actions.</li>
+          <li>Maintain reliability and debug errors.</li>
+        </ul>
+        <p>We <strong>never sell, rent, or trade</strong> your personal information to third parties, and we do not use Discord data to train AI models.</p>
+        <h2 style="margin-top:24px;font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:6px;">3. Third-Party Services</h2>
+        <ul style="padding-left:20px;margin:10px 0;">
+          <li><strong>Discord API:</strong> Used to operate bot interactions and OAuth2 login.</li>
+          <li><strong>Google Firebase Realtime Database:</strong> Used to store persistent server settings, economy data, and dashboard bridge state.</li>
+          <li><strong>AI API Providers (when using AI chat):</strong> User prompts explicitly sent to the AI assistant are forwarded securely to configured third-party LLM providers solely to generate the requested reply.</li>
+        </ul>
+        <h2 style="margin-top:24px;font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:6px;">4. Data Retention &amp; Security</h2>
+        <ul style="padding-left:20px;margin:10px 0;">
+          <li>Temporary caches (recent deleted messages, avatar buffers, short-term AI conversation history) are kept in memory only, capped in size, and automatically purged.</li>
+          <li>Persistent server configuration and user feature data remain stored until removed by a server administrator, the user, or the Bot owner upon request.</li>
+        </ul>
+        <h2 style="margin-top:24px;font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:6px;">5. Your Rights &amp; Data Deletion</h2>
+        <p>You may request access to, correction of, or deletion of your data by using in-bot commands (e.g. <code>/ai quen</code> to clear channel AI history) or submitting a request via <code>/help</code> in Discord. Verified deletion requests are handled within a reasonable timeframe (typically within 7 days).</p>
+        <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-dark btn-rect" onclick="showHome(event)">← Trang Chủ</button>
+          <button class="btn btn-gold btn-rect" onclick="showTermsPage(event)">Xem Terms of Service →</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== TERMS OF SERVICE PAGE ==================== -->
+    <main class="container hidden" id="termsPage" style="padding-top:42px;padding-bottom:64px;max-width:860px;">
+      <div style="background:rgba(18,22,32,0.88);border:1px solid var(--border);border-radius:16px;padding:32px;line-height:1.7;color:var(--text);">
+        <span class="sec-tag">📜 Điều Khoản Sử Dụng</span>
+        <h1 style="font-size:clamp(1.8rem,3.4vw,2.3rem);font-weight:900;margin:8px 0 6px;color:var(--gold);">Terms of Service</h1>
+        <div style="color:var(--muted);font-size:0.9rem;margin-bottom:22px;">Application: <strong>bot thừa giờ</strong> (Client ID: 1546795479600341022) • Last updated: December 21, 2026</div>
+        <p>By inviting, accessing, or using the Discord application <strong>bot thừa giờ</strong> ("the Bot") or its web dashboard (kietcackieu.github.io), you agree to these Terms of Service and Discord's own <a href="https://discord.com/terms" target="_blank" rel="noopener" style="color:#7dd3fc;">Terms of Service</a> and <a href="https://discord.com/guidelines" target="_blank" rel="noopener" style="color:#7dd3fc;">Community Guidelines</a>.</p>
+        <h2 style="margin-top:24px;font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:6px;">1. Permitted Use</h2>
+        <p>The Bot is provided as a multipurpose community tool offering moderation, music playback, profile cards, virtual economy/minigames, reminders, and optional AI chat features. You may use the Bot only in compliance with applicable laws and Discord's platform policies.</p>
+        <h2 style="margin-top:24px;font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:6px;">2. Prohibited Conduct</h2>
+        <ul style="padding-left:20px;margin:10px 0;">
+          <li>Attempting to exploit, overload, spam, disrupt, or reverse-engineer the Bot, its APIs, or its web dashboard.</li>
+          <li>Using the Bot to harass others, bypass server rules, distribute malware, or conduct illegal activities.</li>
+          <li>Abusing virtual economy/minigame mechanics via automation, self-bots, or multi-account exploitation.</li>
+        </ul>
+        <h2 style="margin-top:24px;font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:6px;">3. Virtual Items &amp; Economy</h2>
+        <p>All coins, items, cosmetics, ranks, and minigame balances inside the Bot are <strong>purely virtual</strong>, have zero real-world monetary value, and cannot be exchanged for real currency. Balances and items may be adjusted during maintenance or to resolve bugs or abuse.</p>
+        <h2 style="margin-top:24px;font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:6px;">4. AI Chat Disclaimer</h2>
+        <p>Responses generated by the Bot's AI assistant are automated and may occasionally be inaccurate or incomplete. Do not rely on AI output as professional legal, medical, or financial advice.</p>
+        <h2 style="margin-top:24px;font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:6px;">5. Availability, Liability &amp; Termination</h2>
+        <p>The Bot is provided <strong>"AS IS"</strong> without warranties of uninterrupted uptime. We reserve the right to restrict or revoke access for any user or server that violates these Terms or endangers platform stability.</p>
+        <h2 style="margin-top:24px;font-size:1.15rem;border-bottom:1px solid var(--border);padding-bottom:6px;">6. Contact</h2>
+        <p>Questions or reports can be submitted directly through the Bot's <code>/help</code> command in Discord or via kietcackieu.github.io.</p>
+        <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-dark btn-rect" onclick="showHome(event)">← Trang Chủ</button>
+          <button class="btn btn-gold btn-rect" onclick="showPrivacyPage(event)">Xem Privacy Policy →</button>
+        </div>
+      </div>
     </main>
 
     <!-- ==================== COMMANDS PAGE ==================== -->
@@ -2247,10 +2320,15 @@
         { sub: "Kinh Tế & Cửa Hàng", name: "/khodo", alias: "/cuahang setup, /cuahang admin", role: "Thành viên", cls: "cb-mem", desc: "Xem kho đồ, trang bị Khung Profile, Danh hiệu & dùng Phiếu Giảm Án Tù. Admin mở kênh Cửa Hàng Daily bằng /cuahang setup và sửa giá/thêm danh hiệu/Role bằng /cuahang admin." , usage: "/khodo", ex: "/khodo" },
         { sub: "Kinh Tế & Cửa Hàng", name: "/nhiemvu", alias: "/cuahang admin", role: "Thành viên", cls: "cb-mem", desc: "3 Nhiệm Vụ Ngày (Chat, Minigame/Nối từ, Voice) + Rương Chăm Chỉ 3/3. Admin thêm gói Role bằng /cuahang admin." , usage: "/nhiemvu", ex: "/nhiemvu" },
         { sub: "Nhà Tù & Cải Tạo", name: "/laodong", alias: "/vuotnguc, /baolanh, /danhsachtu", role: "Thành viên", cls: "cb-mem", desc: "Khu lao động cải tạo, vượt ngục (10% thoát / 90% +2 việc), bảo lãnh bằng Xu & xem danh sách tù nhân." , usage: "/laodong", ex: "/laodong" },
-        { sub: "Nhà Tù & Cải Tạo", name: "/setupnhatu", alias: "/giam, /anxa, /suaan", role: "Admin", cls: "cb-adm", desc: "Thiết lập kênh Nhà Tù & Role Tù Nhân (ẩn toàn bộ kênh khác + sticky hướng dẫn), giam giữ kèm lưu Role cũ, ân xá và tăng/giảm án." , usage: "/setupnhatu", ex: "/setupnhatu" },
-        { sub: "Threads & Confession", name: "/thread setup", alias: "/thread cam, /thread mocam, /thread tracuu", role: "Admin", cls: "cb-adm", desc: "Bảng đăng bài Công Khai hoặc Ẩn Danh (hỗ trợ Text & Forum), tự mở Thread bình luận, Like, Bình luận ẩn danh (nhãn Tác Giả), Báo cáo & Duyệt bài." , usage: "/thread setup", ex: "/thread setup" },
         { sub: "Nhắc Nhở & Sinh Nhật", name: "/nhacnho dat", alias: "/nhacnho danhsach, /nhacnho huy", role: "Thành viên", cls: "cb-mem", desc: "Đặt nhắc hẹn cá nhân (VD: 10m, 2h30m, 1d), tới giờ bot tự DM hoặc ping kênh." , usage: "/nhacnho dat <thoi_gian> <noi_dung>", ex: "/nhacnho dat 30m Học bài" },
         { sub: "Nhắc Nhở & Sinh Nhật", name: "/sinhnhat luu", alias: "/sinhnhat danhsach, /sinhnhat setup", role: "Thành viên", cls: "cb-mem", desc: "Lưu ngày sinh nhật (DD/MM) để bot tự chúc mừng & tặng Xu lúc 08:00 sáng mỗi ngày." , usage: "/sinhnhat luu <ngay> <thang>", ex: "/sinhnhat luu 15 08" },
+        { sub: "Hồ Sơ & Thông Tin", name: "/pro5", alias: ",pro5", role: "Thành viên", cls: "cb-mem", desc: "Thẻ Gaming Bento Pro5 1120×660px thiết kế mới: tổng tài sản, tin nhắn, online, chuỗi điểm danh, hôn nhân, khung avatar & hiệu ứng tên.", usage: "/pro5 [@thanh_vien]", ex: "/pro5" },
+        { sub: "Giải Trí & Nối Từ", name: "/meme", alias: ",meme, ,pat, ,bonk, ,slap, ,wanted...", role: "Thành viên", cls: "cb-mem", desc: "Tạo GIF/Ảnh meme vui từ avatar với 12 hiệu ứng (7 GIF động: pat, bonk, slap, triggered, spin, shake, love + 5 ảnh PNG: wanted, jail, wasted, rip, pixel). Bỏ trống để mở menu tương tác.", usage: "/meme [kieu] [@thanh_vien]", ex: "/meme pat @BanBe" },
+        { sub: "Kinh Tế & Cửa Hàng", name: "/lamviec", alias: ",lamviec", role: "Thành viên", cls: "cb-mem", desc: "Đi làm kiếm Xu mỗi ngày kèm sự kiện ngẫu nhiên và tích lũy kinh nghiệm kinh tế.", usage: "/lamviec", ex: "/lamviec" },
+        { sub: "Tiện Ích Hàng Ngày", name: "/doiname", alias: ",doiname", role: "Thành viên", cls: "cb-mem", desc: "Đổi biệt danh (nickname) nhanh của chính bạn trong máy chủ.", usage: "/doiname <tên_mới>", ex: "/doiname Hoàng Tử Thừa Giờ" },
+        { sub: "Nhà Tù & Cải Tạo", name: "/vuotnguc", alias: "/baolanh, /danhsachtu", role: "Thành viên", cls: "cb-mem", desc: "Thử vận may vượt ngục (/vuotnguc), dùng Xu bảo lãnh tù nhân (/baolanh) hoặc xem danh sách đang bị giam (/danhsachtu).", usage: "/vuotnguc | /baolanh @thanh_vien", ex: "/baolanh @BanBe" },
+        { sub: "Trợ Lý AI Linh", name: "/ai quen", alias: ",ai quen", role: "Thành viên", cls: "cb-mem", desc: "Xóa trí nhớ hội thoại gần đây của Trợ Lý AI Linh ở kênh hiện tại để bắt đầu chủ đề mới.", usage: "/ai quen", ex: "/ai quen" },
+        { sub: "Tiện Ích Hàng Ngày", name: "/video trangthai", alias: "/video", role: "Thành viên", cls: "cb-mem", desc: "Kiểm tra trạng thái tự động nhúng video mạng xã hội (TikTok, Reels, Shorts...) của máy chủ.", usage: "/video trangthai", ex: "/video trangthai" },
       ],
       admin: [
         { sub: "Trợ Lý AI Linh (Admin)", name: "/ai tinhcach", alias: "/ai chedo", role: "Admin", cls: "cb-adm", desc: "Chọn tính cách mẫu của Linh (Mặc định, Cọc tính, Nhõng nhẽo, Hài hước, Lạnh lùng, War) & chế độ kênh trả lời.", usage: "/ai tinhcach <mẫu>", ex: "/ai tinhcach war" },
@@ -2281,7 +2359,14 @@
         { sub: "Cấu Hình & Sự Kiện", name: "/giveaway", alias: "/rerollgiveaway /minichat", role: "Admin", cls: "cb-adm", desc: "Tạo Giveaway bốc thăm trúng thưởng, quay lại giải hoặc mở sự kiện Đua Top Chat.", usage: "/giveaway", ex: "/giveaway" },
         { sub: "Giải Trí & Tiện Ích Mới", name: "/noitu setup", alias: "/noitu themtu | /noitu stop", role: "Admin", cls: "cb-adm", desc: "Cấu hình kênh chơi Nối Từ Tiếng Việt, mức thưởng Xu và thêm từ tiếng Việt mới vào từ điển offline.", usage: "/noitu setup <kenh> [thuong_xu]", ex: "/noitu setup #noi-tu 100000" },
         { sub: "Giải Trí & Tiện Ích Mới", name: "/chualanh setup", alias: "/chualanh tat", role: "Admin", cls: "cb-adm", desc: "Chỉ định 1 kênh tâm sự riêng để bot tự động nhận diện cảm xúc và gửi lời an ủi.", usage: "/chualanh setup <kenh>", ex: "/chualanh setup #tam-su" },
-        { sub: "Giải Trí & Tiện Ích Mới", name: "/video", alias: "/video bat | /video tat", role: "Admin", cls: "cb-adm", desc: "Bật/tắt chế độ tự động tải và nhúng video kèm stats (kiểu Keto) khi gửi link TikTok, Reels, Shorts, X.", usage: "/video <bat|tat|trangthai>", ex: "/video bat" }
+        { sub: "Giải Trí & Tiện Ích Mới", name: "/video", alias: "/video bat | /video tat", role: "Admin", cls: "cb-adm", desc: "Bật/tắt chế độ tự động tải và nhúng video kèm stats (kiểu Keto) khi gửi link TikTok, Reels, Shorts, X.", usage: "/video <bat|tat|trangthai>", ex: "/video bat" },
+        { sub: "Kinh Tế & Cửa Hàng (Admin)", name: "/cuahang setup", alias: "/cuahangsetup", role: "Admin", cls: "cb-adm", desc: "Tạo kênh Cửa Hàng Daily tự động xoay vòng vật phẩm theo độ hiếm (⚪ Thường, 🔵 Hiếm, 🟣 Sử Thi, 🟠 Huyền Thoại, 🔴 Giới Hạn).", usage: "/cuahang setup [kenh]", ex: "/cuahang setup #cua-hang" },
+        { sub: "Kinh Tế & Cửa Hàng (Admin)", name: "/cuahang admin", alias: ",cuahang admin", role: "Admin", cls: "cb-adm", desc: "Thêm/xóa Role VIP, Danh Hiệu, chỉnh giá bán hoặc xoay mới ngay Cửa Hàng Daily.", usage: "/cuahang admin", ex: "/cuahang admin" },
+        { sub: "Kinh Tế & Cửa Hàng (Admin)", name: "/setupdiemdanh", alias: ",setupdiemdanh", role: "Admin", cls: "cb-adm", desc: "Thiết lập kênh Điểm Danh nhận Xu và tích chuỗi Streak tự động mỗi ngày cho server.", usage: "/setupdiemdanh <#kenh>", ex: "/setupdiemdanh #diem-danh" },
+        { sub: "Trợ Lý AI Linh (Admin)", name: "/ai setup", alias: "/ai kenh", role: "Admin", cls: "cb-adm", desc: "Mở bảng thiết lập Trợ Lý AI Linh (kênh chat riêng, chế độ trả lời, bộ nhớ, API).", usage: "/ai setup | /ai kenh <#kenh>", ex: "/ai setup" },
+        { sub: "Nhà Tù & Cải Tạo (Admin)", name: "/setupnhatu", alias: "/giam, /anxa, /suaan", role: "Admin", cls: "cb-adm", desc: "Thiết lập kênh Nhà Tù, Role Tù Nhân, luật bảo lãnh, giam giữ (/giam), ân xá (/anxa) và sửa án (/suaan).", usage: "/setupnhatu", ex: "/setupnhatu" },
+        { sub: "Threads & Confession (Admin)", name: "/thread setup", alias: "/thread cam, /thread mocam, /thread tracuu", role: "Admin", cls: "cb-adm", desc: "Thiết lập kênh đăng bài/bình luận ẩn danh Confession & Threads, cấm/mở cấm và tra cứu tác giả.", usage: "/thread setup <#kenh>", ex: "/thread setup #confession" },
+        { sub: "Nhắc Nhở & Sinh Nhật (Admin)", name: "/sinhnhat setup", alias: ",sinhnhat setup", role: "Admin", cls: "cb-adm", desc: "Cài đặt kênh chúc mừng sinh nhật tự động lúc 08:00 sáng mỗi ngày cho thành viên.", usage: "/sinhnhat setup <#kenh>", ex: "/sinhnhat setup #sinh-nhat" },
       ]
     };
 
@@ -2336,6 +2421,8 @@
       $("serverSelectView").classList.add("hidden");
       $("homeView").classList.remove("hidden");
       $("commandsPage").classList.add("hidden");
+      $("privacyPage").classList.add("hidden");
+      $("termsPage").classList.add("hidden");
       $("homeMainContent").classList.remove("hidden");
       $("navHomeLink").classList.add("active-link");
       $("navCmdLink").classList.remove("active-link");
@@ -2582,6 +2669,8 @@
       $("serverSelectView").classList.add("hidden");
       $("homeView").classList.remove("hidden");
       $("homeMainContent").classList.add("hidden");
+      $("privacyPage").classList.add("hidden");
+      $("termsPage").classList.add("hidden");
       $("commandsPage").classList.remove("hidden");
       $("navHomeLink").classList.remove("active-link");
       $("navCmdLink").classList.add("active-link");
@@ -2591,6 +2680,41 @@
       window.scrollTo({ top: 0, behavior: "instant" });
       triggerViewAnim($("commandsPage"));
     }
+
+    function showPrivacyPage(e, opts = {}) {
+      if (e) e.preventDefault();
+      $("dashView").classList.add("hidden");
+      $("serverSelectView").classList.add("hidden");
+      $("homeView").classList.remove("hidden");
+      $("homeMainContent").classList.add("hidden");
+      $("commandsPage").classList.add("hidden");
+      $("termsPage").classList.add("hidden");
+      $("privacyPage").classList.remove("hidden");
+      $("navHomeLink").classList.remove("active-link");
+      $("navCmdLink").classList.remove("active-link");
+      document.title = "Bot Pro Max | Privacy Policy";
+      if (!opts.skipHash) setRouteHash("#/privacy");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      triggerViewAnim($("privacyPage"));
+    }
+
+    function showTermsPage(e, opts = {}) {
+      if (e) e.preventDefault();
+      $("dashView").classList.add("hidden");
+      $("serverSelectView").classList.add("hidden");
+      $("homeView").classList.remove("hidden");
+      $("homeMainContent").classList.add("hidden");
+      $("commandsPage").classList.add("hidden");
+      $("privacyPage").classList.add("hidden");
+      $("termsPage").classList.remove("hidden");
+      $("navHomeLink").classList.remove("active-link");
+      $("navCmdLink").classList.remove("active-link");
+      document.title = "Bot Pro Max | Terms of Service";
+      if (!opts.skipHash) setRouteHash("#/terms");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      triggerViewAnim($("termsPage"));
+    }
+
 
     function setCmdGroup(group, btn) {
       activeCmdGroup = group;
@@ -3523,6 +3647,10 @@
       const h = window.location.hash || "#/";
       if (h.startsWith("#/commands")) {
         showCommandsPage(null, { skipHash: true });
+      } else if (h.startsWith("#/privacy")) {
+        showPrivacyPage(null, { skipHash: true });
+      } else if (h.startsWith("#/terms")) {
+        showTermsPage(null, { skipHash: true });
       } else if (h.startsWith("#/servers")) {
         if (session.user) openServerGrid({ skipHash: true });
         else { showHome(null, { skipHash: true }); $("loginModal").classList.remove("hidden"); }
