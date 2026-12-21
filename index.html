@@ -2495,7 +2495,7 @@
 
     function renderServerGrid() {
       const botGuilds = stateData.guilds || [];
-      const botMap = new Map(botGuilds.map((g) => [String(g.id), g]));
+      const botMap = new Map(botGuilds.map((g) => [String(g.id).trim(), g]));
       const merged = [];
       const seen = new Set();
 
@@ -2525,9 +2525,10 @@
         });
       }
       (session.user?.adminGuilds || []).forEach((ug) => {
-        if (seen.has(ug.id)) return;
-        seen.add(ug.id);
-        const bg = botMap.get(ug.id);
+        const ugId = String(ug.id).trim();
+        if (seen.has(ugId)) return;
+        seen.add(ugId);
+        const bg = botMap.get(String(ug.id).trim());
         if (bg) merged.push({ ...bg, active: true });
         else merged.push({ id: ug.id, name: ug.name, icon_url: ug.icon_url, member_count: 0, active: false });
       });
@@ -2543,11 +2544,10 @@
         const dispName = cleanFancyTxt(g.name || "Server");
         const initials = dispName.replace(/[^A-Za-z0-9À-ỹ ]/g, "").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "SV";
         const ico = g.icon_url ? `<img src="${g.icon_url}" alt="">` : initials;
-        const botBadge = (g.community_active && g.anti_active)
-          ? "⚡ 2 Bot Active"
-          : (g.anti_active ? "🛡️ Anti-Nuke Active" : "🤖 Cộng Đồng Active");
+        const b1Chip = `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:0.7rem;font-weight:700;${g.community_active ? "background:rgba(34,197,94,0.14);color:#86efac;border:1px solid rgba(34,197,94,0.35);" : "background:rgba(148,163,184,0.08);color:#64748b;border:1px solid rgba(148,163,184,0.2);"}">🤖 Bot 1${g.community_active ? "" : " (Thiếu)"}</span>`;
+        const b2Chip = `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:0.7rem;font-weight:700;${g.anti_active ? "background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35);" : "background:rgba(148,163,184,0.08);color:#64748b;border:1px solid rgba(148,163,184,0.2);"}">🛡️ Bot 2${g.anti_active ? "" : " (Thiếu)"}</span>`;
         const statusHtml = g.active
-          ? `<div class="srv-st-active">${botBadge} • ${g.member_count || 0} tv</div>`
+          ? `<div class="srv-st-active" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;">${b1Chip}${b2Chip}<span style="color:var(--muted);font-weight:600;">${g.member_count || 0} tv</span></div>`
           : `<div class="srv-st-none">Chưa cài Bot</div>`;
         const editable = canEditGuildSecurity(g) || Boolean(g.web_allow_admin);
         const btnHtml = g.active
@@ -2748,25 +2748,32 @@
 
     async function syncState() {
       try {
+        const asList = (v) => Array.isArray(v) ? v : (v && typeof v === "object" ? Object.values(v) : []);
+        const normId = (v) => String(v ?? "").trim();
+        const bust = Date.now();
         const [r1, r2] = await Promise.allSettled([
-          fetch(`${FIREBASE_BASE}/web_bridge/state.json`).then((r) => r.ok ? r.json() : null),
-          fetch(`${FIREBASE_BASE}/web_bridge_anti/state.json`).then((r) => r.ok ? r.json() : null),
+          fetch(`${FIREBASE_BASE}/web_bridge/state.json?t=${bust}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : null),
+          fetch(`${FIREBASE_BASE}/web_bridge_anti/state.json?t=${bust}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : null),
         ]);
         const data = (r1.status === "fulfilled" && r1.value) ? r1.value : null;
         const antiData = (r2.status === "fulfilled" && r2.value) ? r2.value : null;
-        if ((data && data.public) || (antiData && antiData.public)) {
-          const basePublic = (data && data.public) ? data.public : (antiData.public || {});
+        const b1GuildsList = asList(data && data.guilds).filter((g) => g && g.id != null);
+        const b2GuildsList = asList(antiData && antiData.guilds).filter((g) => g && g.id != null);
+        if ((data && data.public) || (antiData && antiData.public) || b1GuildsList.length || b2GuildsList.length) {
+          const basePublic = (data && data.public) ? data.public : ((antiData && antiData.public) || {});
           const antiMap = {};
-          ((antiData && antiData.guilds) || []).forEach((ag) => {
-            antiMap[String(ag.id)] = ag;
+          b2GuildsList.forEach((ag) => {
+            antiMap[normId(ag.id)] = ag;
           });
           const seenGids = new Set();
-          const mergedGuilds = ((data && data.guilds) || []).map((g) => {
-            seenGids.add(String(g.id));
-            const ag = antiMap[String(g.id)];
-            if (!ag) return { ...g, community_active: true, anti_active: false };
+          const mergedGuilds = b1GuildsList.map((g) => {
+            const gid = normId(g.id);
+            seenGids.add(gid);
+            const ag = antiMap[gid];
+            if (!ag) return { ...g, id: gid, community_active: true, anti_active: false };
             return {
               ...g,
+              id: gid,
               community_active: true,
               anti_active: true,
               antinuke_enabled: ag.antinuke_enabled,
@@ -2785,18 +2792,20 @@
               raid_min_account_age_days: ag.raid_min_account_age_days,
             };
           });
-          ((antiData && antiData.guilds) || []).forEach((ag) => {
-            if (!seenGids.has(String(ag.id))) {
+          b2GuildsList.forEach((ag) => {
+            const gid = normId(ag.id);
+            if (!seenGids.has(gid)) {
               mergedGuilds.push({
                 ...ag,
+                id: gid,
                 community_active: false,
                 anti_active: true,
-                channels: [],
-                roles: [],
+                channels: asList(ag.channels),
+                roles: asList(ag.roles),
               });
             }
           });
-          const combinedLogs = [...((data && data.logs) || []), ...((antiData && antiData.logs) || [])]
+          const combinedLogs = [...asList(data && data.logs), ...asList(antiData && antiData.logs)]
             .sort((a, b) => (b.time || 0) - (a.time || 0))
             .slice(0, 30);
           stateData = {
