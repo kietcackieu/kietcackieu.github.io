@@ -516,6 +516,20 @@
       .png-mods { grid-template-columns: 1fr; }
       .srv-mgr-page { padding: 24px 14px 48px; }
     }
+  
+    .eco4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; margin-bottom: 10px; }
+    .eco4-card { background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01)); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .eco4-card:hover { transform: translateY(-3px); border-color: var(--border-hi); box-shadow: 0 14px 36px rgba(0,0,0,0.35); }
+    .eco4-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .eco4-ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.25rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+    .eco4-pill { font-size: 0.7rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; letter-spacing: .02em; }
+    .eco4-name { font-size: 1.02rem; font-weight: 800; color: var(--text); margin-top: 6px; }
+    .eco4-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+    .eco4-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); }
+    #inviteModal .modal-card { max-width: 540px; max-height: 90vh; overflow-y: auto; }
+    @media (max-width: 1024px) { .eco4-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .eco4-grid { grid-template-columns: 1fr; } }
+
   </style>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <style id="saas-pro-max-css">
@@ -750,11 +764,12 @@
     <main class="container" id="homeMainContent">
       <section class="hero">
         <div>
-          <div class="eyebrow">⚡ Bot Đa Năng: Bảo Vệ • Nhạc • AI Linh • Minigames</div>
-          <h1>Bot Discord duy nhất <span>mà Server của bạn</span> nên có</h1>
+          <div class="eyebrow">⚡ Hệ Sinh Thái 4 Bot: Cộng Đồng ✓ • Anti-Nuke • Music 24/7 • AI Auto-Setup</div>
+          <h1>Hệ sinh thái 4 Bot <span>toàn diện nhất</span> cho Server Discord</h1>
           <p>
-            Bảo vệ server bằng Anti-Nuke Ultra &lt;1ms &amp; Smart Backup, phát nhạc đa nền tảng &amp; Radio 24/7,
-            Trợ Lý AI Linh biết tự chạy lệnh, giải trí Tài Xỉu, Chứng Khoán và Web Dashboard đồng bộ.
+            4 Bot chuyên biệt chạy độc lập siêu mượt: <strong>Bot Thừa Giờ ✓</strong> (AI Linh, Ticket, Kinh Tế, Minigames),
+            <strong>Anti-Nuke Ultra</strong> (&lt;1ms, 20 lớp bảo vệ), <strong>KAISU MUSIC</strong> (Nhạc &amp; Radio 24/7 không lặp)
+            và <strong>Auto Setup AI</strong> (dựng server 24–48 kênh trong 30 giây).
           </p>
           <div class="hero-ctas">
             <button class="btn btn-gold" onclick="openInviteModal()">➕ Mời Bot Vào Server</button>
@@ -914,14 +929,76 @@
 
       <!-- TÍNH NĂNG TOÀN DIỆN -->
       <section class="sec reveal" id="tinh-nang">
-        <span class="sec-tag">Hệ Sinh Thái Toàn Diện</span>
-        <h2>Mọi công cụ mạnh nhất trong 1 Bot duy nhất</h2>
-        <p class="sec-sub">Từ bảo vệ Anti-Nuke tốc độ cao, Âm nhạc đa nền tảng, Trợ Lý AI Linh đến Minigames và Web Dashboard đồng bộ.</p>
+        <span class="sec-tag">Hệ Sinh Thái 4 Bot Chuyên Biệt</span>
+        <h2>4 Bot chạy độc lập — Tối ưu hiệu năng &amp; không bao giờ nghẽn</h2>
+        <p class="sec-sub">Mỗi bot đảm nhiệm một vai trò riêng biệt nhưng đồng bộ mượt mà trên cùng một nền tảng Web Dashboard.</p>
+
+        <div class="eco4-grid">
+          <div class="eco4-card" style="border-color:rgba(250,204,21,0.32);">
+            <div>
+              <div class="eco4-top">
+                <div class="eco4-ico" style="background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.35);">🤖</div>
+                <span class="eco4-pill" style="background:rgba(59,130,246,0.18);color:#93c5fd;">BOT 1 • ✓ VERIFIED</span>
+              </div>
+              <div class="eco4-name">Bot Thừa Giờ</div>
+              <p class="eco4-desc">Cộng đồng toàn diện: Trợ lý AI Linh, Ticket có kênh lưu riêng, Welcome, Kinh tế, /pro5 VFX 133 mẫu, Minigames &amp; Giveaway.</p>
+            </div>
+            <div class="eco4-foot">
+              <span style="font-size:0.74rem;color:var(--muted);">80+ Server</span>
+              <a href="https://discord.com/oauth2/authorize?client_id=1546795479600341022&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-gold" style="padding:7px 12px;font-size:0.78rem;">Mời Bot 1 ↗</a>
+            </div>
+          </div>
+
+          <div class="eco4-card" style="border-color:rgba(34,197,94,0.32);">
+            <div>
+              <div class="eco4-top">
+                <div class="eco4-ico" style="background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.35);">🛡️</div>
+                <span class="eco4-pill" style="background:rgba(34,197,94,0.16);color:#86efac;">BOT 2 • &lt;1MS</span>
+              </div>
+              <div class="eco4-name">Antinuke Thừa Giờ</div>
+              <p class="eco4-desc">20 lớp bảo vệ Anti-Nuke thời gian thực, Whitelist Role miễn trừ, Smart Backup &amp; tự khôi phục kênh/role sạch tức thì.</p>
+            </div>
+            <div class="eco4-foot">
+              <span style="font-size:0.74rem;color:var(--muted);">Bảo vệ 24/7</span>
+              <a href="https://discord.com/oauth2/authorize?client_id=1566742777188843614&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-green" style="padding:7px 12px;font-size:0.78rem;">Mời Bot 2 ↗</a>
+            </div>
+          </div>
+
+          <div class="eco4-card" style="border-color:rgba(56,189,248,0.32);">
+            <div>
+              <div class="eco4-top">
+                <div class="eco4-ico" style="background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">🎵</div>
+                <span class="eco4-pill" style="background:rgba(56,189,248,0.16);color:#7dd3fc;">BOT 3 • MUSIC</span>
+              </div>
+              <div class="eco4-name">KAISU MUSIC</div>
+              <p class="eco4-desc">Bot nhạc tách riêng siêu mượt (hỗ trợ E2EE DAVE), 10 hiệu ứng Studio, Radio 24/7 chống lặp bài &amp; Watchdog tự nối lại.</p>
+            </div>
+            <div class="eco4-foot">
+              <span style="font-size:0.74rem;color:var(--muted);">Radio 24/7</span>
+              <a href="https://discord.com/oauth2/authorize?client_id=1584926531073871914&permissions=36700160&scope=bot%20applications.commands" target="_blank" class="btn" style="padding:7px 12px;font-size:0.78rem;background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.5);color:#7dd3fc;">Mời Bot 3 ↗</a>
+            </div>
+          </div>
+
+          <div class="eco4-card" style="border-color:rgba(168,85,247,0.35);">
+            <div>
+              <div class="eco4-top">
+                <div class="eco4-ico" style="background:rgba(168,85,247,0.14);border-color:rgba(168,85,247,0.4);">🏗️</div>
+                <span class="eco4-pill" style="background:rgba(168,85,247,0.18);color:#d8b4fe;">BOT 4 • AI SETUP</span>
+              </div>
+              <div class="eco4-name">Auto Setup Thừa Giờ</div>
+              <p class="eco4-desc">Dựng trọn bộ 24–48 kênh &amp; 10–19 Role chuẩn Aesthetic Việt Nam trong 30 giây bằng AI, có 5 mẫu sẵn &amp; nút Hoàn tác 1 chạm.</p>
+            </div>
+            <div class="eco4-foot">
+              <span style="font-size:0.74rem;color:var(--muted);">AI v5 Pro</span>
+              <a href="https://discord.com/oauth2/authorize?client_id=1564973630822289448&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn" style="padding:7px 12px;font-size:0.78rem;background:rgba(168,85,247,0.18);border:1px solid rgba(168,85,247,0.5);color:#d8b4fe;">Mời Bot 4 ↗</a>
+            </div>
+          </div>
+        </div>
 
         <div class="showcase-grid">
           <div class="showcase-card">
             <div class="sc-ico">🛡️</div>
-            <span class="sc-badge">Bảo Vệ &lt;1ms</span>
+            <span class="sc-badge">Bot 2 • Bảo Vệ &lt;1ms</span>
             <div class="sc-title">Anti-Nuke Ultra &amp; Backup</div>
             <p class="sc-desc">Bắt sự kiện trực tiếp từ Gateway Audit Log, Fast-Ban bot lạ tức thì kèm cầu chì chống Ban All và tự dựng lại kênh sạch từ Smart Backup.</p>
             <div class="sc-tags"><span class="sc-tag">/antinuke</span><span class="sc-tag">/backup</span><span class="sc-tag">/antinuke_audit</span></div>
@@ -929,9 +1006,9 @@
 
           <div class="showcase-card gold-highlight">
             <div class="sc-ico">🎵</div>
-            <span class="sc-badge">Âm Nhạc &amp; Radio</span>
-            <div class="sc-title">Music Pro Max &amp; Auto 24/7</div>
-            <p class="sc-desc">Phát nhạc đa nền tảng, 10 hiệu ứng âm thanh (Karaoke, Nightcore, 8D, Lofi, Bassboost), lời bài hát và Radio 24/7 theo thể loại.</p>
+            <span class="sc-badge">Bot 3 • KAISU MUSIC</span>
+            <div class="sc-title">KAISU MUSIC &amp; Radio 24/7</div>
+            <p class="sc-desc">Bot nhạc tách riêng siêu mượt (hỗ trợ E2EE DAVE), 10 hiệu ứng âm thanh, chống lặp bài thông minh &amp; Watchdog tự kết nối lại 24/7.</p>
             <div class="sc-tags"><span class="sc-tag">/play</span><span class="sc-tag">/join</span><span class="sc-tag">Studio Deck 24/7</span></div>
           </div>
 
@@ -961,11 +1038,12 @@
 
           <div class="showcase-card">
             <div class="sc-ico">🛠️</div>
-            <span class="sc-badge">Cộng Đồng &amp; Quản Trị</span>
-            <div class="sc-title">Ticket, Temp Voice &amp; Web Control</div>
-            <p class="sc-desc">AutoMod chống scam, Ticket có transcript, Temp Voice 8 nút, Giveaway, Snipe (/phuchoi), Welcome kiểu Mimu và Web Dashboard realtime.</p>
+            <span class="sc-badge">Bot 1 • Cộng Đồng ✓</span>
+            <div class="sc-title">Ticket Riêng, Temp Voice &amp; Web Control</div>
+            <p class="sc-desc">AutoMod chống scam, Ticket có kênh lưu Transcript riêng biệt, Temp Voice 8 nút, Giveaway, Snipe (/phuchoi), Welcome kiểu Mimu &amp; Dashboard realtime.</p>
             <div class="sc-tags"><span class="sc-tag">/ticket setup</span><span class="sc-tag">/tempvoice</span><span class="sc-tag">OAuth2</span></div>
           </div>
+
         </div>
       </section>
 
@@ -1021,7 +1099,7 @@
 
       <section class="cta-banner reveal">
         <h2>Sẵn sàng bảo vệ &amp; nâng tầm Server của bạn?</h2>
-        <p>Thêm Bot Pro Max vào máy chủ chỉ với một cú nhấp chuột, mở khóa toàn bộ Anti-Nuke Ultra, Nhạc 24/7, AI Linh và Web Dashboard.</p>
+        <p>Chọn mời trọn bộ 4 Bot (Cộng Đồng ✓, Anti-Nuke, KAISU MUSIC, Auto Setup AI) chỉ với một cú nhấp chuột.</p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
           <button class="btn btn-gold" onclick="openInviteModal()">➕ Mời Bot Ngay</button>
           <button class="btn btn-dark" onclick="showCommandsPage(event)">📖 Xem Bảng Lệnh</button>
@@ -2178,21 +2256,35 @@
     <div class="modal-card" style="text-align:center;">
       <button class="modal-close" onclick="closeModal('inviteModal')">✕</button>
       <div class="modal-icon">🤖</div>
-      <h3 style="font-size:1.25rem;font-weight:800;">Mời Bot Vào Server</h3>
-      <p style="color:var(--muted);font-size:0.86rem;margin-top:6px;">Thêm bot vào máy chủ Discord để kích hoạt Anti-Nuke, Nhạc, AI Linh &amp; Minigames.</p>
+      <h3 style="font-size:1.25rem;font-weight:800;">Mời Hệ Sinh Thái 4 Bot Vào Server</h3>
+      <p style="color:var(--muted);font-size:0.86rem;margin-top:6px;">Mỗi bot hoạt động độc lập siêu mượt — hãy mời đủ các bot bạn cần cho máy chủ!</p>
       <div class="modal-row" style="text-align:left;">
         <div>
-          <strong style="font-size:0.92rem;">🤖 Bot 1 — Cộng Đồng &amp; Tiện Ích</strong>
-          <div style="font-size:0.78rem;color:var(--muted);">Nhạc &amp; Radio 24/7, AI Linh, Welcome/Leave, Minigames, Giveaway</div>
+          <strong style="font-size:0.92rem;">🤖 Bot 1 — Bot Thừa Giờ <span style="color:#60a5fa;font-size:0.76rem;">✓ Verified</span></strong>
+          <div style="font-size:0.78rem;color:var(--muted);">AI Linh, Ticket (lưu kênh riêng), Welcome, Kinh Tế, /pro5 VFX, Minigames</div>
         </div>
-        <a id="modalInviteLink" href="https://discord.com/oauth2/authorize?client_id=1546795479600341022&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-gold" style="padding:8px 14px;font-size:0.82rem;">Mời Bot 1 ↗</a>
+        <a id="modalInviteLink" href="https://discord.com/oauth2/authorize?client_id=1546795479600341022&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-gold" style="padding:8px 14px;font-size:0.82rem;white-space:nowrap;">Mời Bot 1 ↗</a>
       </div>
       <div class="modal-row" style="text-align:left;border-color:rgba(34,197,94,0.35);">
         <div>
-          <strong style="font-size:0.92rem;">🛡️ Bot 2 — Anti-Nuke Riêng (Tốc Độ Cao)</strong>
-          <div style="font-size:0.78rem;color:var(--muted);">20 Lớp Chống Nuke, Smart Backup &amp; Khôi Phục Tự Động</div>
+          <strong style="font-size:0.92rem;">🛡️ Bot 2 — Antinuke Thừa Giờ</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">20 Lớp Chống Nuke &lt;1ms, Whitelist Role miễn trừ, Smart Backup &amp; Restore</div>
         </div>
-        <a id="modalAntiInviteLink" href="https://discord.com/oauth2/authorize?client_id=1566742777188843614&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-green" style="padding:8px 14px;font-size:0.82rem;">Mời Bot 2 ↗</a>
+        <a id="modalAntiInviteLink" href="https://discord.com/oauth2/authorize?client_id=1566742777188843614&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-green" style="padding:8px 14px;font-size:0.82rem;white-space:nowrap;">Mời Bot 2 ↗</a>
+      </div>
+      <div class="modal-row" style="text-align:left;border-color:rgba(56,189,248,0.38);">
+        <div>
+          <strong style="font-size:0.92rem;">🎵 Bot 3 — KAISU MUSIC (Nhạc 24/7)</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">Phát nhạc đa nền tảng, 10 hiệu ứng, Radio 24/7 không lặp &amp; tự kết nối lại</div>
+        </div>
+        <a id="modalMusicInviteLink" href="https://discord.com/oauth2/authorize?client_id=1584926531073871914&permissions=36700160&scope=bot%20applications.commands" target="_blank" class="btn" style="padding:8px 14px;font-size:0.82rem;background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.5);color:#7dd3fc;white-space:nowrap;">Mời Bot 3 ↗</a>
+      </div>
+      <div class="modal-row" style="text-align:left;border-color:rgba(168,85,247,0.4);">
+        <div>
+          <strong style="font-size:0.92rem;">🏗️ Bot 4 — Auto Setup Thừa Giờ (AI)</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">Dựng server 24–48 kênh chuẩn Aesthetic bằng AI, 5 mẫu có sẵn &amp; nút Hoàn tác</div>
+        </div>
+        <a id="modalAutoSetupInviteLink" href="https://discord.com/oauth2/authorize?client_id=1564973630822289448&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn" style="padding:8px 14px;font-size:0.82rem;background:rgba(168,85,247,0.18);border:1px solid rgba(168,85,247,0.5);color:#d8b4fe;white-space:nowrap;">Mời Bot 4 ↗</a>
       </div>
       <div class="modal-row" style="text-align:left;background:#12141b;">
         <div style="font-size:0.8rem;color:var(--muted);">
@@ -2242,6 +2334,8 @@
     const FIREBASE_BASE = "https://botdiscord-93aba-default-rtdb.firebaseio.com";
     const FALLBACK_CLIENT_ID = "1546795479600341022";
     const ANTI_CLIENT_ID = "1566742777188843614";
+    const MUSIC_CLIENT_ID = "1584926531073871914";
+    const AUTOSETUP_CLIENT_ID = "1564973630822289448";
     const MODULE_LABELS = {
       anti_guild_update: "Anti Guild Update",
       anti_dangerous_perm: "Anti Dangerous Perm",
@@ -2276,8 +2370,8 @@
 
     const COMMANDS_DB = {
       member: [
-        { sub: "Âm Nhạc & Radio 24/7", name: "/play", alias: "/chonbai", role: "Thành viên", cls: "cb-mem", desc: "Phát nhạc đa nền tảng (YouTube/Spotify/SoundCloud/TikTok...) và điều khiển toàn bộ trên bảng Studio Deck.", usage: "/play <tên_bài_hoặc_link>", ex: "/play Nơi Này Có Anh" },
-        { sub: "Âm Nhạc & Radio 24/7", name: "/join", alias: "/leave /testaudio", role: "Thành viên", cls: "cb-mem", desc: "Gọi bot vào/ra phòng Voice hoặc phát tiếng bíp kiểm tra âm thanh (/testaudio).", usage: "/join", ex: "/join" },
+        { sub: "Âm Nhạc 24/7 (Bot 3 - KAISU MUSIC)", name: "/play", alias: ",play / ,p / /chonbai", role: "Bot 3 Music", cls: "cb-mem", desc: "Phát nhạc đa nền tảng (YouTube/Spotify/SoundCloud/TikTok...) với Studio Deck, 10 hiệu ứng & Radio 24/7 không lặp bài.", usage: "/play <tên_bài_hoặc_link>", ex: "/play Nơi Này Có Anh" },
+        { sub: "Âm Nhạc 24/7 (Bot 3 - KAISU MUSIC)", name: "/join", alias: ",join / /leave / /testaudio", role: "Bot 3 Music", cls: "cb-mem", desc: "Gọi KAISU MUSIC vào/ra phòng Voice hoặc phát tiếng bíp kiểm tra âm thanh (/testaudio).", usage: "/join", ex: "/join" },
 
         { sub: "Trợ Lý AI Linh", name: "@Linh", alias: "Tag hoặc Reply Bot", role: "Thành viên", cls: "cb-mem", desc: "Trò chuyện hoặc nhờ Linh thực thi lệnh trực tiếp bằng tiếng Việt (VD: '@Linh bật bài...', '@Linh xóa 10 tin của tôi').", usage: "@Linh <nội_dung_hoặc_yêu_cầu>", ex: "@Linh cho anh afk đi ngủ" },
 
@@ -2334,7 +2428,7 @@
         { sub: "Trợ Lý AI Linh (Admin)", name: "/ai tinhcach", alias: "/ai chedo", role: "Admin", cls: "cb-adm", desc: "Chọn tính cách mẫu của Linh (Mặc định, Cọc tính, Nhõng nhẽo, Hài hước, Lạnh lùng, War) & chế độ kênh trả lời.", usage: "/ai tinhcach <mẫu>", ex: "/ai tinhcach war" },
         { sub: "Studio Cộng Đồng (Bot 1)", name: "/welcome", alias: "Welcome & Leave Studio", role: "Admin", cls: "cb-adm", desc: "Menu Studio gộp trọn bộ Welcome & Leave: chọn kênh, mẫu Mimu, Auto-Role, DM, chỉnh chữ/màu/banner, Test & Bật/Tắt.", usage: "/welcome", ex: "/welcome" },
         { sub: "Studio Cộng Đồng (Bot 1)", name: "/automod setup", alias: "/automod setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio cấu hình AutoMod tương tác: bật/tắt chống spam, link, scam, ghost ping & từ cấm.", usage: "/automod setup", ex: "/automod setup" },
-        { sub: "Studio Cộng Đồng (Bot 1)", name: "/ticket setup", alias: "/ticket setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio thiết lập Ticket: chọn kênh gửi, danh mục, role Staff, tùy chỉnh tiêu đề, màu sắc & ảnh bìa.", usage: "/ticket setup", ex: "/ticket setup" },
+        { sub: "Studio Cộng Đồng (Bot 1)", name: "/ticket setup", alias: "/ticket setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio thiết lập Ticket: chọn kênh gửi, danh mục, kênh LƯU LỊCH SỬ TICKET RIÊNG, đa role Staff, tùy chỉnh nút & banner.", usage: "/ticket setup", ex: "/ticket setup" },
         { sub: "Studio Cộng Đồng (Bot 1)", name: "/tempvoice setup", alias: "/tempvoice setup", role: "Admin", cls: "cb-adm", desc: "Mở Studio Temp Voice: chọn danh mục, tên phòng, lời chào hài hước & bảng điều khiển 8 nút Pro.", usage: "/tempvoice setup", ex: "/tempvoice setup" },
         { sub: "Studio Cộng Đồng (Bot 1)", name: "/autoresponder add", alias: "/autoresponder remove", role: "Admin", cls: "cb-adm", desc: "Thêm hoặc xóa từ khóa tự động trả lời kiểu Mimu (hỗ trợ {user}, {mention}, {server}).", usage: "/autoresponder add <từ_khóa> <nội_dung>", ex: "/autoresponder add ip play.server.vn" },
 
@@ -2343,6 +2437,10 @@
         { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/rollback", alias: "/verify", role: "Chủ Server", cls: "cb-own", desc: "Lùi về 1 trong 3 bản Snapshot lịch sử (/rollback) hoặc tạo cổng xác minh Anti-Raid (/verify).", usage: "/rollback", ex: "/rollback" },
         { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/whitelist", alias: ",whitelist", role: "Chủ Server", cls: "cb-own", desc: "Quản lý Whitelist 3 tầng (mod/admin/owner) cho cả thành viên, bot và Role miễn trừ.", usage: "/whitelist <them|xoa|xem> [member|role]", ex: "/whitelist them @BotTinCay" },
         { sub: "Bảo Mật Anti-Nuke (Bot 2)", name: "/antinuke_audit", alias: ",audit", role: "Chủ Server", cls: "cb-own", desc: "Quét lỗ hổng bảo mật toàn Server, chấm điểm 0–100 và chỉ ra bot/role nguy hiểm.", usage: "/antinuke_audit", ex: "/antinuke_audit" },
+
+        { sub: "Auto Setup AI (Bot 4)", name: "/autosetup", alias: "AI Server Architect", role: "Bot 4 Admin", cls: "cb-adm", desc: "Dùng AI tự thiết kế & dựng server 24–48 kênh, 10–19 Role chuẩn 7 phong cách Aesthetic Việt Nam kèm xem trước & thanh tiến độ.", usage: "/autosetup <ý_tưởng> [phong_cách] [quy_mô] [xóa_kênh_cũ]", ex: "/autosetup Cộng đồng chill đêm khuya, nghe nhạc, chơi game" },
+        { sub: "Auto Setup AI (Bot 4)", name: "/autosetup_mau", alias: "5 Mẫu Có Sẵn (0s)", role: "Bot 4 Admin", cls: "cb-adm", desc: "Dựng server tức thì từ 5 bộ mẫu chuẩn đẹp (Gaming, Chill, Shop, Học Tập, Anime) không cần chờ AI.", usage: "/autosetup_mau <mẫu> [xóa_kênh_cũ]", ex: "/autosetup_mau Gaming & Esports" },
+        { sub: "Auto Setup AI (Bot 4)", name: "/autosetup_undo", alias: "Hoàn Tác 1 Chạm", role: "Bot 4 Admin", cls: "cb-adm", desc: "Hoàn tác và xóa sạch toàn bộ kênh, danh mục và role vừa tạo của lần Auto-Setup gần nhất.", usage: "/autosetup_undo", ex: "/autosetup_undo" },
 
         { sub: "Kỷ Luật & Dọn Dẹp", name: "/warn", alias: "/warn add|list|clear", role: "Admin", cls: "cb-adm", desc: "Cảnh cáo thành viên vi phạm, xem lịch sử cảnh cáo hoặc xóa cảnh cáo.", usage: "/warn add <member> <lý_do>", ex: "/warn add @User Spam" },
         { sub: "Kỷ Luật & Dọn Dẹp", name: "/kick", alias: "/ban /unban", role: "Admin", cls: "cb-adm", desc: "Đuổi (Kick), cấm vĩnh viễn (Ban) hoặc gỡ cấm (Unban) thành viên vi phạm.", usage: "/ban <member> [lý_do]", ex: "/ban @Spammer Phá rối" },
@@ -2398,6 +2496,8 @@
       const gParam = gid ? `&guild_id=${gid}` : "";
       if ($("modalInviteLink")) $("modalInviteLink").href = `https://discord.com/oauth2/authorize?client_id=${c1}&permissions=8&scope=bot%20applications.commands${gParam}`;
       if ($("modalAntiInviteLink")) $("modalAntiInviteLink").href = `https://discord.com/oauth2/authorize?client_id=${c2}&permissions=8&scope=bot%20applications.commands${gParam}`;
+      if ($("modalMusicInviteLink")) $("modalMusicInviteLink").href = `https://discord.com/oauth2/authorize?client_id=${MUSIC_CLIENT_ID}&permissions=36700160&scope=bot%20applications.commands${gParam}`;
+      if ($("modalAutoSetupInviteLink")) $("modalAutoSetupInviteLink").href = `https://discord.com/oauth2/authorize?client_id=${AUTOSETUP_CLIENT_ID}&permissions=8&scope=bot%20applications.commands${gParam}`;
       $("inviteModal").classList.remove("hidden");
     }
     function closeModal(id) { $(id).classList.add("hidden"); }
