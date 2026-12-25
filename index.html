@@ -2191,6 +2191,7 @@
               <button class="btn btn-dark btn-rect" onclick="execCmd('toggle_quest_maintenance', false)">🛠️ Bật/Tắt Bảo Trì Quest</button>
               <button class="btn btn-dark btn-rect" onclick="execCmd('owner_clear_snipe_cache', false)">🧹 Xóa Cache Snipe</button>
               <button class="btn btn-gold btn-rect" onclick="ownerSeasonReset()">🏆 Chốt Mùa Giải (-60% Xu &amp; Top 3)</button>
+              <button class="btn btn-red btn-rect" onclick="ownerWipeEconomy()">🧨 Reset Sạch Tiền Về 100k</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <select id="ownReloadCogSel" class="input" style="max-width:260px;">
@@ -3879,6 +3880,12 @@
       if (data && data.ok) {
         await ownerLoadWallets();
       }
+    }
+
+    async function ownerWipeEconomy() {
+      if (!confirm("XÁC NHẬN RESET SẠCH TOÀN BỘ DATA TIỀN? Mọi ví sẽ về vốn khởi nghiệp 100,000 Xu (giữ nguyên Kho Đồ Pro5, Pet & Cặp Đôi).")) return;
+      const data = await execCmd("owner_wipe_economy", false, { starter_amount: 100000 });
+      if (data && data.ok) await ownerLoadWallets();
     }
 
     async function ownerSeasonReset() {
