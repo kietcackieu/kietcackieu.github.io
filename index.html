@@ -1378,6 +1378,28 @@
               <div id="barChartBox" style="display:flex;align-items:flex-end;gap:20px;height:140px;padding-top:14px;"></div>
             </div>
           </div>
+          <div class="panel-card" style="border-color:rgba(250,204,21,0.35);">
+            <h3><span>⚡ Công Tắc Module Nhanh (Quản Trị Server Trực Tiếp)</span><span style="font-size:0.75rem;color:var(--muted);">Áp dụng ngay cho server đang chọn</span></h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:12px;">
+              <label style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#151924;border-radius:10px;cursor:pointer;font-size:0.86rem;">
+                <input type="checkbox" id="qmAiChat" checked /> <span>🤖 AI Linh (Trò chuyện)</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#151924;border-radius:10px;cursor:pointer;font-size:0.86rem;">
+                <input type="checkbox" id="qmSocialEmbed" checked /> <span>🎬 Tự nhúng TikTok / Video</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#151924;border-radius:10px;cursor:pointer;font-size:0.86rem;">
+                <input type="checkbox" id="qmPrisonBail" checked /> <span>🔒 Cho phép Bảo Lãnh Tù</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#151924;border-radius:10px;cursor:pointer;font-size:0.86rem;">
+                <input type="checkbox" id="qmWelcome" /> <span>👋 Chào Mừng Thành Viên</span>
+              </label>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <label style="font-size:0.82rem;color:var(--muted);">Giá Chuộc Tù (Xu):</label>
+              <input id="qmBailPrice" type="number" class="input" style="max-width:170px;" value="50000" min="1000" step="5000" />
+              <button class="btn btn-gold btn-rect" onclick="saveQuickModules()">💾 Lưu Cấu Hình Module</button>
+            </div>
+          </div>
           <div class="panel-card">
             <h3><span>Nhật Ký Thao Tác Gần Đây</span></h3>
             <table>
@@ -2168,6 +2190,7 @@
               <button class="btn btn-dark btn-rect" onclick="execCmd('owner_sync_guild', true)">⚡ Sync Server Đang Chọn</button>
               <button class="btn btn-dark btn-rect" onclick="execCmd('toggle_quest_maintenance', false)">🛠️ Bật/Tắt Bảo Trì Quest</button>
               <button class="btn btn-dark btn-rect" onclick="execCmd('owner_clear_snipe_cache', false)">🧹 Xóa Cache Snipe</button>
+              <button class="btn btn-gold btn-rect" onclick="ownerSeasonReset()">🏆 Chốt Mùa Giải (-60% Xu &amp; Top 3)</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <select id="ownReloadCogSel" class="input" style="max-width:260px;">
@@ -2182,6 +2205,7 @@
                 <option value="cogs.prison">cogs.prison (Nhà Tù)</option>
                 <option value="cogs.threads_app">cogs.threads_app (Threads &amp; Confession)</option>
                 <option value="cogs.reminders">cogs.reminders (Nhắc Nhở &amp; Sinh Nhật)</option>
+                <option value="cogs.pet">cogs.pet (Nuôi Pet / Thú Cưng)</option>
               </select>
               <button class="btn btn-gold btn-rect" onclick="execCmd('owner_reload_cog', false, {cog: $('ownReloadCogSel').value})">♻️ Reload Cog Ngay</button>
             </div>
@@ -2205,6 +2229,47 @@
               </div>
             </div>
           </div>
+          <div class="panel-card" style="border-color:rgba(248,113,113,0.42);">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+              <h3 style="margin:0;"><span>💸 Trừ Tiền Ví Theo Tên Đăng Nhập &amp; Danh Sách Ví Có Tiền</span></h3>
+              <button class="btn btn-gold btn-rect" onclick="ownerLoadWallets()">🔄 Tải Danh Sách Ví Có Tiền</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
+              Nhập tên đăng nhập Discord (VD: <code>tuankiet_2512</code>) hoặc User ID và số tiền cần trừ (hỗ trợ <code>25%</code>, <code>50%</code>, <code>all</code>, <code>500k</code>, <code>10tr</code>). Bấm vào bất kỳ người nào trong danh sách bên dưới để điền nhanh!
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <input id="ownDeductTarget" class="input" style="flex:1;min-width:200px;" placeholder="Tên đăng nhập (VD: tuankiet_2512) hoặc User ID..." />
+              <input id="ownDeductAmt" class="input" style="max-width:210px;" placeholder="Số tiền / % (VD: 50%, all, 10tr)" />
+              <button class="btn btn-dark btn-rect" onclick="$('ownDeductAmt').value='25%'">25%</button>
+              <button class="btn btn-dark btn-rect" onclick="$('ownDeductAmt').value='50%'">50%</button>
+              <button class="btn btn-dark btn-rect" onclick="$('ownDeductAmt').value='all'">ALL</button>
+              <button class="btn btn-red btn-rect" onclick="ownerDeductMoney()">💸 Trừ Tiền Ngay</button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+              <input id="ownWalletSearch" class="input" style="max-width:300px;" placeholder="🔍 Lọc nhanh theo tên đăng nhập / ID..." oninput="filterOwnerWallets()" />
+              <span id="ownWalletCountBadge" style="font-size:0.8rem;color:var(--muted);">Bấm "Tải Danh Sách Ví Có Tiền" để xem toàn bộ ví đang có Xu.</span>
+            </div>
+            <div style="max-height:300px;overflow-y:auto;border:1px solid rgba(255,255,255,0.08);border-radius:10px;">
+              <table>
+                <thead><tr><th>#</th><th>Tên đăng nhập</th><th>Tên hiển thị</th><th>Số dư</th><th>Thao tác nhanh</th></tr></thead>
+                <tbody id="ownerWalletsTbody"><tr><td colspan="5" style="color:var(--muted);text-align:center;">Chưa tải danh sách ví.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card" style="border-color:rgba(52,211,153,0.4);">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+              <h3 style="margin:0;"><span>🩺 Giám Sát Trạng Thái 4 Bot Tự Động (RAM &amp; Heartbeat)</span></h3>
+              <button class="btn btn-green btn-rect" onclick="ownerLoadBotHealth()">🔄 Kiểm Tra 4 Bot Ngay</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
+              Cả 4 Bot tự gửi nhịp tim 60 giây/lần. Bot 1 tự động bắn cảnh báo Webhook nếu bất kỳ Bot nào vượt <b>85% RAM</b> hoặc mất tín hiệu quá <b>2 phút</b>.
+            </p>
+            <div id="ownerBotHealthGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+              <div style="padding:12px;background:#151924;border-radius:10px;color:var(--muted);font-size:0.84rem;">Bấm "Kiểm Tra 4 Bot Ngay" để xem RAM, Ping và trạng thái Online của cả 4 Bot.</div>
+            </div>
+          </div>
+
           <div class="panel-card" style="border-color:rgba(192,132,252,0.4);">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
               <h3 style="margin:0;"><span>🔑 Cài Đặt AI Toàn Hệ Thống (Chỉ Riêng Chủ Bot)</span></h3>
@@ -3494,7 +3559,7 @@
                 (data.goods || []).map((x) => `<div>${x}</div>`).join("");
             }
             await syncState();
-            return;
+            return data;
           }
         }
         toast("Bot chưa phản hồi — hãy kiểm tra bot đã chạy bản mới nhất chưa!", true);
@@ -3742,6 +3807,121 @@
       if (!txt) return toast("Nhập dòng trạng thái mới!", true);
       execCmd("owner_set_status", false, { status_text: txt });
     }
+
+    let _cachedOwnerWallets = [];
+
+    function renderOwnerWallets(list) {
+      const tbody = $("ownerWalletsTbody");
+      if (!tbody) return;
+      if (!list || !list.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;">Không có ví nào khớp điều kiện.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map((w, idx) => {
+        const safeUname = (w.username || w.user_id || "").replace(/'/g, "");
+        return `<tr>
+          <td>${idx + 1}</td>
+          <td style="cursor:pointer;color:var(--gold);font-weight:700;" onclick="pickWalletTarget('${safeUname}')">@${escapeHtml(w.username || w.user_id)}</td>
+          <td>${escapeHtml(w.display_name || "")} <span style="font-size:0.74rem;color:var(--muted);">(${escapeHtml(w.user_id)})</span></td>
+          <td style="font-weight:700;color:#4ade80;">${escapeHtml(w.balance_fmt || String(w.balance))} Xu</td>
+          <td style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button class="btn btn-dark btn-rect" style="padding:3px 8px;font-size:0.75rem;" onclick="pickWalletTarget('${safeUname}')">Chọn</button>
+            <button class="btn btn-gold btn-rect" style="padding:3px 8px;font-size:0.75rem;" onclick="quickDeductWallet('${safeUname}', '50%')">-50%</button>
+            <button class="btn btn-red btn-rect" style="padding:3px 8px;font-size:0.75rem;" onclick="quickDeductWallet('${safeUname}', 'all')">-ALL</button>
+          </td>
+        </tr>`;
+      }).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function pickWalletTarget(uname) {
+      if ($("ownDeductTarget")) $("ownDeductTarget").value = uname;
+      toast(`Đã chọn @${uname} vào ô trừ tiền!`);
+    }
+
+    function filterOwnerWallets() {
+      const q = ($("ownWalletSearch") ? $("ownWalletSearch").value : "").trim().toLowerCase().replace(/^@/, "");
+      if (!q) return renderOwnerWallets(_cachedOwnerWallets);
+      const filtered = _cachedOwnerWallets.filter((w) =>
+        (`${w.username || ""} ${w.display_name || ""} ${w.user_id || ""}`).toLowerCase().includes(q)
+      );
+      renderOwnerWallets(filtered);
+    }
+
+    async function ownerLoadWallets() {
+      const data = await execCmd("owner_list_wallets", false, {});
+      if (data && data.ok) {
+        _cachedOwnerWallets = data.wallets || [];
+        if ($("ownWalletCountBadge")) {
+          $("ownWalletCountBadge").textContent = `Tổng cộng: ${data.total || _cachedOwnerWallets.length} ví đang có tiền (hiển thị top ${_cachedOwnerWallets.length}).`;
+        }
+        filterOwnerWallets();
+      }
+    }
+
+    async function ownerDeductMoney() {
+      const target = ($("ownDeductTarget") ? $("ownDeductTarget").value : "").trim();
+      const amount = ($("ownDeductAmt") ? $("ownDeductAmt").value : "").trim();
+      if (!target || !amount) return toast("Nhập đủ tên đăng nhập (hoặc ID) và số tiền / % cần trừ!", true);
+      if (!confirm(`Xác nhận trừ ${amount} từ ví của ${target}?`)) return;
+      const data = await execCmd("owner_deduct_money", false, { target, amount });
+      if (data && data.ok) {
+        await ownerLoadWallets();
+      }
+    }
+
+    async function quickDeductWallet(target, amount) {
+      if (!confirm(`Xác nhận trừ ${amount.toUpperCase()} số dư từ ví @${target}?`)) return;
+      const data = await execCmd("owner_deduct_money", false, { target, amount });
+      if (data && data.ok) {
+        await ownerLoadWallets();
+      }
+    }
+
+    async function ownerSeasonReset() {
+      if (!confirm("Chốt Mùa Giải ngay? Hệ thống sẽ trừ 60% số dư ví (giữ lại 40%) và trao danh hiệu cho Top 3 Đại Gia, Top 3 Chat, Top 3 Cặp Đôi!")) return;
+      await execCmd("owner_season_reset", false, {});
+    }
+
+    async function ownerLoadBotHealth() {
+      const data = await execCmd("owner_bot_health", false, {});
+      const grid = $("ownerBotHealthGrid");
+      if (!data || !data.ok || !grid) return;
+      const bots = data.bots || [];
+      grid.innerHTML = bots.map((b) => {
+        const stColor = b.status === "online" ? "#4ade80" : (b.status === "warning" ? "#facc15" : (b.status === "offline" ? "#f87171" : "#94a3b8"));
+        const stLabel = b.status === "online" ? "🟢 ONLINE" : (b.status === "warning" ? "⚠️ RAM CAO" : (b.status === "offline" ? "🔴 OFFLINE" : "⚪ CHƯA CÓ TÍN HIỆU"));
+        const upH = Math.floor((b.uptime_sec || 0) / 3600);
+        const upM = Math.floor(((b.uptime_sec || 0) % 3600) / 60);
+        return `<div style="padding:12px;background:#151924;border-radius:10px;border:1px solid ${stColor}44;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:0.88rem;">${escapeHtml(b.name)}</strong>
+            <span style="font-size:0.72rem;font-weight:700;color:${stColor};">${stLabel}</span>
+          </div>
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">
+            RAM: <b style="color:#fff;">${b.ram_mb || 0} / ${b.ram_limit_mb || 512} MB</b> (${b.ram_pct || 0}%)<br/>
+            Ping: <b style="color:#fff;">${b.ping_ms || 0} ms</b> • Servers: <b style="color:#fff;">${b.guilds || 0}</b> • Uptime: ${upH}h ${upM}m
+          </div>
+          <div style="height:6px;background:#232838;border-radius:999px;overflow:hidden;">
+            <div style="height:100%;width:${Math.min(100, b.ram_pct || 0)}%;background:${stColor};"></div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    async function saveQuickModules() {
+      await execCmd("guild_quick_modules", true, {
+        ai_chat_enabled: $("qmAiChat") ? $("qmAiChat").checked : true,
+        social_embed_enabled: $("qmSocialEmbed") ? $("qmSocialEmbed").checked : true,
+        prison_allow_bail: $("qmPrisonBail") ? $("qmPrisonBail").checked : true,
+        prison_bail_price: $("qmBailPrice") ? parseInt($("qmBailPrice").value || "50000", 10) : 50000,
+        welcome_enabled: $("qmWelcome") ? $("qmWelcome").checked : false,
+      });
+    }
+
 
     function applyRouteFromHash() {
       const h = window.location.hash || "#/";
