@@ -2192,6 +2192,7 @@
               <button class="btn btn-dark btn-rect" onclick="execCmd('owner_clear_snipe_cache', false)">🧹 Xóa Cache Snipe</button>
               <button class="btn btn-gold btn-rect" onclick="ownerSeasonReset()">🏆 Chốt Mùa Giải (-60% Xu &amp; Top 3)</button>
               <button class="btn btn-red btn-rect" onclick="ownerWipeEconomy()">🧨 Reset Sạch Tiền Về 100k</button>
+              <button class="btn btn-red btn-rect" style="background:#991b1b;" onclick="ownerResetAll()">💣 RESET ALL (Xóa Sạch Tất Cả)</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <select id="ownReloadCogSel" class="input" style="max-width:260px;">
@@ -3880,6 +3881,14 @@
       if (data && data.ok) {
         await ownerLoadWallets();
       }
+    }
+
+    async function ownerResetAll() {
+      if (!confirm("⚠️ CẢNH BÁO CỰC MẠNH: RESET ALL sẽ xóa sạch Tiền (về 100k), Kho Đồ Pro5, Danh Hiệu, Pet, Cặp Đôi, Tin Nhắn, Level cũ, Nối Từ & Mùa Giải! (Chỉ giữ lại cài đặt kênh/bot). Tiếp tục?")) return;
+      const code = prompt("Nhập chính xác chữ RESET ALL để xác nhận:");
+      if ((code || "").trim().toUpperCase() !== "RESET ALL") return toast("Đã hủy thao tác RESET ALL!", true);
+      const data = await execCmd("owner_reset_all", false, { starter_amount: 100000 });
+      if (data && data.ok) await ownerLoadWallets();
     }
 
     async function ownerWipeEconomy() {
