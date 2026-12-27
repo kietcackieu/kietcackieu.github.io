@@ -43,6 +43,27 @@
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
     .hidden { display: none !important; }
+    .ro-locked-el,
+    .dash-readonly-active .dash-content button:not([data-allow-readonly]),
+    .dash-readonly-active .dash-content input:not([data-allow-readonly]),
+    .dash-readonly-active .dash-content select:not([data-allow-readonly]),
+    .dash-readonly-active .dash-content textarea:not([data-allow-readonly]),
+    .dash-readonly-active .dash-content .toggle-switch:not([data-allow-readonly]),
+    .dash-readonly-active .dash-content .switch:not([data-allow-readonly]) {
+      opacity: 0.42 !important;
+      filter: grayscale(0.85) !important;
+      cursor: not-allowed !important;
+      pointer-events: none !important;
+    }
+    .owner-only-locked button,
+    .owner-only-locked input,
+    .owner-only-locked select,
+    .owner-only-locked textarea {
+      opacity: 0.42 !important;
+      filter: grayscale(0.85) !important;
+      cursor: not-allowed !important;
+      pointer-events: none !important;
+    }
     .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
 
     /* ==================== NAVBAR ==================== */
@@ -1284,6 +1305,7 @@
         <button class="side-item" data-tab="ai" onclick="switchTab('ai', this)"><span class="side-item-inner"><i data-lucide="bot" class="lucide-ic"></i> Trợ Lý AI Linh</span></button>
         <button class="side-item" data-tab="welcome" onclick="switchTab('welcome', this)"><span class="side-item-inner"><i data-lucide="party-popper" class="lucide-ic"></i> Welcome &amp; Leave</span></button>
         <button class="side-item" data-tab="settings" onclick="switchTab('settings', this)"><span class="side-item-inner"><i data-lucide="sliders-horizontal" class="lucide-ic"></i> Cài Đặt Server</span></button>
+        <button class="side-item" data-tab="web-admin" onclick="switchTab('web-admin', this)"><span class="side-item-inner"><i data-lucide="user-check" class="lucide-ic"></i> Admin Web</span><span class="crown" title="Chủ Server phân quyền">👑</span></button>
         <button class="side-item" data-tab="moderation" onclick="switchTab('moderation', this)"><span class="side-item-inner"><i data-lucide="gavel" class="lucide-ic"></i> Quản Trị &amp; Kỷ Luật</span></button>
         <button class="side-item" data-tab="messages" onclick="switchTab('messages', this)"><span class="side-item-inner"><i data-lucide="megaphone" class="lucide-ic"></i> Tin Nhắn, Poll &amp; GA</span></button>
         <button class="side-item" data-tab="leaderboard" onclick="switchTab('leaderboard', this)"><span class="side-item-inner"><i data-lucide="trophy" class="lucide-ic"></i> Top Đại Gia</span></button>
@@ -1317,9 +1339,11 @@
             <span>Tìm nhanh...</span>
             <span class="cmdk-kbd">Ctrl K</span>
           </button>
-          <div class="dual-bot-pills">
-            <div class="bot-pill off" id="pillBot1" title="Trạng thái Bot 1 (Cộng Đồng)"><span class="b-dot"></span><span id="pillBot1Txt">Bot 1: --</span></div>
-            <div class="bot-pill off" id="pillBot2" title="Trạng thái Bot 2 (Anti-Nuke)"><span class="b-dot"></span><span id="pillBot2Txt">Bot 2: --</span></div>
+          <div class="dual-bot-pills" style="flex-wrap:wrap;gap:6px;">
+            <div class="bot-pill off" id="pillBot1" title="Bot 1 — Cộng Đồng & AI Linh"><span class="b-dot"></span><span id="pillBot1Txt">Bot 1: --</span></div>
+            <div class="bot-pill off" id="pillBot2" title="Bot 2 — Anti-Nuke <1ms"><span class="b-dot"></span><span id="pillBot2Txt">Bot 2: --</span></div>
+            <div class="bot-pill off" id="pillBot3" title="Bot 3 — KAISU MUSIC 24/7"><span class="b-dot"></span><span id="pillBot3Txt">Bot 3: --</span></div>
+            <div class="bot-pill off" id="pillBot4" title="Bot 4 — Auto Setup AI"><span class="b-dot"></span><span id="pillBot4Txt">Bot 4: --</span></div>
           </div>
           <div class="status-dot-pill hidden">
             <span class="dot off" id="dashStatusDot"></span>
@@ -1335,7 +1359,7 @@
       <div class="dash-content">
         <div id="readOnlyBanner" class="panel-card hidden" style="border-color:rgba(250,204,21,0.45);background:rgba(250,204,21,0.06);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div style="font-size:0.86rem;color:#fde68a;">
-            👁️ <strong>Chế độ Chỉ Xem (Read-Only):</strong> Bạn có thể xem toàn bộ trạng thái Server, nhưng chỉ <strong>Chủ Server</strong> hoặc người trong <strong>Whitelist</strong> mới được chỉnh sửa.
+            🔒 <strong>Chế độ Chỉ Xem (Read-Only):</strong> Bạn chưa có <strong>User ID</strong> hoặc <strong>Role</strong> trong mục <strong>Admin Web</strong> của Chủ Server. Mọi nút bấm và ô nhập đã bị làm xám &amp; khóa lại.
           </div>
         </div>
 
@@ -2054,7 +2078,7 @@
           <div class="panel-card">
             <h3><span>1. Kiến trúc 2 Bot độc lập (Dual-Bot)</span></h3>
             <p style="font-size:0.86rem;color:var(--muted);line-height:1.7;">
-- <strong>Bot 1 (Cộng Đồng):</strong> Chạy Welcome/Leave Studio, Nhạc &amp; Radio 24/7, Trợ Lý AI Linh, AutoMod, Ticket, Temp Voice 8 nút, Auto-Responder, BXH ảnh PNG, Minigames, Giveaway.<br>
+- <strong>🏢 Hệ Thống 4 Bot Công Ty Thừa Giờ (Liên Kết Thống Nhất):</strong> <strong>Bot 1</strong> (Cộng Đồng, AI Linh, Kinh Tế, Pet) • <strong>Bot 2</strong> (Anti-Nuke &lt;1ms — tự miễn trừ cả 4 Bot) • <strong>Bot 3</strong> (KAISU MUSIC 24/7 — AI Linh tự điều phối vô Voice mở bảng nhạc) • <strong>Bot 4</strong> (Auto Setup AI)., AutoMod, Ticket, Temp Voice 8 nút, Auto-Responder, BXH ảnh PNG, Minigames, Giveaway.<br>
 - <strong>Bot 2 (Anti-Nuke Riêng):</strong> Tách riêng host để đạt tốc độ phản xạ ban &lt;1ms nội bộ, không bị ảnh hưởng khi member chơi game hay nghe nhạc.<br>
 - Bạn có thể cài <strong>chỉ Bot 1</strong>, <strong>chỉ Bot 2</strong> hoặc <strong>cả 2 Bot</strong> — Web Dashboard tự động hợp nhất dữ liệu theo thời gian thực.
             </p>
@@ -2070,6 +2094,48 @@
         </div>
 
         <!-- TAB 11.5: START OWNER (LIVE MONITOR) -->
+        <!-- TAB: ADMIN WEB (PHÂN QUYỀN CHỦ SERVER) -->
+        <div id="tab-web-admin" class="hidden">
+          <h2 style="font-size:1.55rem;font-weight:800;">🛡️ Phân Quyền Admin Web</h2>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:18px;">Chủ Server cấp quyền tương tác trên Web theo <strong>User ID</strong> hoặc <strong>Role</strong>. Ai không có trong danh sách chỉ được xem (mọi nút và ô nhập đều bị xám &amp; khóa).</p>
+
+          <div id="webAdminOwnerNotice" class="panel-card hidden" style="border-color:rgba(250,204,21,0.4);background:rgba(250,204,21,0.06);padding:12px 16px;margin-bottom:16px;">
+            <div style="font-size:0.86rem;color:#fde68a;">🔒 Chỉ <strong>Chủ Server</strong> (hoặc Chủ Bot) mới có quyền thêm/xóa danh sách Admin Web bên dưới.</div>
+          </div>
+
+          <div id="webAdminControlsWrap" class="grid-2" style="gap:16px;">
+            <div class="panel-card">
+              <h3 style="margin-bottom:6px;">👤 Cấp Quyền Theo User ID</h3>
+              <p style="color:var(--muted);font-size:0.83rem;margin-bottom:12px;">Nhập Discord User ID của thành viên được phép chỉnh sửa cài đặt trên Web.</p>
+              <div style="display:flex;gap:8px;margin-bottom:14px;">
+                <input id="waUserIdInput" class="inp" placeholder="VD: 1142372486399414433" style="flex:1;" />
+                <button class="btn btn-gold btn-rect" onclick="addWebAdminUser()">➕ Thêm ID</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Thành Viên</th><th>User ID</th><th style="text-align:right;">Thao Tác</th></tr></thead>
+                  <tbody id="waUsersTbody"><tr><td colspan="3" style="color:var(--muted);">Chưa có User ID nào được cấp quyền.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h3 style="margin-bottom:6px;">🏷️ Cấp Quyền Theo Role Server</h3>
+              <p style="color:var(--muted);font-size:0.83rem;margin-bottom:12px;">Bất kỳ thành viên nào đang đeo Role trong danh sách đều được mở khóa tương tác Web.</p>
+              <div style="display:flex;gap:8px;margin-bottom:14px;">
+                <select id="waRoleSelect" class="inp" style="flex:1;"><option value="">-- Chọn Role --</option></select>
+                <button class="btn btn-green btn-rect" onclick="addWebAdminRole()">➕ Thêm Role</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Role</th><th>Role ID</th><th style="text-align:right;">Thao Tác</th></tr></thead>
+                  <tbody id="waRolesTbody"><tr><td colspan="3" style="color:var(--muted);">Chưa có Role nào được cấp quyền.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div id="tab-owner-live" class="hidden">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
             <div>
@@ -2184,8 +2250,11 @@
           <div class="panel-card">
             <h3><span>⚙️ Lệnh Hệ Thống Toàn Cục</span></h3>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-              <button class="btn btn-green btn-rect" onclick="execCmd('onbot', false)">🟢 Mở Lại Bot (/onbot)</button>
-              <button class="btn btn-red btn-rect" onclick="execCmd('offbot', false)">🔴 Tạm Tắt Bot (/offbot)</button>
+              <button class="btn btn-green btn-rect" onclick="execCmd('onbot', false)">🟢 Mở Lại Toàn Bộ (/onbot)</button>
+              <button class="btn btn-red btn-rect" onclick="execCmd('offbot', false)">🔴 Tắt Toàn Bộ + Hoàn Cược</button>
+              <button class="btn btn-dark btn-rect" onclick="toggleOffModule('minigames')">🎲 Tắt/Bật Minigames (Hoàn Cược)</button>
+              <button class="btn btn-dark btn-rect" onclick="toggleOffModule('ai_chat')">🤖 Tắt/Bật Chat AI Linh</button>
+              <button class="btn btn-dark btn-rect" onclick="toggleOffModule('healing')">🌿 Tắt/Bật Kênh Chữa Lành</button>
               <button class="btn btn-gold btn-rect" onclick="execCmd('sync', false)">🔄 Đồng Bộ Slash (/sync)</button>
               <button class="btn btn-dark btn-rect" onclick="execCmd('owner_sync_guild', true)">⚡ Sync Server Đang Chọn</button>
               <button class="btn btn-dark btn-rect" onclick="execCmd('toggle_quest_maintenance', false)">🛠️ Bật/Tắt Bảo Trì Quest</button>
@@ -2525,7 +2594,7 @@
         { sub: "Giải Trí & Tiện Ích Mới", name: "/noitu setup", alias: "/noitu themtu | /noitu stop", role: "Admin", cls: "cb-adm", desc: "Cấu hình kênh chơi Nối Từ Tiếng Việt, mức thưởng Xu và thêm từ tiếng Việt mới vào từ điển offline.", usage: "/noitu setup <kenh> [thuong_xu]", ex: "/noitu setup #noi-tu 100000" },
         { sub: "Giải Trí & Tiện Ích Mới", name: "/chualanh setup", alias: "/chualanh tat", role: "Admin", cls: "cb-adm", desc: "Chỉ định 1 kênh tâm sự riêng để bot tự động nhận diện cảm xúc và gửi lời an ủi.", usage: "/chualanh setup <kenh>", ex: "/chualanh setup #tam-su" },
         { sub: "Giải Trí & Tiện Ích Mới", name: "/video", alias: "/video bat | /video tat", role: "Admin", cls: "cb-adm", desc: "Bật/tắt chế độ tự động tải và nhúng video kèm stats (kiểu Keto) khi gửi link TikTok, Reels, Shorts, X.", usage: "/video <bat|tat|trangthai>", ex: "/video bat" },
-        { sub: "Kinh Tế & Cửa Hàng (Admin)", name: "/cuahang setup", alias: "/cuahangsetup", role: "Admin", cls: "cb-adm", desc: "Tạo kênh Cửa Hàng Daily tự động xoay vòng vật phẩm theo độ hiếm (⚪ Thường, 🔵 Hiếm, 🟣 Sử Thi, 🟠 Huyền Thoại, 🔴 Giới Hạn).", usage: "/cuahang setup [kenh]", ex: "/cuahang setup #cua-hang" },
+        { sub: "Kinh Tế & Cửa Hàng (Admin)", name: "/cuahang setup (Pro5 / Pet)", alias: "/cuahangsetup", role: "Admin", cls: "cb-adm", desc: "Tạo kênh Cửa Hàng Daily tự động xoay vòng vật phẩm theo độ hiếm (⚪ Thường, 🔵 Hiếm, 🟣 Sử Thi, 🟠 Huyền Thoại, 🔴 Giới Hạn).", usage: "/cuahang setup [kenh]", ex: "/cuahang setup #cua-hang" },
         { sub: "Kinh Tế & Cửa Hàng (Admin)", name: "/cuahang admin", alias: ",cuahang admin", role: "Admin", cls: "cb-adm", desc: "Thêm/xóa Role VIP, Danh Hiệu, chỉnh giá bán hoặc xoay mới ngay Cửa Hàng Daily.", usage: "/cuahang admin", ex: "/cuahang admin" },
         { sub: "Kinh Tế & Cửa Hàng (Admin)", name: "/setupdiemdanh", alias: ",setupdiemdanh", role: "Admin", cls: "cb-adm", desc: "Thiết lập kênh Điểm Danh nhận Xu và tích chuỗi Streak tự động mỗi ngày cho server.", usage: "/setupdiemdanh <#kenh>", ex: "/setupdiemdanh #diem-danh" },
         { sub: "Trợ Lý AI Linh (Admin)", name: "/ai setup", alias: "/ai kenh", role: "Admin", cls: "cb-adm", desc: "Mở bảng thiết lập Trợ Lý AI Linh (kênh chat riêng, chế độ trả lời, bộ nhớ, API).", usage: "/ai setup | /ai kenh <#kenh>", ex: "/ai setup" },
@@ -2798,12 +2867,15 @@
         const dispName = cleanFancyTxt(g.name || "Server");
         const initials = dispName.replace(/[^A-Za-z0-9À-ỹ ]/g, "").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase() || "SV";
         const ico = g.icon_url ? `<img src="${g.icon_url}" alt="">` : initials;
-        const b1Chip = `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:0.7rem;font-weight:700;${g.community_active ? "background:rgba(34,197,94,0.14);color:#86efac;border:1px solid rgba(34,197,94,0.35);" : "background:rgba(148,163,184,0.08);color:#64748b;border:1px solid rgba(148,163,184,0.2);"}">🤖 Bot 1${g.community_active ? "" : " (Thiếu)"}</span>`;
-        const b2Chip = `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:0.7rem;font-weight:700;${g.anti_active ? "background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35);" : "background:rgba(148,163,184,0.08);color:#64748b;border:1px solid rgba(148,163,184,0.2);"}">🛡️ Bot 2${g.anti_active ? "" : " (Thiếu)"}</span>`;
+        const mkChip = (ok, icon, lbl, bg, col, bd) => `<span style="display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:0.68rem;font-weight:700;${ok ? `background:${bg};color:${col};border:1px solid ${bd};` : "background:rgba(148,163,184,0.08);color:#64748b;border:1px solid rgba(148,163,184,0.2);"}">${icon} ${lbl}${ok ? "" : " (Thiếu)"}</span>`;
+        const b1Chip = mkChip(g.community_active, "🤖", "Bot 1", "rgba(34,197,94,0.14)", "#86efac", "rgba(34,197,94,0.35)");
+        const b2Chip = mkChip(g.anti_active || g.has_bot2, "🛡️", "Bot 2", "rgba(56,189,248,0.14)", "#7dd3fc", "rgba(56,189,248,0.35)");
+        const b3Chip = mkChip(g.has_bot3, "🎵", "Bot 3", "rgba(168,85,247,0.16)", "#d8b4fe", "rgba(168,85,247,0.38)");
+        const b4Chip = mkChip(g.has_bot4, "🏗️", "Bot 4", "rgba(245,158,11,0.16)", "#fcd34d", "rgba(245,158,11,0.38)");
         const statusHtml = g.active
-          ? `<div class="srv-st-active" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;">${b1Chip}${b2Chip}<span style="color:var(--muted);font-weight:600;">${g.member_count || 0} tv</span></div>`
+          ? `<div class="srv-st-active" style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:4px;">${b1Chip}${b2Chip}${b3Chip}${b4Chip}<span style="color:var(--muted);font-weight:600;">${g.member_count || 0} tv</span></div>`
           : `<div class="srv-st-none">Chưa cài Bot</div>`;
-        const editable = canEditGuildSecurity(g) || Boolean(g.web_allow_admin);
+        const editable = canEditGuildSecurity(g);
         const btnHtml = g.active
           ? `<button class="srv-btn-manage" onclick="selectServerAndOpen('${g.id}')">${editable ? "⚙️ Quản Lý Server" : "👁️ Xem Server (Chỉ xem)"}</button>`
           : `<button class="srv-btn-add" onclick="openInviteModal('${g.id}')">+ Thêm Vào Server</button>`;
@@ -3143,6 +3215,20 @@
             $("pillBot2").classList.toggle("off", !b2On);
             $("pillBot2Txt").textContent = b2On ? `Bot 2 • ${antiData.public.latency_ms ?? 0}ms` : "Bot 2: Offline";
           }
+          const bhAll = (data && data.bot_health) || {};
+          const nowSec = Date.now() / 1000;
+          const b3h = bhAll.bot3 || {};
+          const b3On = !!(b3h.online && (nowSec - Number(b3h.ts || 0)) < 150);
+          if ($("pillBot3")) {
+            $("pillBot3").classList.toggle("off", !b3On);
+            $("pillBot3Txt").textContent = b3On ? `Bot 3 • ${b3h.ping_ms ?? 0}ms` : "Bot 3: Offline";
+          }
+          const b4h = bhAll.bot4 || {};
+          const b4On = !!(b4h.online && (nowSec - Number(b4h.ts || 0)) < 150);
+          if ($("pillBot4")) {
+            $("pillBot4").classList.toggle("off", !b4On);
+            $("pillBot4Txt").textContent = b4On ? `Bot 4 • ${b4h.ping_ms ?? 0}ms` : "Bot 4: Offline";
+          }
         }
         if (session.user) renderDashboard();
       } catch (e) {
@@ -3167,8 +3253,10 @@
         const u = await uRes.json();
         const gs = gRes.ok ? await gRes.json() : [];
         const adminGids = new Set();
+        const memberGids = new Set();
         const adminGuilds = [];
         gs.forEach((g) => {
+          memberGids.add(String(g.id));
           const p = BigInt(g.permissions || 0);
           if (g.owner || (p & 8n) || (p & 32n)) {
             adminGids.add(String(g.id));
@@ -3183,7 +3271,7 @@
         const superIds = (stateData.public && stateData.public.super_admin_ids) || [];
         const isBotOwner = superIds.includes(String(u.id));
         const ava = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png` : "";
-        session = { oauthToken: token, user: { id: String(u.id), username: u.username, avatarUrl: ava, isBotOwner, adminGuildIds: adminGids, adminGuilds } };
+        session = { oauthToken: token, user: { id: String(u.id), username: u.username, avatarUrl: ava, isBotOwner, adminGuildIds: adminGids, memberGuildIds: memberGids, adminGuilds } };
         localStorage.setItem("dc_oauth_token", token);
         updateAuthBadges();
         return true;
@@ -3229,19 +3317,118 @@
       if (!silent) toast("Đã đăng xuất khỏi Dashboard.");
     }
 
-    function canEditGuildSecurity(g) {
+    function isGuildOwnerOrBotOwner(g) {
       if (!session.user || !g) return false;
       if (session.user.isBotOwner) return true;
-      if (String(g.owner_id || "") === session.user.id) return true;
-      const wlIds = g.whitelist_ids || [];
-      return wlIds.includes(session.user.id);
+      return String(g.owner_id || "") === String(session.user.id);
+    }
+
+    function canEditGuildSecurity(g) {
+      if (!session.user || !g) return false;
+      if (isGuildOwnerOrBotOwner(g)) return true;
+      const waMembers = g.web_admin_member_ids || [];
+      return waMembers.includes(String(session.user.id));
     }
 
     function getAccessibleGuilds() {
       const all = stateData.guilds || [];
       if (!session.user) return [];
       if (session.user.isBotOwner) return all;
-      return all.filter((g) => session.user.adminGuildIds.has(String(g.id)) || String(g.owner_id || "") === session.user.id);
+      const memSet = session.user.memberGuildIds || new Set();
+      return all.filter((g) =>
+        session.user.adminGuildIds.has(String(g.id)) ||
+        memSet.has(String(g.id)) ||
+        String(g.owner_id || "") === String(session.user.id) ||
+        (g.web_admin_member_ids || []).includes(String(session.user.id))
+      );
+    }
+
+    function applyReadOnlyLock(canInteract, isOwner) {
+      const root = $("dashView") || document.body;
+      root.classList.toggle("dash-readonly-active", !canInteract);
+      const container = document.querySelector(".dash-content");
+      if (container) {
+        container.querySelectorAll("button, input, select, textarea").forEach((el) => {
+          if (el.hasAttribute("data-allow-readonly")) return;
+          if (!canInteract) {
+            if (!el.disabled) {
+              el.disabled = true;
+              el.setAttribute("data-ro-locked", "1");
+            }
+            el.classList.add("ro-locked-el");
+          } else {
+            if (el.getAttribute("data-ro-locked") === "1") {
+              el.disabled = false;
+              el.removeAttribute("data-ro-locked");
+            }
+            el.classList.remove("ro-locked-el");
+          }
+        });
+      }
+      const waWrap = $("webAdminControlsWrap");
+      const waNotice = $("webAdminOwnerNotice");
+      if (waNotice) waNotice.classList.toggle("hidden", isOwner);
+      if (waWrap) {
+        waWrap.classList.toggle("owner-only-locked", !isOwner);
+        waWrap.querySelectorAll("button, input, select, textarea").forEach((el) => {
+          if (!isOwner) {
+            el.disabled = true;
+            el.setAttribute("data-owner-locked", "1");
+          } else if (el.getAttribute("data-owner-locked") === "1") {
+            el.disabled = false;
+            el.removeAttribute("data-owner-locked");
+          }
+        });
+      }
+    }
+
+    function renderWebAdminTab(g) {
+      if (!g) return;
+      const isOwner = isGuildOwnerOrBotOwner(g);
+      const rSel = $("waRoleSelect");
+      if (rSel) {
+        const roles = g.roles || [];
+        rSel.innerHTML = `<option value="">-- Chọn Role trên Server --</option>` +
+          roles.map((r) => `<option value="${r.id}">@${cleanFancyTxt(r.name)}</option>`).join("");
+      }
+      const uBody = $("waUsersTbody");
+      if (uBody) {
+        const users = g.web_admin_users || [];
+        uBody.innerHTML = users.map((u) => `
+          <tr>
+            <td><strong>${cleanFancyTxt(u.name || "User")}</strong></td>
+            <td style="font-family:'JetBrains Mono',monospace;">${u.id}</td>
+            <td style="text-align:right;"><button class="btn btn-red" style="padding:4px 10px;font-size:0.78rem;" onclick="execCmd('web_admin_remove_user', true, { user_id: '${u.id}' })">🗑️ Thu hồi</button></td>
+          </tr>
+        `).join("") || `<tr><td colspan="3" style="color:var(--muted);">Chưa có User ID nào. (Chủ Server luôn có toàn quyền)</td></tr>`;
+      }
+      const rBody = $("waRolesTbody");
+      if (rBody) {
+        const wRoles = g.web_admin_roles || [];
+        rBody.innerHTML = wRoles.map((r) => `
+          <tr>
+            <td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${r.color || '#facc15'};margin-right:6px;"></span><strong>@${cleanFancyTxt(r.name)}</strong></td>
+            <td style="font-family:'JetBrains Mono',monospace;">${r.id}</td>
+            <td style="text-align:right;"><button class="btn btn-red" style="padding:4px 10px;font-size:0.78rem;" onclick="execCmd('web_admin_remove_role', true, { role_id: '${r.id}' })">🗑️ Thu hồi</button></td>
+          </tr>
+        `).join("") || `<tr><td colspan="3" style="color:var(--muted);">Chưa có Role nào được cấp quyền.</td></tr>`;
+      }
+      applyReadOnlyLock(canEditGuildSecurity(g), isOwner);
+    }
+
+    function addWebAdminUser() {
+      const inp = $("waUserIdInput");
+      const uid = (inp ? inp.value : "").trim();
+      if (!/^\d{15,22}$/.test(uid)) return toast("User ID phải là dãy số 15–22 chữ số!", true);
+      execCmd("web_admin_add_user", true, { user_id: uid });
+      if (inp) inp.value = "";
+    }
+
+    function addWebAdminRole() {
+      const sel = $("waRoleSelect");
+      const rid = (sel ? sel.value : "").trim();
+      if (!rid) return toast("Hãy chọn một Role trước!", true);
+      execCmd("web_admin_add_role", true, { role_id: rid });
     }
 
     function fillChannelSelect(selectId, channels, selectedId = "", includeOff = false) {
@@ -3263,13 +3450,22 @@
       if (!$("serverSelectView").classList.contains("hidden")) renderServerGrid();
       if (session.user && session.user.isBotOwner) renderOwnerLiveMonitor();
 
+      const fmtCompactXu = (n) => {
+        const v = Number(n || 0);
+        if (!isFinite(v)) return "0 Xu";
+        const units = [[1e63,"Vg"],[1e60,"Nod"],[1e45,"Qad"],[1e39,"Dd"],[1e36,"Ud"],[1e33,"Dc"],[1e30,"No"],[1e27,"Oc"],[1e24,"Sp"],[1e21,"Sx"],[1e18,"Qi"],[1e15,"Qa"],[1e12,"k Tỷ"],[1e9,"Tỷ"],[1e6,"Tr"]];
+        for (const [th, suf] of units) {
+          if (Math.abs(v) >= th) return `${(v / th).toFixed(2).replace(/\.00$/, "")} ${suf} Xu`;
+        }
+        return `${Math.round(v).toLocaleString("vi-VN")} Xu`;
+      };
       const tw = stateData.top_wallets || [];
       $("topWalletsTbody").innerHTML = tw.map((w, i) => `
         <tr>
           <td><strong>#${i + 1}</strong></td>
-          <td><strong>${w.name}</strong></td>
+          <td><strong>${cleanFancyTxt(w.name || ("User " + String(w.id || "").slice(-4)))}</strong></td>
           <td style="font-family:'JetBrains Mono',monospace;">${w.id}</td>
-          <td style="color:var(--gold);font-weight:700;">${Number(w.balance).toLocaleString("vi-VN")} đ</td>
+          <td style="color:var(--gold);font-weight:700;">${fmtCompactXu(w.balance)}</td>
         </tr>
       `).join("") || `<tr><td colspan="4" style="color:var(--muted);">Chưa có dữ liệu Top Đại Gia.</td></tr>`;
 
@@ -3518,22 +3714,33 @@
       $("fbWcReward").value = g.wordchain_reward_xu || 100000;
       $("fbVideoState").textContent = g.video_embed_enabled ? "🟢 Đang BẬT" : "⚫ Đang TẮT";
       $("fbBotNick").value = g.bot_nickname || "";
+      renderWebAdminTab(g);
     }
 
     function switchTab(tab, btn) {
       document.querySelectorAll(".side-item").forEach((b) => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      ["overview", "antinuke", "backup", "community", "fullbot", "ai", "welcome", "settings", "moderation", "messages", "leaderboard", "docs", "owner-live", "owner"].forEach((t) => {
+      ["overview", "antinuke", "backup", "community", "fullbot", "ai", "welcome", "settings", "web-admin", "moderation", "messages", "leaderboard", "docs", "owner-live", "owner"].forEach((t) => {
         const el = $(`tab-${t}`);
         if (el) el.classList.toggle("hidden", t !== tab);
       });
       if (btn) $("bcTab").textContent = btn.textContent.replace("👑", "").trim();
       if (tab === "owner-live") renderOwnerLiveMonitor();
+      const gCur = (stateData.guilds || []).find((x) => x.id === $("guildSelect").value);
+      if (gCur) applyReadOnlyLock(canEditGuildSecurity(gCur), isGuildOwnerOrBotOwner(gCur));
     }
 
     async function execCmd(action, needsGuild, extra = {}) {
       const gid = $("guildSelect").value;
       if (needsGuild && !gid) return toast("Vui lòng chọn Server trước!", true);
+      if (needsGuild && gid) {
+        const gObj = (stateData.guilds || []).find((x) => x.id === gid);
+        if (action.startsWith("web_admin_")) {
+          if (!isGuildOwnerOrBotOwner(gObj)) return toast("🔒 Chỉ Chủ Server mới được quản lý danh sách Admin Web!", true);
+        } else if (!canEditGuildSecurity(gObj)) {
+          return toast("🔒 Chế độ Chỉ Xem: Bạn chưa được Chủ Server cấp quyền Admin Web (ID hoặc Role)!", true);
+        }
+      }
       const activeBtn = document.activeElement && document.activeElement.tagName === "BUTTON" ? document.activeElement : null;
       const prevTxt = activeBtn ? activeBtn.textContent : "";
       if (activeBtn) { activeBtn.disabled = true; activeBtn.style.opacity = "0.65"; }
@@ -3897,6 +4104,11 @@
       if (data && data.ok) await ownerLoadWallets();
     }
 
+        async function toggleOffModule(modKey) {
+      const curMods = (stateData.public && stateData.public.bot_off_modules) || {};
+      const nextOff = !Boolean(curMods[modKey]);
+      await execCmd("offbot_module", false, { module: modKey, off: nextOff });
+    }
     async function ownerSeasonReset() {
       if (!confirm("Chốt Mùa Giải ngay? Hệ thống sẽ trừ 60% số dư ví (giữ lại 40%) và trao danh hiệu cho Top 3 Đại Gia, Top 3 Chat, Top 3 Cặp Đôi!")) return;
       await execCmd("owner_season_reset", false, {});
