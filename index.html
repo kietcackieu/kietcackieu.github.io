@@ -551,6 +551,324 @@
     @media (max-width: 1024px) { .eco4-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .eco4-grid { grid-template-columns: 1fr; } }
 
+  
+    /* ==================== VIP PRO SOLARE x OMNIROUTE POLISH ==================== */
+    :root {
+      --bg: #070709;
+      --bg-panel: #0b0c10;
+      --bg-card: #111218;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(250, 204, 21, 0.34);
+    }
+    .pill-nav {
+      background: rgba(11, 12, 16, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    /* Bot 1 VIP Flagship Hero Card spanning full width */
+    .bot1-flagship {
+      position: relative;
+      margin-top: 24px;
+      margin-bottom: 18px;
+      padding: 26px 28px;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse 65% 80% at 92% 10%, rgba(250, 204, 21, 0.16), transparent 65%),
+        radial-gradient(ellipse 45% 60% at 6% 90%, rgba(59, 130, 246, 0.10), transparent 65%),
+        linear-gradient(180deg, rgba(22, 24, 33, 0.94) 0%, rgba(13, 14, 19, 0.98) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      box-shadow: 0 24px 60px -24px rgba(250, 204, 21, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+    }
+    .bot1-flagship::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(250, 204, 21, 0.45), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+    .bot1-flagship:hover::after { opacity: 1; }
+    .bot1-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .bot1-crown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      color: #fde047;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .bot1-verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.36);
+      color: #93c5fd;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .bot1-guild-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.34);
+      color: #86efac;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .bot1-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: #fff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bot1-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+    .bot1-chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #e4e4e7;
+    }
+    .bot1-right-box {
+      background: rgba(9, 10, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bot1-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .bot1-mini-stat {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .bot1-mini-stat strong {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .bot1-mini-stat span {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .eco4-grid.eco3-row {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 0;
+    }
+    @media (max-width: 960px) {
+      .bot1-flagship { grid-template-columns: 1fr; padding: 20px; }
+      .eco4-grid.eco3-row { grid-template-columns: 1fr; }
+    }
+
+    /* Hairline specular polish & Gold spotlight sheen */
+    .eco4-card, .showcase-card, .step-card, .faq-item, .cmd-card, .dash-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(20, 22, 29, 0.88) 0%, rgba(14, 15, 20, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 30px -18px rgba(0, 0, 0, 0.65);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+    }
+    .eco4-card::after, .showcase-card::after, .step-card::after, .cmd-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(250, 204, 21, 0.34), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+    .eco4-card:hover, .showcase-card:hover, .step-card:hover, .cmd-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(250, 204, 21, 0.30);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 42px -18px rgba(0, 0, 0, 0.78);
+    }
+    .eco4-card:hover::after, .showcase-card:hover::after, .step-card:hover::after, .cmd-card:hover::after {
+      opacity: 1;
+    }
+    .dc-msg-wrap {
+      box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* OmniRoute Ctrl+K Palette */
+    .omni-kbd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .omni-kbd-btn:hover {
+      color: var(--text);
+      border-color: rgba(250, 204, 21, 0.35);
+      background: rgba(250, 204, 21, 0.07);
+    }
+    .omni-kbd-btn kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--gold);
+    }
+    .omni-palette-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(5, 5, 8, 0.76);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 11vh 16px 24px;
+    }
+    .omni-palette-box {
+      width: 100%;
+      max-width: 580px;
+      background: #101116;
+      border: 1px solid rgba(250, 204, 21, 0.24);
+      border-radius: 18px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+    .omni-palette-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .omni-palette-head input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .omni-palette-list {
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .omni-palette-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.14s ease;
+    }
+    .omni-palette-item:hover {
+      background: rgba(250, 204, 21, 0.09);
+      border-color: rgba(250, 204, 21, 0.24);
+    }
+    .omni-palette-sec {
+      padding: 6px 10px 2px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Welcome & Boost Art Neon Simulator Pane */
+    .sim-boost-card {
+      border-radius: 14px;
+      padding: 18px 16px;
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+    }
+    .sim-boost-ring {
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.32);
+    }
+    @media (max-width: 720px) {
+      .omni-kbd-btn { display: none; }
+    }
+
   </style>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <style id="saas-pro-max-css">
@@ -763,6 +1081,7 @@
           <a href="#" onclick="openDashboard(event)">Dashboard</a>
         </nav>
         <div class="nav-right">
+          <button class="omni-kbd-btn" onclick="openOmniPalette()" title="Tìm nhanh lệnh & điều hướng (Ctrl+K)"><span>🔍 Tìm nhanh</span><kbd>Ctrl K</kbd></button>
           <div class="status-dot-pill">
             <span class="dot off" id="homeStatusDot"></span>
             <span id="homeStatusTxt">Đang kiểm tra...</span>
@@ -785,7 +1104,7 @@
     <main class="container" id="homeMainContent">
       <section class="hero">
         <div>
-          <div class="eyebrow">⚡ Hệ Sinh Thái 4 Bot: Cộng Đồng ✓ • Anti-Nuke • Music 24/7 • AI Auto-Setup</div>
+          <div class="eyebrow">👑 Bot Thừa Giờ ✓ (Đã vô 100+ máy chủ) • Anti-Nuke • Music 24/7 • AI Auto-Setup</div>
           <h1>Hệ sinh thái 4 Bot <span>toàn diện nhất</span> cho Server Discord</h1>
           <p>
             4 Bot chuyên biệt chạy độc lập siêu mượt: <strong>Bot Thừa Giờ ✓</strong> (AI Linh, Ticket, Kinh Tế, Minigames),
@@ -805,7 +1124,7 @@
             <span>⚡ Gateway Audit Log &lt;1ms</span>
           </div>
           <div class="hero-stats">
-            <div class="h-stat"><strong id="hGuilds">10+</strong><span>Máy chủ bảo vệ</span></div>
+            <div class="h-stat"><strong id="hGuilds">100+</strong><span>Đã vô máy chủ</span></div>
             <div class="h-stat"><strong id="hMembers">1,000+</strong><span>Thành viên</span></div>
             <div class="h-stat"><strong id="hPing">-- ms</strong><span>Độ trễ hệ thống</span></div>
           </div>
@@ -826,6 +1145,7 @@
             <button class="sim-mode-pill active" onclick="switchSimMode('antinuke', this)">🛡️ /antinuke</button>
             <button class="sim-mode-pill" onclick="switchSimMode('pro5', this)">✨ /pro5 VFX</button>
             <button class="sim-mode-pill" onclick="switchSimMode('cuahang', this)">🛒 /cuahang Daily</button>
+            <button class="sim-mode-pill" onclick="switchSimMode('boost', this)">💎 /welcome Boost</button>
           </div>
 
           <div class="dc-v2-container" id="simContainer">
@@ -900,6 +1220,23 @@
             </div>
           </div>
 
+          <div class="dc-v2-container hidden" id="simPaneBoost" style="border-left-color:#e879f9;">
+            <div class="sim-boost-card" id="simBoostBox" style="background:radial-gradient(circle at 50% 0%, rgba(250,204,21,0.22), transparent 62%), linear-gradient(160deg,#111019 0%,#1a1426 100%);border-color:rgba(250,204,21,0.42);">
+              <span style="font-size:0.66rem;font-weight:800;letter-spacing:0.08em;padding:3px 11px;border-radius:999px;background:rgba(250,204,21,0.14);border:1px solid rgba(250,204,21,0.38);color:#fde047;" id="simBoostBadge">BOT 1 • WELCOME &amp; BOOST ART NEON STUDIO</span>
+              <div class="sim-boost-ring" id="simBoostRing" style="background:linear-gradient(135deg,#facc15,#f97316);">
+                <div style="width:100%;height:100%;border-radius:999px;background:#141220;display:flex;align-items:center;justify-content:center;">💎</div>
+              </div>
+              <div style="font-size:1rem;font-weight:900;color:#fff;">VIP SERVER BOOSTER</div>
+              <div style="font-size:0.78rem;color:#d4d4d8;max-width:340px;line-height:1.45;">
+                Hoan hô <strong style="color:#fde047;">@Kaisu</strong> đã nâng cấp <strong>Hội Người Thừa Giờ</strong> lên tầm cao mới! Tự tách màu chủ đạo từ Avatar &amp; hỗ trợ nền AI OmniRoute.
+              </div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px;">
+                <button class="dc-btn dc-b-blue" onclick="cycleBoostTheme()">🎨 Đổi màu Neon</button>
+                <button class="dc-btn dc-b-green" onclick="simSendBoostTest()">🚀 Gửi thử vào kênh</button>
+              </div>
+            </div>
+          </div>
+
           <div class="dc-v2-container hidden" id="simPaneShop" style="border-left-color:#facc15;">
             <div class="png-sim">
               <div class="png-top-accent" style="background:linear-gradient(90deg,#facc15,#f97316,#ec4899);"></div>
@@ -954,27 +1291,46 @@
         <h2>4 Bot chạy độc lập — Tối ưu hiệu năng &amp; không bao giờ nghẽn</h2>
         <p class="sec-sub">Mỗi bot đảm nhiệm một vai trò riêng biệt nhưng đồng bộ mượt mà trên cùng một nền tảng Web Dashboard.</p>
 
-        <div class="eco4-grid">
-          <div class="eco4-card" style="border-color:rgba(250,204,21,0.32);">
-            <div>
-              <div class="eco4-top">
-                <div class="eco4-ico" style="background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.35);">🤖</div>
-                <span class="eco4-pill" style="background:rgba(59,130,246,0.18);color:#93c5fd;">BOT 1 • ✓ VERIFIED</span>
-              </div>
-              <div class="eco4-name">Bot Thừa Giờ</div>
-              <p class="eco4-desc">Cộng đồng toàn diện: Trợ lý AI Linh, Ticket có kênh lưu riêng, Welcome, Kinh tế, /pro5 VFX 133 mẫu, Minigames &amp; Giveaway.</p>
+        <div class="bot1-flagship">
+          <div>
+            <div class="bot1-badges">
+              <span class="bot1-crown-pill">👑 BOT CHỦ LỰC #1 • v95</span>
+              <span class="bot1-verified-pill">✓ VERIFIED DISCORD BOT</span>
+              <span class="bot1-guild-pill">● ĐÃ VÔ 100+ MÁY CHỦ</span>
             </div>
-            <div class="eco4-foot">
-              <span style="font-size:0.74rem;color:var(--muted);">80+ Server</span>
-              <a href="https://discord.com/oauth2/authorize?client_id=1546795479600341022&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-gold" style="padding:7px 12px;font-size:0.78rem;">Mời Bot 1 ↗</a>
+            <div class="bot1-title">
+              <span>🤖 Bot Thừa Giờ</span>
+            </div>
+            <p class="eco4-desc" style="font-size:0.9rem;max-width:580px;">
+              Trái tim của cả hệ sinh thái: tích hợp <strong>Trợ Lý AI Linh</strong> thực thi lệnh tiếng Việt, <strong>Welcome &amp; Boost Art Neon Studio</strong> tự tách màu theo Avatar, <strong>133+ mẫu /pro5 VFX</strong>, Kinh tế – Chứng khoán PNG, Tài Xỉu / Bầu Cua, Ticket riêng và Hồ sơ Hôn nhân <code>/capdoi</code> kèm <code>/connuoi</code>.
+            </p>
+            <div class="bot1-chips">
+              <span class="bot1-chip">🌸 Trợ Lý AI Linh</span>
+              <span class="bot1-chip">💎 Boost Art Neon</span>
+              <span class="bot1-chip">✨ 133+ mẫu /pro5</span>
+              <span class="bot1-chip">📈 Chứng Khoán PNG</span>
+              <span class="bot1-chip">🎲 Tài Xỉu &amp; Bầu Cua</span>
+              <span class="bot1-chip">💍 /capdoi &amp; /connuoi</span>
             </div>
           </div>
 
+          <div class="bot1-right-box">
+            <div class="bot1-stat-row">
+              <div class="bot1-mini-stat"><strong>100+</strong><span>Đã vô máy chủ</span></div>
+              <div class="bot1-mini-stat"><strong>88+</strong><span>Lệnh Slash</span></div>
+              <div class="bot1-mini-stat"><strong style="color:#4ade80;">24/7</strong><span>OmniRoute AI</span></div>
+            </div>
+            <a href="https://discord.com/oauth2/authorize?client_id=1546795479600341022&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-gold" style="width:100%;justify-content:center;padding:11px 16px;font-size:0.86rem;">➕ Mời Bot Thừa Giờ (Bot 1) Ngay ↗</a>
+            <button class="btn btn-dark" onclick="showCommandsPage(event)" style="width:100%;justify-content:center;padding:9px 14px;font-size:0.8rem;">📖 Xem trọn bộ 88+ lệnh Bot 1</button>
+          </div>
+        </div>
+
+        <div class="eco4-grid eco3-row">
           <div class="eco4-card" style="border-color:rgba(34,197,94,0.32);">
             <div>
               <div class="eco4-top">
                 <div class="eco4-ico" style="background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.35);">🛡️</div>
-                <span class="eco4-pill" style="background:rgba(34,197,94,0.16);color:#86efac;">BOT 2 • &lt;1MS</span>
+                <span class="eco4-pill" style="background:rgba(34,197,94,0.16);color:#86efac;">BOT 2 • v14 &lt;1MS</span>
               </div>
               <div class="eco4-name">Antinuke Thừa Giờ</div>
               <p class="eco4-desc">20 lớp bảo vệ Anti-Nuke thời gian thực, Whitelist Role miễn trừ, Smart Backup &amp; tự khôi phục kênh/role sạch tức thì.</p>
@@ -989,10 +1345,10 @@
             <div>
               <div class="eco4-top">
                 <div class="eco4-ico" style="background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">🎵</div>
-                <span class="eco4-pill" style="background:rgba(56,189,248,0.16);color:#7dd3fc;">BOT 3 • MUSIC</span>
+                <span class="eco4-pill" style="background:rgba(56,189,248,0.16);color:#7dd3fc;">BOT 3 • MUSIC v13</span>
               </div>
               <div class="eco4-name">KAISU MUSIC</div>
-              <p class="eco4-desc">Bot nhạc tách riêng siêu mượt (hỗ trợ E2EE DAVE), 10 hiệu ứng Studio, Radio 24/7 chống lặp bài &amp; Watchdog tự nối lại.</p>
+              <p class="eco4-desc">Bot nhạc tách riêng siêu mượt: YouTube Deno + EJS, lọc sai bài thông minh, 10 hiệu ứng Studio &amp; Radio 24/7 chống lặp bài.</p>
             </div>
             <div class="eco4-foot">
               <span style="font-size:0.74rem;color:var(--muted);">Radio 24/7</span>
@@ -1004,13 +1360,13 @@
             <div>
               <div class="eco4-top">
                 <div class="eco4-ico" style="background:rgba(168,85,247,0.14);border-color:rgba(168,85,247,0.4);">🏗️</div>
-                <span class="eco4-pill" style="background:rgba(168,85,247,0.18);color:#d8b4fe;">BOT 4 • AI SETUP</span>
+                <span class="eco4-pill" style="background:rgba(168,85,247,0.18);color:#d8b4fe;">BOT 4 • AI SETUP v14</span>
               </div>
               <div class="eco4-name">Auto Setup Thừa Giờ</div>
-              <p class="eco4-desc">Dựng trọn bộ 24–48 kênh &amp; 10–19 Role chuẩn Aesthetic Việt Nam trong 30 giây bằng AI, có 5 mẫu sẵn &amp; nút Hoàn tác 1 chạm.</p>
+              <p class="eco4-desc">Dựng trọn bộ 24–48 kênh &amp; Role chuẩn Aesthetic Việt Nam trong 30 giây với 8 Preset sẵn, Live Re-Skin, /reskin_server &amp; Hoàn tác 1 chạm.</p>
             </div>
             <div class="eco4-foot">
-              <span style="font-size:0.74rem;color:var(--muted);">AI v5 Pro</span>
+              <span style="font-size:0.74rem;color:var(--muted);">8 Preset • Undo</span>
               <a href="https://discord.com/oauth2/authorize?client_id=1564973630822289448&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn" style="padding:7px 12px;font-size:0.78rem;background:rgba(168,85,247,0.18);border:1px solid rgba(168,85,247,0.5);color:#d8b4fe;">Mời Bot 4 ↗</a>
             </div>
           </div>
@@ -2506,6 +2862,9 @@
 
     const COMMANDS_DB = {
       member: [
+        { sub: "Welcome & Boost Studio (Bot 1)", name: "/booster_card", alias: "/welcome (Tab Boost)", role: "Bot 1 v95", cls: "cb-mem", desc: "Xuất thẻ VIP Server Booster Art Neon tách màu tự động theo Avatar (hỗ trợ nền AI OmniRoute).", usage: "/booster_card", ex: "/booster_card" },
+        { sub: "Gia Đình & Cặp Đôi (Bot 1)", name: "/connuoi nhan", alias: "/connuoi danhsach / bo", role: "Bot 1 v95", cls: "cb-mem", desc: "Nhận thành viên làm con nuôi (tối đa 5 bé/gia đình), tự đồng bộ vợ chồng trên thẻ Obsidian Glass trong /capdoi.", usage: "/connuoi nhan <member>", ex: "/connuoi nhan @BeGau" },
+        { sub: "Gia Đình & Cặp Đôi (Bot 1)", name: "/capdoi", alias: ",capdoi", role: "Bot 1 v95", cls: "cb-mem", desc: "Hồ sơ hôn nhân thẻ Obsidian Glass 2026 kèm Cây Gia Đình và nút Con Nuôi trực tiếp.", usage: "/capdoi", ex: "/capdoi" },
         { sub: "Âm Nhạc 24/7 (Bot 3 - KAISU MUSIC)", name: "/play", alias: ",play / ,p / /chonbai", role: "Bot 3 Music", cls: "cb-mem", desc: "Phát nhạc đa nền tảng (YouTube/Spotify/SoundCloud/TikTok...) với Studio Deck, 10 hiệu ứng & Radio 24/7 không lặp bài.", usage: "/play <tên_bài_hoặc_link>", ex: "/play Nơi Này Có Anh" },
         { sub: "Âm Nhạc 24/7 (Bot 3 - KAISU MUSIC)", name: "/join", alias: ",join / /leave / /testaudio", role: "Bot 3 Music", cls: "cb-mem", desc: "Gọi KAISU MUSIC vào/ra phòng Voice hoặc phát tiếng bíp kiểm tra âm thanh (/testaudio).", usage: "/join", ex: "/join" },
 
@@ -3050,7 +3409,26 @@
       $("simContainer").classList.toggle("hidden", mode !== "antinuke");
       $("simPanePro5").classList.toggle("hidden", mode !== "pro5");
       $("simPaneShop").classList.toggle("hidden", mode !== "cuahang");
-      $("simCmdLabel").textContent = mode === "antinuke" ? "/antinuke" : (mode === "pro5" ? "/pro5" : "/cuahang");
+      if ($("simPaneBoost")) $("simPaneBoost").classList.toggle("hidden", mode !== "boost");
+      $("simCmdLabel").textContent = mode === "antinuke" ? "/antinuke" : (mode === "pro5" ? "/pro5" : (mode === "boost" ? "/welcome" : "/cuahang"));
+    }
+    let boostThemeIdx = 0;
+    const BOOST_THEMES = [
+      { bg: "radial-gradient(circle at 50% 0%, rgba(250,204,21,0.22), transparent 62%), linear-gradient(160deg,#111019 0%,#1a1426 100%)", border: "rgba(250,204,21,0.45)", ring: "linear-gradient(135deg,#facc15,#f97316)", name: "Gold Neon" },
+      { bg: "radial-gradient(circle at 50% 0%, rgba(192,132,252,0.24), transparent 62%), linear-gradient(160deg,#110f1d 0%,#1d122e 100%)", border: "rgba(192,132,252,0.45)", ring: "linear-gradient(135deg,#c084fc,#ec4899)", name: "Cyber Violet" },
+      { bg: "radial-gradient(circle at 50% 0%, rgba(56,189,248,0.24), transparent 62%), linear-gradient(160deg,#0d141f 0%,#121c2d 100%)", border: "rgba(56,189,248,0.45)", ring: "linear-gradient(135deg,#38bdf8,#6366f1)", name: "Ocean Cyan" }
+    ];
+    function cycleBoostTheme() {
+      boostThemeIdx = (boostThemeIdx + 1) % BOOST_THEMES.length;
+      const t = BOOST_THEMES[boostThemeIdx];
+      const box = $("simBoostBox");
+      const ring = $("simBoostRing");
+      if (box) { box.style.background = t.bg; box.style.borderColor = t.border; }
+      if (ring) { ring.style.background = t.ring; }
+      if (typeof showToast === "function") showToast("🎨 Đã đổi theme thẻ Boost sang: " + t.name, "ok");
+    }
+    function simSendBoostTest() {
+      if (typeof showToast === "function") showToast("🚀 Đã gửi thử thẻ VIP Server Booster vào #boost!", "ok");
     }
 
     function toggleMobileMenu(force) {
@@ -3118,12 +3496,14 @@
         const asList = (v) => Array.isArray(v) ? v : (v && typeof v === "object" ? Object.values(v) : []);
         const normId = (v) => String(v ?? "").trim();
         const bust = Date.now();
-        const [r1, r2] = await Promise.allSettled([
+        const [r1, r2, r3] = await Promise.allSettled([
           fetch(`${FIREBASE_BASE}/web_bridge/state.json?t=${bust}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : null),
           fetch(`${FIREBASE_BASE}/web_bridge_anti/state.json?t=${bust}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : null),
+          fetch(`${FIREBASE_BASE}/bot_health.json?t=${bust}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : null),
         ]);
         const data = (r1.status === "fulfilled" && r1.value) ? r1.value : null;
         const antiData = (r2.status === "fulfilled" && r2.value) ? r2.value : null;
+        const directHealth = (r3.status === "fulfilled" && r3.value && typeof r3.value === "object") ? r3.value : {};
         const b1GuildsList = asList(data && data.guilds).filter((g) => g && g.id != null);
         const b2GuildsList = asList(antiData && antiData.guilds).filter((g) => g && g.id != null);
         if ((data && data.public) || (antiData && antiData.public) || b1GuildsList.length || b2GuildsList.length) {
@@ -3194,7 +3574,7 @@
             $("tryBotAva").innerHTML = `<img src="${p.avatar_url}" alt="">`;
           }
           if (p.invite_url) $("modalInviteLink").href = p.invite_url;
-          $("hGuilds").textContent = p.guilds_display || p.guilds_real || "10+";
+          $("hGuilds").textContent = p.guilds_display || p.guilds_real || "100+";
           const calcMembers = p.total_members || ((data && data.guilds) || []).reduce((acc, g) => acc + (Number(g.member_count) || 0), 0);
           $("hMembers").textContent = calcMembers.toLocaleString("vi-VN") + "+";
           $("hPing").textContent = p.latency_ms != null ? `${p.latency_ms} ms` : "-- ms";
@@ -3215,16 +3595,28 @@
             $("pillBot2").classList.toggle("off", !b2On);
             $("pillBot2Txt").textContent = b2On ? `Bot 2 • ${antiData.public.latency_ms ?? 0}ms` : "Bot 2: Offline";
           }
-          const bhAll = (data && data.bot_health) || {};
-          const nowSec = Date.now() / 1000;
+          const bhAll = { ...((data && data.bot_health) || {}), ...(directHealth || {}) };
+          const refCandidates = [
+            Number((bhAll.bot1 && bhAll.bot1.ts) || 0),
+            Number((bhAll.bot2 && bhAll.bot2.ts) || 0),
+            Number((data && data.public && data.public.updated_at) || 0),
+          ].filter((t) => t > 1e9);
+          const refNowSec = refCandidates.length ? Math.max(...refCandidates) : (Date.now() / 1000);
+          const isBotFresh = (bh) => {
+            if (!bh || typeof bh !== "object") return false;
+            if (bh.online === false) return false;
+            const ts = Number(bh.ts || 0);
+            if (!ts) return false;
+            return Math.abs(refNowSec - ts) < 180;
+          };
           const b3h = bhAll.bot3 || {};
-          const b3On = !!(b3h.online && (nowSec - Number(b3h.ts || 0)) < 150);
+          const b3On = isBotFresh(b3h);
           if ($("pillBot3")) {
             $("pillBot3").classList.toggle("off", !b3On);
             $("pillBot3Txt").textContent = b3On ? `Bot 3 • ${b3h.ping_ms ?? 0}ms` : "Bot 3: Offline";
           }
           const b4h = bhAll.bot4 || {};
-          const b4On = !!(b4h.online && (nowSec - Number(b4h.ts || 0)) < 150);
+          const b4On = isBotFresh(b4h);
           if ($("pillBot4")) {
             $("pillBot4").classList.toggle("off", !b4On);
             $("pillBot4Txt").textContent = b4On ? `Bot 4 • ${b4h.ping_ms ?? 0}ms` : "Bot 4: Offline";
@@ -4280,6 +4672,93 @@
           return false;
         }
       }, true);
+    })();
+  </script>
+
+
+  <!-- OMNIROUTE CTRL+K QUICK PALETTE -->
+  <div id="omniPaletteModal" class="omni-palette-backdrop hidden" onclick="if(event.target===this) closeOmniPalette()">
+    <div class="omni-palette-box">
+      <div class="omni-palette-head">
+        <span style="color:var(--gold);font-size:1rem;">🔍</span>
+        <input id="omniPaletteInput" type="text" placeholder="Tìm nhanh lệnh (/welcome, /play, /antinuke...) hoặc mở trang..." oninput="renderOmniPalette(this.value)" />
+        <button class="omni-kbd-btn" style="height:26px;padding:0 8px;display:inline-flex;" onclick="closeOmniPalette()">ESC</button>
+      </div>
+      <div id="omniPaletteList" class="omni-palette-list"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      document.addEventListener("mousemove", function(e) {
+        document.querySelectorAll(".bot1-flagship, .eco4-card, .showcase-card, .step-card, .cmd-card").forEach(function(el) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          el.style.setProperty("--my", (e.clientY - r.top) + "px");
+        });
+      }, { passive: true });
+
+      window.openOmniPalette = function() {
+        var m = document.getElementById("omniPaletteModal");
+        if (!m) return;
+        m.classList.remove("hidden");
+        var inp = document.getElementById("omniPaletteInput");
+        if (inp) { inp.value = ""; setTimeout(function() { inp.focus(); }, 30); }
+        window.renderOmniPalette("");
+      };
+      window.closeOmniPalette = function() {
+        var m = document.getElementById("omniPaletteModal");
+        if (m) m.classList.add("hidden");
+      };
+      window.renderOmniPalette = function(q) {
+        var box = document.getElementById("omniPaletteList");
+        if (!box) return;
+        var term = (q || "").trim().toLowerCase();
+        var html = '<div class="omni-palette-sec">Điều hướng nhanh</div>' +
+          '<button class="omni-palette-item" onclick="closeOmniPalette();showHome(event)"><span>🏠 Trang Chủ</span><span style="font-size:0.72rem;color:var(--muted);">Home</span></button>' +
+          '<button class="omni-palette-item" onclick="closeOmniPalette();showCommandsPage(event)"><span>📖 Danh Sách Lệnh</span><span style="font-size:0.72rem;color:var(--muted);">Commands</span></button>' +
+          '<button class="omni-palette-item" onclick="closeOmniPalette();openDashboard(event)"><span>🎛️ Mở Web Dashboard</span><span style="font-size:0.72rem;color:var(--gold);">OAuth2</span></button>' +
+          '<button class="omni-palette-item" onclick="closeOmniPalette();openInviteModal()"><span>➕ Mời 4 Bot Vào Server</span><span style="font-size:0.72rem;color:var(--muted);">Invite</span></button>';
+        if (typeof COMMANDS_DB !== "undefined") {
+          var all = [].concat(COMMANDS_DB.member || [], COMMANDS_DB.admin || []);
+          var hits = all.filter(function(c) {
+            return !term || (c.name || "").toLowerCase().includes(term) || (c.desc || "").toLowerCase().includes(term) || (c.sub || "").toLowerCase().includes(term);
+          }).slice(0, 8);
+          if (hits.length) {
+            html += '<div class="omni-palette-sec">Lệnh Bot (nhấn để copy)</div>';
+            html += hits.map(function(c) {
+              var n = String(c.name || "").replace(/"/g, "&quot;");
+              var d = String(c.desc || "").replace(/</g, "&lt;");
+              return '<button class="omni-palette-item" data-ocmd="' + n + '" onclick="copyOmniCmd(this.dataset.ocmd)">' +
+                '<div style="min-width:0;"><div style="font-family:JetBrains Mono,monospace;font-size:0.82rem;font-weight:700;color:var(--gold);">' + n + '</div>' +
+                '<div style="font-size:0.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:410px;">' + d + '</div></div>' +
+                '<span style="font-size:0.68rem;color:var(--muted);flex-shrink:0;">Copy</span></button>';
+            }).join("");
+          }
+        }
+        box.innerHTML = html;
+      };
+      window.copyOmniCmd = function(txt) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(txt).catch(function(){});
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch(e) {}
+          document.body.removeChild(ta);
+        }
+        if (typeof showToast === "function") showToast("Đã sao chép: " + txt, "ok");
+        window.closeOmniPalette();
+      };
+      window.addEventListener("keydown", function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          window.openOmniPalette();
+        } else if (e.key === "Escape") {
+          window.closeOmniPalette();
+        }
+      });
     })();
   </script>
 
