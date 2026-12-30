@@ -1475,6 +1475,286 @@
       .sim-stage { transition: none !important; }
       .sim-pane-enter { animation: none !important; }
     }
+
+    /* ==================== MOBILE APP-GRADE EXPERIENCE (<= 768PX ONLY, PC UNTOUCHED) ==================== */
+    .mobile-bottom-dock { display: none; }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      }
+      /* Portrait-tuned Aurora glow so mobile feels alive & dimensional */
+      .home-bg {
+        padding-top: 76px !important;
+        background-image:
+          radial-gradient(ellipse 115% 42% at 50% -2%, rgba(250, 204, 21, 0.22), transparent 62%),
+          radial-gradient(ellipse 95% 36% at 85% 18%, rgba(168, 85, 247, 0.22), transparent 62%),
+          radial-gradient(ellipse 90% 34% at 15% 34%, rgba(56, 189, 248, 0.16), transparent 62%),
+          radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) !important;
+        background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px !important;
+      }
+
+      /* Cleaner floating mobile top navbar */
+      .nav-wrap { top: 10px !important; padding: 0 12px !important; }
+      .pill-nav {
+        height: 54px !important;
+        padding: 0 8px 0 14px !important;
+        border-radius: 18px !important;
+      }
+      .brand { font-size: 0.96rem !important; gap: 8px !important; }
+      .brand-ava { width: 28px !important; height: 28px !important; }
+      #homeAuthSlot .btn { padding: 7px 13px !important; font-size: 0.78rem !important; border-radius: 11px !important; }
+
+      /* Mobile Hero: editorial balance & full-width primary CTA */
+      .container { padding: 0 16px !important; }
+      .hero {
+        padding: 16px 0 24px !important;
+        gap: 24px !important;
+      }
+      .eyebrow {
+        font-size: 0.7rem !important;
+        padding: 6px 12px !important;
+        gap: 7px !important;
+        max-width: 100%;
+        line-height: 1.35;
+      }
+      .hero h1 {
+        font-size: 2rem !important;
+        line-height: 1.14 !important;
+        margin-top: 12px !important;
+      }
+      .hero > div > p {
+        font-size: 0.9rem !important;
+        line-height: 1.6 !important;
+        margin-bottom: 18px !important;
+      }
+      .hero-ctas {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        margin-bottom: 16px !important;
+      }
+      .hero-ctas .btn:first-child {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 13px 18px !important;
+        font-size: 0.92rem !important;
+        border-radius: 14px !important;
+      }
+      .hero-ctas .btn:not(:first-child) {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 11px 10px !important;
+        font-size: 0.8rem !important;
+        border-radius: 13px !important;
+      }
+      .trust-strip {
+        gap: 6px 10px !important;
+        font-size: 0.72rem !important;
+        margin: 0 0 16px !important;
+      }
+      .hero-stats {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      .h-stat {
+        padding: 11px 8px !important;
+        text-align: center !important;
+        border-radius: 14px !important;
+      }
+      .h-stat strong { font-size: 1.15rem !important; display: block; }
+      .h-stat span { font-size: 0.68rem !important; line-height: 1.25; }
+
+      /* Mobile Simulator: native app card, horizontal swipeable tabs, compact 2-col module grid */
+      .dc-msg-wrap {
+        padding: 13px !important;
+        border-radius: 20px !important;
+      }
+      .dc-author-row { margin-bottom: 10px !important; }
+      .sim-mode-bar {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px !important;
+        padding: 5px !important;
+      }
+      .sim-mode-bar::-webkit-scrollbar { display: none; }
+      .sim-mode-pill {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        padding: 7px 12px !important;
+        font-size: 0.76rem !important;
+      }
+      .png-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+      }
+      .png-4cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+      }
+      .png-mini-card { padding: 8px 9px !important; }
+      .png-mods {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 5px !important;
+        max-height: 220px;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+      .png-mod {
+        padding: 5px 7px !important;
+        font-size: 0.66rem !important;
+      }
+      .dc-btn-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+      }
+      .dc-btn {
+        justify-content: center !important;
+        padding: 9px 8px !important;
+        font-size: 0.76rem !important;
+        border-radius: 10px !important;
+      }
+
+      /* Strip Tabs: smooth horizontal swipeable pill carousel on mobile */
+      .strip-tabs {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 8px !important;
+        padding: 7px !important;
+      }
+      .strip-tabs::-webkit-scrollbar { display: none; }
+      .strip-item {
+        flex: 0 0 auto !important;
+        min-width: 118px;
+        scroll-snap-align: start;
+        padding: 10px 12px !important;
+        font-size: 0.76rem !important;
+      }
+      .strip-detail {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+        padding: 16px !important;
+      }
+      .strip-detail .btn { width: 100%; justify-content: center; }
+
+      /* Section spacing & headings on mobile */
+      .sec { padding: 42px 0 !important; }
+      .sec h2 { font-size: 1.55rem !important; line-height: 1.2 !important; }
+      .sec-sub { font-size: 0.88rem !important; }
+
+      /* Bot 1 Flagship card mobile polish */
+      .bot1-flagship {
+        padding: 18px !important;
+        border-radius: 20px !important;
+        gap: 16px !important;
+      }
+      .bot1-title { font-size: 1.35rem !important; }
+      .bot1-stat-row {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      .bot1-mini-stat { padding: 10px 6px !important; text-align: center; }
+
+      /* Showcase Bento Grid: native horizontal snap-scroll deck with peek-ahead */
+      .showcase-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 14px !important;
+        margin: 18px -16px 0 !important;
+        padding: 4px 16px 14px !important;
+      }
+      .showcase-grid::-webkit-scrollbar { display: none; }
+      .showcase-card {
+        flex: 0 0 82vw !important;
+        max-width: 320px !important;
+        scroll-snap-align: center;
+        padding: 18px !important;
+      }
+
+      /* CTA Banner mobile polish */
+      .cta-banner {
+        padding: 28px 18px !important;
+        border-radius: 22px !important;
+      }
+      .cta-banner h2 { font-size: 1.45rem !important; }
+      .cta-banner .btn { width: 100%; justify-content: center; }
+
+      /* Floating Frosted-Glass Bottom App Dock */
+      .mobile-bottom-dock {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-around;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: max(10px, env(safe-area-inset-bottom, 10px));
+        z-index: 95;
+        height: 62px;
+        padding: 0 8px;
+        border-radius: 22px;
+        background: rgba(11, 13, 22, 0.88);
+        backdrop-filter: blur(22px) saturate(165%);
+        -webkit-backdrop-filter: blur(22px) saturate(165%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow:
+          0 16px 40px rgba(0, 0, 0, 0.68),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+      .mbd-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        font-size: 0.64rem;
+        font-weight: 700;
+        cursor: pointer;
+        height: 48px;
+        border-radius: 14px;
+        transition: color 0.18s ease, transform 0.15s ease, background 0.18s ease;
+      }
+      .mbd-item:active { transform: scale(0.92); }
+      .mbd-item .mbd-ico { font-size: 1.08rem; line-height: 1; }
+      .mbd-item.active {
+        color: #fde047;
+        background: rgba(250, 204, 21, 0.11);
+      }
+      .mbd-item.mbd-center {
+        flex: 0 0 50px;
+        height: 50px;
+        margin-top: -16px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #fde047 0%, #facc15 50%, #f59e0b 100%);
+        color: #09090b;
+        box-shadow: 0 10px 24px rgba(250, 204, 21, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      }
+      .mbd-item.mbd-center .mbd-plus {
+        font-size: 1.45rem;
+        font-weight: 900;
+        line-height: 1;
+      }
+    }
   </style>
 </head>
 <body>
@@ -5171,5 +5451,31 @@
     })();
   </script>
 
+
+  <!-- MOBILE FLOATING APP DOCK (ONLY VISIBLE ON <= 768PX) -->
+  <nav class="mobile-bottom-dock" id="mobileBottomDock" aria-label="Điều hướng nhanh trên điện thoại">
+    <button class="mbd-item active" data-mbd="home" onclick="setMobileDockActive('home');showHome(event)">
+      <span class="mbd-ico">🏠</span><span>Trang Chủ</span>
+    </button>
+    <button class="mbd-item" data-mbd="cmds" onclick="setMobileDockActive('cmds');showCommandsPage(event)">
+      <span class="mbd-ico">📖</span><span>Lệnh</span>
+    </button>
+    <button class="mbd-item mbd-center" data-mbd="invite" onclick="openInviteModal()" aria-label="Mời 3 Bot">
+      <span class="mbd-plus">＋</span>
+    </button>
+    <button class="mbd-item" data-mbd="search" onclick="openOmniPalette()">
+      <span class="mbd-ico">🔍</span><span>Tìm</span>
+    </button>
+    <button class="mbd-item" data-mbd="dash" onclick="setMobileDockActive('dash');openDashboard(event)">
+      <span class="mbd-ico">🎛️</span><span>Quản Lý</span>
+    </button>
+  </nav>
+  <script>
+    window.setMobileDockActive = function(key) {
+      document.querySelectorAll("#mobileBottomDock .mbd-item[data-mbd]").forEach(function(el) {
+        el.classList.toggle("active", el.getAttribute("data-mbd") === key);
+      });
+    };
+  </script>
 </body>
 </html>
