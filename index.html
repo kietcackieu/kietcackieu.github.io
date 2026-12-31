@@ -7,18 +7,10 @@
   <meta name="description" content="Hệ sinh thái 3 Bot Discord toàn diện: Bot Thừa Giờ ✓ (AI Linh, Pet, Kinh Tế, Minigames), Anti-Nuke Ultra <1ms, Auto Setup AI 30s và Web Dashboard đồng bộ." />
   <meta name="theme-color" content="#facc15" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="KAISU STUDIO • kietcackieu.github.io" />
   <meta property="og:url" content="https://kietcackieu.github.io/" />
-  <meta property="og:title" content="👑 Bot Thừa Giờ ✓ — Hệ Sinh Thái 3 Bot Discord" />
-  <meta property="og:description" content="🛡️ Anti-Nuke <1ms • 🌸 Trợ Lý AI Linh • 🏗️ Auto Setup 24–48 kênh 30s • 🎛️ Web Dashboard đồng bộ 24/7." />
-  <meta property="og:image" content="https://kietcackieu.github.io/og-banner.png?v=5" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:title" content="Bot Thừa Giờ — Hệ Sinh Thái 3 Bot Anti-Nuke, AI Linh &amp; Auto Setup" />
+  <meta property="og:description" content="Bảo vệ máy chủ Discord dưới 1ms, Trợ lý AI Linh thực thi lệnh, Auto Setup AI 24–48 kênh &amp; Web Dashboard đồng bộ thời gian thực." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="👑 Bot Thừa Giờ ✓ — Hệ Sinh Thái 3 Bot Discord" />
-  <meta name="twitter:description" content="🛡️ Anti-Nuke <1ms • 🌸 Trợ Lý AI Linh • 🏗️ Auto Setup 24–48 kênh 30s • 🎛️ Web Dashboard đồng bộ 24/7." />
-  <meta name="twitter:image" content="https://kietcackieu.github.io/og-banner.png?v=5" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070709'/%3E%3Cpath d='M32 10L50 18V31C50 42.5 42.3 52.3 32 55C21.7 52.3 14 42.5 14 31V18L32 10Z' fill='%23facc15'/%3E%3Cpath d='M26 32L30 36L39 27' stroke='%23070709' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1483,287 +1475,330 @@
       .sim-stage { transition: none !important; }
       .sim-pane-enter { animation: none !important; }
     }
-
-    /* ==================== MOBILE APP-GRADE EXPERIENCE (<= 768PX ONLY, PC UNTOUCHED) ==================== */
-    .mobile-bottom-dock { display: none; }
-
-    @media (max-width: 768px) {
-      body {
-        padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-      }
-      /* Portrait-tuned Aurora glow so mobile feels alive & dimensional */
-      .home-bg {
-        padding-top: 76px !important;
-        background-image:
-          radial-gradient(ellipse 115% 42% at 50% -2%, rgba(250, 204, 21, 0.22), transparent 62%),
-          radial-gradient(ellipse 95% 36% at 85% 18%, rgba(168, 85, 247, 0.22), transparent 62%),
-          radial-gradient(ellipse 90% 34% at 15% 34%, rgba(56, 189, 248, 0.16), transparent 62%),
-          radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) !important;
-        background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px !important;
-      }
-
-      /* Cleaner floating mobile top navbar */
-      .nav-wrap { top: 10px !important; padding: 0 12px !important; }
-      .pill-nav {
-        height: 54px !important;
-        padding: 0 8px 0 14px !important;
-        border-radius: 18px !important;
-      }
-      .brand { font-size: 0.96rem !important; gap: 8px !important; }
-      .brand-ava { width: 28px !important; height: 28px !important; }
-      #homeAuthSlot .btn { padding: 7px 13px !important; font-size: 0.78rem !important; border-radius: 11px !important; }
-
-      /* Mobile Hero: editorial balance & full-width primary CTA */
-      .container { padding: 0 16px !important; }
-      .hero {
-        padding: 16px 0 24px !important;
-        gap: 24px !important;
-      }
-      .eyebrow {
-        font-size: 0.7rem !important;
-        padding: 6px 12px !important;
-        gap: 7px !important;
-        max-width: 100%;
-        line-height: 1.35;
-      }
-      .hero h1 {
-        font-size: 2rem !important;
-        line-height: 1.14 !important;
-        margin-top: 12px !important;
-      }
-      .hero > div > p {
-        font-size: 0.9rem !important;
-        line-height: 1.6 !important;
-        margin-bottom: 18px !important;
-      }
-      .hero-ctas {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
-        margin-bottom: 16px !important;
-      }
-      .hero-ctas .btn:first-child {
-        grid-column: 1 / -1 !important;
-        width: 100% !important;
-        justify-content: center !important;
-        padding: 13px 18px !important;
-        font-size: 0.92rem !important;
-        border-radius: 14px !important;
-      }
-      .hero-ctas .btn:not(:first-child) {
-        width: 100% !important;
-        justify-content: center !important;
-        padding: 11px 10px !important;
-        font-size: 0.8rem !important;
-        border-radius: 13px !important;
-      }
-      .trust-strip {
-        gap: 6px 10px !important;
-        font-size: 0.72rem !important;
-        margin: 0 0 16px !important;
-      }
-      .hero-stats {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 8px !important;
-      }
-      .h-stat {
-        padding: 11px 8px !important;
-        text-align: center !important;
-        border-radius: 14px !important;
-      }
-      .h-stat strong { font-size: 1.15rem !important; display: block; }
-      .h-stat span { font-size: 0.68rem !important; line-height: 1.25; }
-
-      /* Mobile Simulator: native app card, horizontal swipeable tabs, compact 2-col module grid */
-      .dc-msg-wrap {
-        padding: 13px !important;
-        border-radius: 20px !important;
-      }
-      .dc-author-row { margin-bottom: 10px !important; }
-      .sim-mode-bar {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        gap: 6px !important;
-        padding: 5px !important;
-      }
-      .sim-mode-bar::-webkit-scrollbar { display: none; }
-      .sim-mode-pill {
-        flex-shrink: 0 !important;
-        white-space: nowrap !important;
-        padding: 7px 12px !important;
-        font-size: 0.76rem !important;
-      }
-      .png-header {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 8px !important;
-      }
-      .png-4cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 7px !important;
-      }
-      .png-mini-card { padding: 8px 9px !important; }
-      .png-mods {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 5px !important;
-        max-height: 220px;
-        overflow-y: auto;
-        padding-right: 2px;
-      }
-      .png-mod {
-        padding: 5px 7px !important;
-        font-size: 0.66rem !important;
-      }
-      .dc-btn-row {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 7px !important;
-      }
-      .dc-btn {
-        justify-content: center !important;
-        padding: 9px 8px !important;
-        font-size: 0.76rem !important;
-        border-radius: 10px !important;
-      }
-
-      /* Strip Tabs: smooth horizontal swipeable pill carousel on mobile */
-      .strip-tabs {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        overflow-x: auto !important;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        gap: 8px !important;
-        padding: 7px !important;
-      }
-      .strip-tabs::-webkit-scrollbar { display: none; }
-      .strip-item {
-        flex: 0 0 auto !important;
-        min-width: 118px;
-        scroll-snap-align: start;
-        padding: 10px 12px !important;
-        font-size: 0.76rem !important;
-      }
-      .strip-detail {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 12px !important;
-        padding: 16px !important;
-      }
-      .strip-detail .btn { width: 100%; justify-content: center; }
-
-      /* Section spacing & headings on mobile */
-      .sec { padding: 42px 0 !important; }
-      .sec h2 { font-size: 1.55rem !important; line-height: 1.2 !important; }
-      .sec-sub { font-size: 0.88rem !important; }
-
-      /* Bot 1 Flagship card mobile polish */
-      .bot1-flagship {
-        padding: 18px !important;
-        border-radius: 20px !important;
-        gap: 16px !important;
-      }
-      .bot1-title { font-size: 1.35rem !important; }
-      .bot1-stat-row {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 8px !important;
-      }
-      .bot1-mini-stat { padding: 10px 6px !important; text-align: center; }
-
-      /* Showcase Bento Grid: native horizontal snap-scroll deck with peek-ahead */
-      .showcase-grid {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        overflow-x: auto !important;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        gap: 14px !important;
-        margin: 18px -16px 0 !important;
-        padding: 4px 16px 14px !important;
-      }
-      .showcase-grid::-webkit-scrollbar { display: none; }
-      .showcase-card {
-        flex: 0 0 82vw !important;
-        max-width: 320px !important;
-        scroll-snap-align: center;
-        padding: 18px !important;
-      }
-
-      /* CTA Banner mobile polish */
-      .cta-banner {
-        padding: 28px 18px !important;
-        border-radius: 22px !important;
-      }
-      .cta-banner h2 { font-size: 1.45rem !important; }
-      .cta-banner .btn { width: 100%; justify-content: center; }
-
-      /* Floating Frosted-Glass Bottom App Dock */
-      .mobile-bottom-dock {
-        display: flex !important;
-        align-items: center;
-        justify-content: space-around;
-        position: fixed;
-        left: 12px;
-        right: 12px;
-        bottom: max(10px, env(safe-area-inset-bottom, 10px));
-        z-index: 95;
-        height: 62px;
-        padding: 0 8px;
-        border-radius: 22px;
-        background: rgba(11, 13, 22, 0.88);
-        backdrop-filter: blur(22px) saturate(165%);
-        -webkit-backdrop-filter: blur(22px) saturate(165%);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow:
-          0 16px 40px rgba(0, 0, 0, 0.68),
-          inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      }
-      .mbd-item {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2px;
-        background: transparent;
-        border: none;
-        color: #94a3b8;
-        font-size: 0.64rem;
-        font-weight: 700;
-        cursor: pointer;
-        height: 48px;
-        border-radius: 14px;
-        transition: color 0.18s ease, transform 0.15s ease, background 0.18s ease;
-      }
-      .mbd-item:active { transform: scale(0.92); }
-      .mbd-item .mbd-ico { font-size: 1.08rem; line-height: 1; }
-      .mbd-item.active {
-        color: #fde047;
-        background: rgba(250, 204, 21, 0.11);
-      }
-      .mbd-item.mbd-center {
-        flex: 0 0 50px;
-        height: 50px;
-        margin-top: -16px;
-        border-radius: 16px;
-        background: linear-gradient(135deg, #fde047 0%, #facc15 50%, #f59e0b 100%);
-        color: #09090b;
-        box-shadow: 0 10px 24px rgba(250, 204, 21, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-      }
-      .mbd-item.mbd-center .mbd-plus {
-        font-size: 1.45rem;
-        font-weight: 900;
-        line-height: 1;
-      }
-    }
   </style>
+
+<style id="kaisu-flagship-2026">
+/* ==========================================================================
+   KAISU FLAGSHIP 2026 — ELEVATED DARK GAMING & SAAS CRAFT
+   Preserves 100% signature Pill Nav, Gold-Indigo Aura & Above-the-Fold Rhythm
+   while upgrading lighting, glass speculars, typography, micro-depth & a11y.
+   ========================================================================== */
+
+:root {
+  --flag-bg: #06070d;
+  --flag-surface: rgba(13, 15, 24, 0.74);
+  --flag-surface-strong: rgba(16, 18, 29, 0.88);
+  --flag-border: rgba(255, 255, 255, 0.09);
+  --flag-border-hi: rgba(255, 255, 255, 0.16);
+  --flag-gold: #facc15;
+  --flag-gold-deep: #eab308;
+  --flag-indigo: #818cf8;
+  --flag-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Studio Atmospheric Stage + Radial Architectural Grid */
+body {
+  background-color: var(--flag-bg) !important;
+  background-image:
+    radial-gradient(ellipse 62% 48% at 74% 16%, rgba(250, 204, 21, 0.13) 0%, rgba(234, 179, 8, 0.03) 45%, transparent 72%),
+    radial-gradient(ellipse 56% 52% at 16% 24%, rgba(99, 102, 241, 0.16) 0%, rgba(139, 92, 246, 0.05) 42%, transparent 72%),
+    radial-gradient(ellipse 45% 40% at 50% 88%, rgba(168, 85, 247, 0.08) 0%, transparent 70%) !important;
+  background-attachment: fixed !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 62% at 50% 18%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 78% 62% at 50% 18%, #000 18%, transparent 78%);
+}
+
+main.container, header.pill-nav, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating Glass Pill Navbar — Specular Apple/Linear Finish */
+header.pill-nav {
+  background: rgba(11, 13, 21, 0.72) !important;
+  backdrop-filter: blur(22px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 16px 42px -12px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(0, 0, 0, 0.35) !important;
+  transition: border-color 0.25s var(--flag-ease), box-shadow 0.25s var(--flag-ease) !important;
+}
+
+header.pill-nav:hover {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+header.pill-nav .nav-links a {
+  border-radius: 999px;
+  padding: 6px 13px;
+  transition: color 0.2s var(--flag-ease), background 0.2s var(--flag-ease);
+}
+
+header.pill-nav .nav-links a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff !important;
+}
+
+header.pill-nav .nav-links a.active-link {
+  background: rgba(250, 204, 21, 0.11);
+  color: #fde047 !important;
+  box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.22);
+}
+
+/* Eyebrow Pill — Crisp Glass + Subtle Gold Pulse */
+.hero .eyebrow {
+  background: rgba(250, 204, 21, 0.07) !important;
+  border: 1px solid rgba(250, 204, 21, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 18px -6px rgba(250, 204, 21, 0.22) !important;
+  letter-spacing: 0.04em;
+}
+
+/* Hero Headline — Razor-Sharp Hierarchy & Liquid Gold-Amethyst Gradient */
+.hero h1 {
+  letter-spacing: -0.03em !important;
+  line-height: 1.13 !important;
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.45);
+}
+
+.hero h1 span {
+  background: linear-gradient(100deg, #fef08a 0%, #facc15 36%, #f59e0b 58%, #c084fc 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.18));
+}
+
+.hero p {
+  color: rgba(226, 232, 240, 0.82) !important;
+  line-height: 1.62 !important;
+}
+
+/* Specular Buttons — Tactile 3D Sheen */
+.btn-gold {
+  background: linear-gradient(180deg, #fde047 0%, #eab308 100%) !important;
+  color: #09090b !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(254, 240, 138, 0.55) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 26px -6px rgba(234, 179, 8, 0.48),
+    0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.2s var(--flag-ease), box-shadow 0.2s var(--flag-ease), filter 0.2s var(--flag-ease) !important;
+}
+
+.btn-gold:hover {
+  transform: translateY(-1.5px) !important;
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 12px 32px -6px rgba(250, 204, 21, 0.6),
+    0 4px 10px rgba(0, 0, 0, 0.4) !important;
+}
+
+.btn-gold:active {
+  transform: translateY(0) scale(0.985) !important;
+}
+
+.btn-dark {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s var(--flag-ease), background 0.2s var(--flag-ease), border-color 0.2s var(--flag-ease) !important;
+}
+
+.btn-dark:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  transform: translateY(-1.5px) !important;
+}
+
+/* KPI Stat Cards — Specular Glass + Mouse Spotlight */
+.h-stat, .eco4-card, .step-card, .strip-detail, .faq-item, .cta-banner {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.26s var(--flag-ease), border-color 0.26s var(--flag-ease), box-shadow 0.26s var(--flag-ease) !important;
+}
+
+.h-stat::after, .eco4-card::after, .step-card::after, .strip-detail::after, .cta-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(250, 204, 21, 0.11), transparent 65%);
+  transition: opacity 0.3s var(--flag-ease);
+}
+
+.h-stat:hover::after, .eco4-card:hover::after, .step-card:hover::after, .strip-detail:hover::after, .cta-banner:hover::after {
+  opacity: 1;
+}
+
+.h-stat {
+  background: linear-gradient(180deg, rgba(20, 23, 36, 0.78) 0%, rgba(12, 14, 22, 0.86) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 10px 28px -12px rgba(0, 0, 0, 0.7) !important;
+}
+
+.h-stat strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.h-stat:hover {
+  border-color: rgba(250, 204, 21, 0.28) !important;
+  transform: translateY(-2px);
+}
+
+/* Discord Live Simulator — Studio Showcase Bezel */
+.dc-msg-wrap {
+  background: linear-gradient(180deg, rgba(19, 21, 31, 0.94) 0%, rgba(11, 13, 20, 0.96) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 32px 80px -20px rgba(0, 0, 0, 0.9),
+    0 0 60px -18px rgba(250, 204, 21, 0.14),
+    0 0 0 1px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 6-Tab Feature Dock — Luminous Colored SVG Icons & Top Beam */
+.strip-tabs {
+  background: rgba(11, 13, 21, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 36px -14px rgba(0, 0, 0, 0.75) !important;
+  backdrop-filter: blur(16px);
+}
+
+.strip-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 66px;
+  transition: background 0.22s var(--flag-ease), border-color 0.22s var(--flag-ease), color 0.22s var(--flag-ease), transform 0.22s var(--flag-ease) !important;
+}
+
+.strip-item:hover {
+  background: rgba(255, 255, 255, 0.045) !important;
+  color: #fff !important;
+}
+
+.strip-item.active {
+  background: linear-gradient(180deg, rgba(250, 204, 21, 0.11) 0%, rgba(139, 92, 246, 0.07) 100%) !important;
+  border-color: rgba(250, 204, 21, 0.36) !important;
+  color: #fef08a !important;
+  box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.35), 0 8px 24px -10px rgba(250, 204, 21, 0.28) !important;
+}
+
+.strip-item.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #fde047, transparent);
+}
+
+.strip-svg-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s var(--flag-ease);
+}
+
+.strip-item:hover .strip-svg-ico, .strip-item.active .strip-svg-ico {
+  transform: scale(1.08);
+}
+
+.ico-gold    { color: #facc15; background: rgba(250, 204, 21, 0.12); box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.24); }
+.ico-violet  { color: #c084fc; background: rgba(192, 132, 252, 0.12); box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.24); }
+.ico-rose    { color: #fb7185; background: rgba(251, 113, 133, 0.12); box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.24); }
+.ico-emerald { color: #34d399; background: rgba(52, 211, 153, 0.12); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.24); }
+.ico-amber   { color: #fbbf24; background: rgba(251, 191, 36, 0.12); box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.24); }
+.ico-sky     { color: #38bdf8; background: rgba(56, 189, 248, 0.12); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.24); }
+
+.strip-detail {
+  background: linear-gradient(180deg, rgba(16, 19, 30, 0.82) 0%, rgba(11, 13, 21, 0.9) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 40px -16px rgba(0, 0, 0, 0.78) !important;
+}
+
+/* 3-Bot Cards, Steps, FAQ & CTA Banner — Glass Elevation */
+.eco4-card, .step-card {
+  background: linear-gradient(180deg, rgba(18, 21, 34, 0.78) 0%, rgba(11, 13, 22, 0.9) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 44px -18px rgba(0, 0, 0, 0.82) !important;
+}
+
+.eco4-card:hover, .step-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 26px 56px -18px rgba(0, 0, 0, 0.9) !important;
+}
+
+.faq-item {
+  background: rgba(14, 16, 26, 0.76) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.faq-item.open {
+  border-color: rgba(250, 204, 21, 0.28) !important;
+  background: rgba(18, 20, 32, 0.88) !important;
+}
+
+.cta-banner {
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 0%, rgba(250, 204, 21, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 80% at 15% 100%, rgba(129, 140, 248, 0.14) 0%, transparent 65%),
+    rgba(14, 16, 26, 0.86) !important;
+  border: 1px solid rgba(250, 204, 21, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 26px 64px -20px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Accessibility & Keyboard Focus Rings (UI/UX Pro Max) */
+a:focus-visible, button:focus-visible, [role="tab"]:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid #facc15 !important;
+  outline-offset: 2px !important;
+}
+
+@media (max-width: 768px) {
+  .btn, .strip-item, header.pill-nav button {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
 </head>
 <body>
   <!-- ==================== VIEW 1: LANDING PAGE ==================== -->
@@ -1989,13 +2024,13 @@
 
       <!-- 6 TAB NGANG TƯƠNG TÁC -->
       <section>
-        <div class="strip-tabs">
-          <div class="strip-item active" onclick="selectStripTab(0, this)"><div>⚡</div>Chặn Nuke &lt;1ms</div>
-          <div class="strip-item" onclick="selectStripTab(1, this)"><div>🏗️</div>Auto Setup AI 30s</div>
-          <div class="strip-item" onclick="selectStripTab(2, this)"><div>🌸</div>Trợ Lý AI Linh</div>
-          <div class="strip-item" onclick="selectStripTab(3, this)"><div>🎮</div>Minigames &amp; Ví</div>
-          <div class="strip-item" onclick="selectStripTab(4, this)"><div>🛠️</div>Tiện Ích Server</div>
-          <div class="strip-item" onclick="selectStripTab(5, this)"><div>🎛️</div>Web Dashboard</div>
+        <div class="strip-tabs" role="tablist" aria-label="Tính năng nổi bật">
+          <div class="strip-item active" role="tab" tabindex="0" onclick="selectStripTab(0, this)"><div class="strip-svg-ico ico-gold"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>Chặn Nuke &lt;1ms</div>
+          <div class="strip-item" role="tab" tabindex="0" onclick="selectStripTab(1, this)"><div class="strip-svg-ico ico-violet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>Auto Setup AI 30s</div>
+          <div class="strip-item" role="tab" tabindex="0" onclick="selectStripTab(2, this)"><div class="strip-svg-ico ico-rose"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg></div>Trợ Lý AI Linh</div>
+          <div class="strip-item" role="tab" tabindex="0" onclick="selectStripTab(3, this)"><div class="strip-svg-ico ico-emerald"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></div>Minigames &amp; Ví</div>
+          <div class="strip-item" role="tab" tabindex="0" onclick="selectStripTab(4, this)"><div class="strip-svg-ico ico-amber"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>Tiện Ích Server</div>
+          <div class="strip-item" role="tab" tabindex="0" onclick="selectStripTab(5, this)"><div class="strip-svg-ico ico-sky"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>Web Dashboard</div>
         </div>
         <div class="strip-detail">
           <div>
@@ -2115,7 +2150,7 @@
             <div class="sc-ico">🎮</div>
             <span class="sc-badge">Giải Trí &amp; Ví Chung</span>
             <div class="sc-title">Minigames &amp; Chứng Khoán</div>
-            <p class="sc-desc">Sòng Tài Xỉu, Bầu Cua, Sàn Chứng Khoán có biểu đồ PNG cập nhật mỗi 6 giây, chuyển khoản nhanh và đua Top Đại Gia liên server.</p>
+            <p class="sc-desc">Sòng Tài Xỉu, Bầu Cua, Sàn Chứng Khoán có biểu đồ PNG cập nhật mỗi 15 giây, chuyển khoản nhanh và đua Top Đại Gia liên server.</p>
             <div class="sc-tags"><span class="sc-tag">/taixiu</span><span class="sc-tag">/baucua</span><span class="sc-tag">/chungkhoan</span></div>
           </div>
 
@@ -3553,7 +3588,7 @@
         { sub: "Bảng Xếp Hạng PNG", name: "/top", alias: "/top <loại>", role: "Thành viên", cls: "cb-mem", desc: "Xuất bảng xếp hạng dạng ảnh PNG đẹp: Online, Tin Nhắn, Tuổi Nick, Invites, Đại Gia Server & Liên Server.", usage: "/top <loại>", ex: "/top tinnhan" },
         { sub: "Minigames & Kinh Tế", name: "/taixiu", alias: ",taixiu", role: "Thành viên", cls: "cb-mem", desc: "Mở sòng Tài Xỉu Hoàng Gia (60 giây/phiên) có đặt cược bằng nút bấm.", usage: "/taixiu", ex: "/taixiu" },
         { sub: "Minigames & Kinh Tế", name: "/baucua", alias: ",baucua", role: "Thành viên", cls: "cb-mem", desc: "Mở sòng Bầu Cua Phú Quý 6 cửa trực quan ngay trên kênh chat.", usage: "/baucua", ex: "/baucua" },
-        { sub: "Minigames & Kinh Tế", name: "/chungkhoan", alias: ",chungkhoan", role: "Thành viên", cls: "cb-mem", desc: "Mở sàn Chứng Khoán có biểu đồ PNG cập nhật mỗi 6 giây, hỗ trợ Long/Short đòn bẩy.", usage: "/chungkhoan", ex: "/chungkhoan" },
+        { sub: "Minigames & Kinh Tế", name: "/chungkhoan", alias: ",chungkhoan", role: "Thành viên", cls: "cb-mem", desc: "Mở sàn Chứng Khoán có biểu đồ PNG cập nhật mỗi 15 giây, hỗ trợ Long/Short đòn bẩy.", usage: "/chungkhoan", ex: "/chungkhoan" },
         { sub: "Minigames & Kinh Tế", name: "/vi", alias: ",vi", role: "Thành viên", cls: "cb-mem", desc: "Xem số dư két sắt, tài sản đang đầu tư và thứ hạng Đại Gia của bạn hoặc người khác.", usage: "/vi [member]", ex: "/vi @TenBan" },
         { sub: "Minigames & Kinh Tế", name: "/guitien", alias: ",guitien", role: "Thành viên", cls: "cb-mem", desc: "Chuyển khoản nhanh cho thành viên khác (hỗ trợ 10k, 5tr, 1ty, 50%, all).", usage: "/guitien <member> <sotien>", ex: "/guitien @Ban 500k" },
 
@@ -4121,7 +4156,7 @@
       eco: {
         title: "📈 Sàn Chứng Khoán PNG & Minigames Ví Chung",
         badge: "REALTIME 6s",
-        body: "Biểu đồ nến chứng khoán cập nhật mỗi 6 giây hỗ trợ Long/Short đòn bẩy, kèm sòng <code>/taixiu</code>, <code>/baucua</code> và BXH Đại Gia toàn hệ thống."
+        body: "Biểu đồ nến chứng khoán cập nhật mỗi 15 giây hỗ trợ Long/Short đòn bẩy, kèm sòng <code>/taixiu</code>, <code>/baucua</code> và BXH Đại Gia toàn hệ thống."
       }
     };
     function simBot1Feature(key) {
@@ -5460,30 +5495,25 @@
   </script>
 
 
-  <!-- MOBILE FLOATING APP DOCK (ONLY VISIBLE ON <= 768PX) -->
-  <nav class="mobile-bottom-dock" id="mobileBottomDock" aria-label="Điều hướng nhanh trên điện thoại">
-    <button class="mbd-item active" data-mbd="home" onclick="setMobileDockActive('home');showHome(event)">
-      <span class="mbd-ico">🏠</span><span>Trang Chủ</span>
-    </button>
-    <button class="mbd-item" data-mbd="cmds" onclick="setMobileDockActive('cmds');showCommandsPage(event)">
-      <span class="mbd-ico">📖</span><span>Lệnh</span>
-    </button>
-    <button class="mbd-item mbd-center" data-mbd="invite" onclick="openInviteModal()" aria-label="Mời 3 Bot">
-      <span class="mbd-plus">＋</span>
-    </button>
-    <button class="mbd-item" data-mbd="search" onclick="openOmniPalette()">
-      <span class="mbd-ico">🔍</span><span>Tìm</span>
-    </button>
-    <button class="mbd-item" data-mbd="dash" onclick="setMobileDockActive('dash');openDashboard(event)">
-      <span class="mbd-ico">🎛️</span><span>Quản Lý</span>
-    </button>
-  </nav>
-  <script>
-    window.setMobileDockActive = function(key) {
-      document.querySelectorAll("#mobileBottomDock .mbd-item[data-mbd]").forEach(function(el) {
-        el.classList.toggle("active", el.getAttribute("data-mbd") === key);
-      });
-    };
-  </script>
+<script id="kaisu-flagship-spotlight">
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sel = '.h-stat, .eco4-card, .step-card, .strip-detail, .cta-banner';
+  document.addEventListener('pointermove', function(e){
+    const card = e.target && e.target.closest ? e.target.closest(sel) : null;
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('strip-item')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
